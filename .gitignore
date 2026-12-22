@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Local-only working material: kept on disk, not uploaded to GitHub or deployed by Vercel
+# (the page does not load any of it)
+MT03A01_L03_S11/_backup_*/
+MT03A01_L03_S11/Animations/
+MT03A01_L03_S11/Rocket Game Sound effects/
+MT03A01_L03_S11/_review_shots/
+MT03A01_L03_S11/*.pptx

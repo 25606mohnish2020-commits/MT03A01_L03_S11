@@ -1,0 +1,185 @@
+{
+ "schema": "swiftpal-build-report/1",
+ "generated_at": "2026-12-07T17:43:24",
+ "skill_code": "MT03A01_L03_S11",
+ "engine_expected": "2026.07.16i-r4-unified",
+ "engine_file_sha256": {
+  "app.js": "7600fed1d2db64c44fd36f3e7929119bb12c9900e2f7654b2e01d564e867ded6",
+  "style.css": "658057cda2224de4086139d89df841f91fd95c9343d291f5240a251f55315527"
+ },
+ "receipt": {
+  "counts": "26 pass / 0 FAIL / 2 warn",
+  "delivery_mode": true,
+  "rows": [
+   {
+    "ok": true,
+    "label": "Playable HTML present",
+    "detail": "MT03A01_L03_S11.html"
+   },
+   {
+    "ok": true,
+    "label": "Card data loads",
+    "detail": "from card.json"
+   },
+   {
+    "ok": true,
+    "label": "Slides present",
+    "detail": "23 slides"
+   },
+   {
+    "ok": true,
+    "label": "phase_distribution == #slides",
+    "detail": "23 vs 23"
+   },
+   {
+    "ok": null,
+    "label": "Mechanic variety: >=2 gesture families + >=1 produce, pick not dominant",
+    "detail": "PICK dominates (14/18 test slides) — MCQ-in-costume ({'build': 1, 'pick': 14, 'count': 1, 'sort': 2}). Swap some for produce (make/build/trace/sort)."
+   },
+   {
+    "ok": null,
+    "label": "Speak-word: every word option has a clip (opt.audio / phonemes)",
+    "detail": "12/18 word options lack a clip — the tapped word won't speak on tap"
+   },
+   {
+    "ok": true,
+    "label": "HTML wires engine + card",
+    "detail": "cardData + engine (split or inlined)"
+   },
+   {
+    "ok": true,
+    "label": "Built on the CURRENT unified engine",
+    "detail": "engine 2026.07.16i-r4-unified"
+   },
+   {
+    "ok": true,
+    "label": "Engine CONTENT in sync (verbatim, not just the stamp)",
+    "detail": "OK — shipped engine embeds the canonical app.js verbatim"
+   },
+   {
+    "ok": true,
+    "label": "style.css CONTENT in sync (verbatim, not just app.js)",
+    "detail": "OK — shipped CSS embeds the canonical style.css verbatim"
+   },
+   {
+    "ok": true,
+    "label": "CSS token: --bg:#FAF7F1 (the ONE stage background)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "CSS: toybox theme keeps background:var(--bg) (no re-tint)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice-over: all 74 lines have real audio",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Art: all 37 images generated (not emoji-fallback)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "No orphaned audio (every shipped clip is referenced)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Numerals: display fields are Arabic digits (policy)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Count VO: dynamic vo_num_1..3 / vo_total_N stems on disk",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Engine UI assets: all 7 referenced files in assets/UI",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "start_mascot not clipped at the bottom edge (feet visible)",
+    "detail": "bottom-row opaque 0%"
+   },
+   {
+    "ok": true,
+    "label": "SME review PPT generated",
+    "detail": "MT03A01_L03_S11_review.pptx"
+   },
+   {
+    "ok": true,
+    "label": "Page-capture shots present (visual gate ran)",
+    "detail": "24 shots (expected ~24)"
+   },
+   {
+    "ok": true,
+    "label": "Optimized dist/ under 10 MB",
+    "detail": "9.62 MB"
+   },
+   {
+    "ok": true,
+    "label": "dist audio is real Ogg (not WAV-under-.ogg)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice roles: every slide SPEAKS its prompt (incl. celebration)",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice roles: question slides carry a spoken HINT",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice roles: question slides carry a spoken REVEAL",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice roles: landing greeting on disk",
+    "detail": "OK"
+   },
+   {
+    "ok": true,
+    "label": "Voice roles: phase-gate lines on disk",
+    "detail": "OK"
+   }
+  ]
+ },
+ "content": {
+  "slides": 23,
+  "mechanics": {
+   "MAKE_SET": 1,
+   "STORY_SCENE": 4,
+   "STORY_QUESTION": 11,
+   "COUNT_TAP": 1,
+   "SEQUENCE_COMPLETE": 3,
+   "SORT_VACHAN": 2,
+   "CELEBRATION": 1
+  },
+  "phase_distribution": {
+   "tutorial": 8,
+   "guided": 8,
+   "practice": 7
+  }
+ },
+ "assets": {
+  "images": 37,
+  "audio_files": 75,
+  "audio_lines_authored": 74,
+  "audio_silent_pending": [],
+  "bytes_total": 44746100
+ },
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "gemini_key_present": false
+ }
+}
