@@ -13,7 +13,7 @@
   "kind": "rep_mul"
  },
  "title": {
-  "hi": "बार-बार जोड़ से गुणा",
+  "hi": "बार बार जोड़ना , गुणा करना है।",
   "en": "Multiplication as repeated addition"
  },
  "subtitle_hi": "",
@@ -1627,7 +1627,7 @@
    "vo_hint_t3a": "assets/Audio/vo_hint_t3a.mp3",
    "vo_hint_t3b": "assets/Audio/vo_hint_t3b.mp3",
    "vo_hint_t5b": "assets/Audio/vo_hint_t5b.mp3",
-   "vo_landing": "assets/Audio/vo_landing.mp3",
+   "vo_landing": "assets/Audio/vo_landing.wav",
    "vo_num_1": "assets/Audio/vo_num_1.mp3",
    "vo_num_2": "assets/Audio/vo_num_2.mp3",
    "vo_num_3": "assets/Audio/vo_num_3.mp3",
@@ -1637,7 +1637,7 @@
    "vo_ok_shabash": "assets/Audio/vo_ok_shabash.mp3",
    "vo_pt_guided": "assets/Audio/vo_pt_guided.mp3",
    "vo_pt_practice": "assets/Audio/vo_pt_practice.mp3",
-   "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.mp3",
+   "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.wav",
    "vo_q_g1a": "assets/Audio/vo_q_g1a.mp3",
    "vo_q_g1b": "assets/Audio/vo_q_g1b.mp3",
    "vo_q_g2": "assets/Audio/vo_q_g2.mp3",
@@ -1826,7 +1826,7 @@
    "vo_hint_t3a": "देखिए, जोड़ में कौन-सी संख्या बार-बार लिखी है।",
    "vo_hint_t3b": "गिनिए, 3 कितनी बार लिखा है।",
    "vo_hint_t5b": "हर पंक्ति के दीये जोड़कर देखिए, 3 जोड़ 3 जोड़ 3 जोड़ 3।",
-   "vo_landing": "नमस्ते, दोस्त! जब हमें एक ही संख्या बार-बार जोड़नी हो, तो हम क्या कर सकते हैं? आइए, गुणा की मदद से इसे आसान बनाते हैं!",
+   "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम जोड़ की मदद से गुणा करना सीखेंगे।",
    "vo_num_1": "एक",
    "vo_num_2": "दो",
    "vo_num_3": "तीन",

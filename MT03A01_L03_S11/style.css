@@ -3840,23 +3840,70 @@ body.sw-away #audioChip{opacity:0;pointer-events:none;transition:opacity .15s;}
    grey drop, navy Baloo 2 digits, the lesson's orange (groups) / blue (size of a group) colour code.
    ============================================================================================ */
 
-/* ---------- the title page: the board's content (app.js [L3S11 cover]) ---------- */
-.l3c{position:absolute;left:0;top:0;width:1213px;height:630px;z-index:3;pointer-events:none;}
-.l3c > *{pointer-events:none !important;}
-.l3c-pot{position:absolute;top:148px;width:112px;height:112px;background-size:200% 200%;background-repeat:no-repeat;
-  filter:drop-shadow(0 6px 3px rgba(0,0,0,.28));transform-origin:50% 100%;}
-.l3c-n,.l3c-op{position:absolute;font-family:var(--font-hi);font-weight:800;line-height:1;text-align:center;}
-.l3c-n{top:278px;width:80px;font-size:70px;color:#9BD6FF;text-shadow:0 3px 0 rgba(0,0,0,.2);}
-.l3c-plus{top:284px;width:60px;font-size:58px;color:#FFFFFF;text-shadow:0 2px 0 rgba(0,0,0,.18);}
-.l3c-eq{position:absolute;left:0;width:1213px;top:370px;display:flex;justify-content:center;align-items:center;gap:20px;}
-.l3c-eq .l3c-op{position:static;font-size:60px;color:#FFFFFF;text-shadow:0 2px 0 rgba(0,0,0,.18);}
-.l3c-tile{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:18px;
-  font-family:var(--font-hi);font-weight:800;font-size:56px;line-height:1;color:#FFFFFF;
-  border:4px solid rgba(255,255,255,.9);box-shadow:0 6px 0 rgba(0,0,0,.22);}
-.l3c-t4{background:linear-gradient(180deg,#FFB54A,#F08A1C);}
-.l3c-t3{background:linear-gradient(180deg,#5BA8FF,#2A72DA);}
-.l3c .cb-glint{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;z-index:61;}
+/* ---------- the title page (app.js [L3S11 cover]; user 2026-12-26: Figma 9-214, its plates 528-8, then 535-28 with the girl) ----------
+   Scene px = the white frame's inner box: 1213 x 630, at (60, 60) on the 1333 x 750 page. The room, the table's shadow, the table and
+   the three plates sit exactly as in the Figma frame (its third plate is 220 x 147). A plate is a stack in its own box: its glow, the
+   empty plate, then the three pomegranates (each its glow, then itself; the top one behind the other two) - so each can pop. */
+.sg-story .cb-scene.l3v{background:#F2DDFB;}
+.l3v img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;}
+.l3v .l3v-room{left:-8px;top:-31px;width:1229px;height:692px;}
+.l3v-shade{position:absolute;left:260px;top:454px;width:700px;height:96px;border-radius:6px;background:rgba(133,80,34,.3216);opacity:.65;filter:blur(4px);}
+.l3v .l3v-table{left:201px;top:179px;width:810px;height:456px;}
+/* the girl: her whole picture, 338 x 507 (it is clear all round her and ends beyond the frame); .l3v-lids the box of her eyes in it, seen while she blinks */
+.l3v-girl{position:absolute;left:902px;top:23px;width:338px;height:507px;}
+.l3v-lids{position:absolute;left:99px;top:94px;width:70px;height:40px;opacity:0;pointer-events:none;}
+.l3v-b{position:absolute;top:217px;width:222px;height:148px;transform-origin:50% 90%;}
+.l3v-b1{left:244px;} .l3v-b2{left:497px;} .l3v-b3{left:749px;width:220px;height:147px;}
+.l3v-p,.l3v .l3v-i{position:absolute;left:0;top:0;width:100%;height:100%;}
+.l3v .l3v-gl{left:-6.3063%;top:-9.4595%;width:112.6126%;height:118.9189%;opacity:0;}   /* a glow's picture: the box and 14 px all round it */
+.l3v-top{transform-origin:49.9% 36.5%;} .l3v-left{transform-origin:36.6% 59.8%;} .l3v-right{transform-origin:62.4% 59.8%;}   /* each fruit's own middle */
 
+/* the shell's sky light (.sg-glow) breathes over the whole page, the card too: here it stays on the sky, so the room is the Figma's own.
+   The play button is seen through that light in the reference file, so it keeps its own copy, on the disc (its colour filter moves onto
+   the picture, under the light), placed by the window's size as the sky's own is - the same button, to the shade */
+body.l3v-page.is-start .sg-glow{z-index:0;}
+.sg-story.l3-cover .sg-card .sg-btn.sg-btn--art.sg-btn--play:not(.sg-waiting){filter:none;}
+.sg-story.l3-cover .sg-card .sg-btn.sg-btn--art.sg-btn--play:not(.sg-waiting) img{filter:saturate(1.45) contrast(1.12) drop-shadow(0 4px 8px rgba(11,61,140,.25));}
+.sg-story.l3-cover .sg-btn.sg-btn--play::after{content:"";position:absolute;left:0;top:0;width:140px;height:140px;clip-path:circle(48.5px at 70px 68.8px);pointer-events:none;opacity:.75;
+  background:radial-gradient(ellipse calc(38vw / var(--scale,1)) calc(25vh / var(--scale,1)) at 70px calc(29vh / var(--scale,1) - 170.7px),rgba(255,255,255,.34) 0%,rgba(255,255,255,.13) 45%,rgba(255,255,255,0) 72%);animation:sgBreathe 6.5s ease-in-out infinite;}
+
+/* the title's lettering (app.js ink): a gradient face with a light bevel along its top, on a dark edge that runs down into a thick
+   side - gold and plum, which suit this lilac wall. It is drawn as SVG text (one round-joined stroke - smooth at any size) on the
+   baseline of the real text, which is there but not seen */
+.l3v-ink{position:relative;z-index:0;display:inline-block;white-space:pre;font-family:var(--font-hi);font-weight:700;line-height:1.15;letter-spacing:0;color:transparent;text-shadow:none;}
+.l3v-ink svg{width:1px;height:1px;margin-right:-1px;overflow:visible;pointer-events:none;}
+.l3v-ink text{white-space:pre;stroke-linejoin:round;}
+.l3v-ks,.l3v-ke{fill:#2E0C52;stroke:#2E0C52;stroke-width:.112em;} .l3v-ke{fill:#4A1A7A;stroke:#4A1A7A;}
+.l3v-kh{fill:#FFF9D0;} .l3v-kf{fill:url(#l3vGold);}
+.l3v-defs{position:absolute;left:0;top:0;}
+
+/* the title: on the wall, level with the girl's face, over the middle of the table and as wide as its far edge, 40 px clear of her hair (user:
+   "make this exact same layout ... and adjust the same title text font, size and the placement accordingly": 56 px; it was 68, and ran into
+   her). Each word comes in on its own, once; .l3v-soft is its shadow on the wall */
+.sg-story.l3-cover .sg-content{top:85px;}
+.sg-story.l3-cover #sgTitle,.sg-story.l3-cover #sgTitle.compact{top:0;max-width:none;font-size:56px;font-weight:700;line-height:1.15;white-space:nowrap;word-spacing:.1em;text-shadow:none;}
+.l3v-w{transform-origin:50% 58%;}
+.l3v-soft{position:absolute;left:0;top:0;z-index:-1;font-style:normal;color:transparent;text-shadow:0 .13em .1em rgba(60,20,110,.3);}
+.l3v-soft::before{content:attr(data-t);content:attr(data-t) / "";}
+
+/* 3 + 3 + 3 = 9 and 3 × 3 = 9 (user: "3 , 3 and 9 of one colors and design style and the signe of plus , multiply and the equakls to of
+   one color"; then: "still ... looking odd inn colors and the digits also ... theire sizes are also looking big"): the digits as the
+   lesson writes its sums - Baloo 2 ExtraBold, flat #002F76 - at 64 px, the signs one deep rust that goes with the wood; both only with a
+   light lower edge (.l3v-dl), as if set into the tabletop. On this wood 8.5 : 1 and 4.5 : 1. .l3v-d a foot, sliding along the table
+   (app.js: x); .l3v-n what is on it: a digit from its baseline up, a sign (.l3v-sn) round its own middle - each pops out of its middle */
+.l3v-d{position:absolute;left:0;top:415px;width:0;height:0;}
+.l3v-n{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 -21px;} .l3v-sn{top:-21px;transform-origin:0 0;}
+.l3v-n svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;}
+.l3v-n text{font-family:var(--font-hi);font-weight:800;font-size:64px;text-anchor:middle;}
+.l3v-n text,.l3v-n path{stroke-linejoin:round;}
+.l3v-dl{fill:#FFF3D6;stroke:#FFF3D6;stroke-width:.8px;} .l3v-df{fill:#002F76;}
+.l3v-sn .l3v-dl{stroke-width:3.2px;} .l3v-sn .l3v-df{fill:#A53506;stroke:#A53506;stroke-width:2.4px;}
+.l3v-star{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;background:#FFFFFF;
+  clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);}
+/* what moves keeps a layer of its own (made ready under the loader): a beat only moves it, nothing is drawn again. The lettering gives
+   its layers up once the page has settled (app.js built), so a new window size draws it sharp */
+.l3v-b,.l3v-p{will-change:transform;} .l3v .l3v-gl{will-change:opacity;}
+.l3v-live .l3v-w,.l3v-live .l3v-n{will-change:transform,opacity;} .l3v-live .l3v-d{will-change:transform;}
 /* ---------- shared ---------- */
 @keyframes l3Shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
 @keyframes l3Pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}

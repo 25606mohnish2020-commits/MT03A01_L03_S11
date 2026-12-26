@@ -11764,7 +11764,7 @@ const ANIM_ASSETS = ["loader.webp", "new_landing_swiftee_anim.webp", "peeking_ta
    Our lines (PHASE_GATE_TITLE) and clips (vo_pt_*) are unchanged. Every screen starts the bird from frame 0: a fresh
    blob: URL of the one download (Assets.fresh). */
 const PEEK_UP_SRC = "assets/gif/peeking_talk_up.webp";
-const PHASE_GATE_CUE_MS = { tutorial: 3850, guided: 5525, practice: 1425 };   // [L3S11] where each headline starts in vo_pt_* of this lesson   // HI02H11's title_cue_ms - where the headline is said in its clips (copied as they are)
+const PHASE_GATE_CUE_MS = { tutorial: 3075, guided: 5525, practice: 1425 };   // [L3S11] where each headline starts in vo_pt_* of this lesson (tutorial, the screen after the play button: the clip of mt03a01l02s07-file2 and its time in it, user 2026-12-26)   // HI02H11's title_cue_ms - where the headline is said in its clips (copied as they are)
 function _fitGateTitle(){
   try{
     const t = $("phaseGateTitle"), im = $("phaseGateImg"), g = $("phaseGate");
@@ -12121,7 +12121,7 @@ const ASSET_SIZES = {
   "assets/Audio/vo_hint_t3a.mp3": 159208,
   "assets/Audio/vo_hint_t3b.mp3": 119894,
   "assets/Audio/vo_hint_t5b.mp3": 201252,
-  "assets/Audio/vo_landing.mp3": 432708,
+  "assets/Audio/vo_landing.wav": 293804,
   "assets/Audio/vo_num_1.mp3": 40732,
   "assets/Audio/vo_num_2.mp3": 40116,
   "assets/Audio/vo_num_3.mp3": 44946,
@@ -12131,7 +12131,7 @@ const ASSET_SIZES = {
   "assets/Audio/vo_ok_shabash.mp3": 53738,
   "assets/Audio/vo_pt_guided.mp3": 85293,
   "assets/Audio/vo_pt_practice.mp3": 110500,
-  "assets/Audio/vo_pt_tutorial.mp3": 199942,
+  "assets/Audio/vo_pt_tutorial.wav": 481976,
   "assets/Audio/vo_q_g1a.mp3": 191684,
   "assets/Audio/vo_q_g1b.mp3": 260148,
   "assets/Audio/vo_q_g2.mp3": 236754,
@@ -12280,8 +12280,6 @@ const ASSET_SIZES = {
   "assets/btn-play-round-waiting.svg": 2655,
   "assets/btn-play-round.svg": 2645,
   "assets/codex/bg_workshop.webp": 21600,
-  "assets/codex/cover_board.webp": 25516,
-  "assets/cover25/boy.webp": 88560,
   "assets/end_screen.webp": 33634,
   "assets/fonts/baloo2-600.woff2": 87020,
   "assets/fonts/baloo2-700.woff2": 86108,
@@ -12486,7 +12484,6 @@ const ASSET_SIZES = {
   "assets/swifty/laugh.webp": 738324,
   "assets/swifty/rest.webp": 76858,
   "assets/swifty/tryagain-cutout.webp": 811698,
-  "assets/swifty/wave-soft.webp": 2101024,
   "assets/t1/sfx_t1_heel1.wav": 11564,
   "assets/t1/sfx_t1_heel2.wav": 11564,
   "assets/t1/sfx_t1_heel3.wav": 11564,
@@ -12594,7 +12591,19 @@ const ASSET_SIZES = {
   "assets/t5b/t5b_shadow_e3815.svg": 694,
   "assets/t5b/t5b_shadow_e3816.svg": 691,
   "assets/t5b/t5b_shadow_e3817.svg": 688,
-  "assets/t5b/t5b_shadow_e3819.svg": 688
+  "assets/t5b/t5b_shadow_e3819.svg": 688,
+  "assets/title/title_girl.webp": 156188,
+  "assets/title/title_girl_lids.webp": 7900,
+  "assets/title/title_plate.webp": 22786,
+  "assets/title/title_plate_glow.webp": 22918,
+  "assets/title/title_pom_left.webp": 8822,
+  "assets/title/title_pom_left_glow.webp": 9782,
+  "assets/title/title_pom_right.webp": 8742,
+  "assets/title/title_pom_right_glow.webp": 9994,
+  "assets/title/title_pom_top.webp": 10080,
+  "assets/title/title_pom_top_glow.webp": 10556,
+  "assets/title/title_room.webp": 19950,
+  "assets/title/title_table.webp": 73498
 };
 /* @asset-sizes:end */
 /* (round 12, point 1) a Codex picture once it ships (listed in ASSET_SIZES - codex.md), else null: the drawn stand-in stays */
@@ -12727,8 +12736,10 @@ const Assets = (function(){
     /* CRIT: the landing - what the boot loader waits for */
     /* the cover: its room (or, round 9, the Codex scene) and the two children */
     const BRK = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_break");   // (round 9: its own scene once Codex has made it)
-    const WRT = !!(CARD.landing_hero && (CARD.landing_hero.kind === "hto_write" || CARD.landing_hero.kind === "rep_mul"));   // [L3S11] rep_mul: the same board cover   // (round 12: the chalkboard - no room, no children)
-    const COVER = WRT ? (Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_board.webp") ? ["codex/cover_board.webp"] : []).concat(
+    const WRT = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_write");   // (round 12: the chalkboard - no room, no children)
+    const REP = !!(CARD.landing_hero && CARD.landing_hero.kind === "rep_mul");     // [L3S11 cover] its room, table, plates and pomegranates
+    const COVER = REP ? Object.keys(ASSET_SIZES).filter(f => f.indexOf("assets/title/") === 0).map(f => f.slice(7))
+                : WRT ? (Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_board.webp") ? ["codex/cover_board.webp"] : []).concat(
                     Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/cover25/boy.webp") ? ["cover25/boy.webp"] : [])
                 : [BRK && Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_scene.webp") ? "codex/cover_scene.webp" : "cover25/room.webp",
                    "cover25/girl.webp", "cover25/boy.webp"];
@@ -12736,11 +12747,8 @@ const Assets = (function(){
      "btn-play-round-waiting.svg", "btn-play-round.svg", "bgdeco_star.svg", "bgdeco_star_o.svg", "bgdeco_spark.svg",
      ...((CARD.landing_hero && CARD.landing_hero.people) || []).map(w => (pvChar(w, true) || pvChar(w)).slice(7)),
      ...PVLanding.files(CARD.landing_hero)].forEach(f => add("assets/" + f, CRIT));
-    /* Swiftee's wave: the sprite sheet sgMascotPlayer draws - its Blob is decoded off the main thread under the loader ([smooth load]
-       2026-12-17); the old animated picture only where there is no sheet player (else it comes with the rest, shown only if the player fails) */
-    const WAVE = window.SwiftieSprites && window.SWIFTY_SHEETS && SWIFTY_SHEETS.wave && known(SWIFTY_SHEETS.wave.src) ? SWIFTY_SHEETS.wave.src : null;
-    add(WAVE || art("new_landing_swiftee_anim.webp"), CRIT);
-    add(FONTS[0], CRIT);                                                            // the title's weight; the others next
+    add(art("new_landing_swiftee_anim.webp"), CRIT);                                // Swiftee's wave: the clip sgMascotPlayer draws, decoded under the loader
+    add(FONTS[0], CRIT); if(REP) add(FONTS[1], CRIT);                                // the title's weights ([L3S11 cover]: 800 its digits, 700 its title); the others next
     add(vo("vo_landing"), CRIT);
     /* each slide, in lesson order: whenSlide's lists */
     const ids = Object.keys(A.audio || {});
@@ -12976,11 +12984,74 @@ function boot(){
   window.addEventListener("pointerdown", ()=>{ if(onLandingNow() && !startWaiting()) armStartPulse(); }, true);
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(replayTap(null, "landing_chip")) playLanding(); };   // [QA 11] the landing chip reports audio_replayed too
-  /* The original wave, repackaged at native resolution as a sprite sheet.
-     One canvas keeps the last frame painted while the cover is busy loading.
-     The gesture, existing frame timings and play-once behavior are retained. */
-  /* [smooth load] its sheet is decoded from the lesson's own download of the file (off the main thread), under the boot loader */
-  const sgMascotPlayer = window.SwiftieSprites ? SwiftieSprites.landing(document.querySelector(".sg-mascot"), { blob: src => Assets.blobOf(src) }) : null;
+  /* Swiftee's wave (user 2026-12-26: "make the standing bird ... exactly the same as of this reference file", mt03a01l02s07-file2): the
+     original animated clip, played as that page plays it - decoded off the main thread, one frame ahead of the one on show, and drawn on
+     a canvas of the screen's own resolution; where a browser cannot decode the frames, the clip itself in the <img>. It plays once and
+     its last frame stays. ([smooth load] kept: the first frame goes in place under the boot loader - show) */
+  const sgMascotPlayer = (()=>{
+    const img = document.querySelector(".sg-mascot");
+    if(!img) return null;
+    const url = img.getAttribute("data-src") || (img.getAttribute("src") || "").split("?")[0], TYPE = "image/webp";
+    let dec = null, count = 0, first = null, ok = false, dead = false, blob = null, blobUrl = "", pending = true, cv = null, ctx = null;
+    const shown = ()=> new Promise(res =>{
+      if(img.complete && img.naturalWidth) return res();
+      img.onload = ()=> res(); img.onerror = ()=>{ img.style.display = "none"; res(); };
+    });
+    const asImg = src =>{ img.removeAttribute("data-src"); img.src = src; return shown(); };
+    const ready = (async ()=>{                                     // fetch + decode start at once, under the loader
+      let buf = null;
+      try{ const b = await Assets.blobOf(url); if(b){ blob = new Blob([b], { type: TYPE }); buf = await blob.arrayBuffer(); } }catch(e){}   // the loader's one download (Assets, CRIT)
+      if(!buf){ pending = false; return asImg(url); }
+      try{
+        if(typeof ImageDecoder !== "undefined" && !(ImageDecoder.isTypeSupported && !(await ImageDecoder.isTypeSupported(TYPE)))){
+          dec = new ImageDecoder({ data: buf, type: TYPE });
+          await dec.tracks.ready; count = dec.tracks.selectedTrack.frameCount;
+          first = (await dec.decode({ frameIndex: 0 })).image;
+          ok = count > 0 && !dead;
+        }
+      }catch(e){ ok = false; }
+      pending = false;
+      if(!ok) return asImg(blobUrl = URL.createObjectURL(blob));
+    })().catch(()=>{ ok = false; pending = false; });
+    const draw = f => { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(f, 0, 0, cv.width, cv.height); };   // one task: never shown half-drawn
+    function show(){                                               // his canvas in place, the first frame on it
+      if(cv) return true;
+      if(!ok || !img.isConnected) return false;
+      try{
+        const r = img.getBoundingClientRect(), c = document.createElement("canvas"); c.className = img.className; c.dataset.legacyAnimation = "wave";
+        c.width = Math.max(1, Math.round(r.width * (window.devicePixelRatio || 1))); c.height = Math.max(1, Math.round(c.width * first.displayHeight / first.displayWidth));
+        c.setAttribute("role", "img"); c.setAttribute("aria-label", img.getAttribute("alt") || "");
+        ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high"; cv = c; draw(first); img.replaceWith(c);
+        return true;
+      }catch(e){ cv = null; return false; }
+    }
+    function start(){                                              // the loader lifting; false = keep the <img>
+      if(!show()){ dead = true; return false; }
+      let i = 0, cur = first, due = performance.now() + (cur.duration || 90000) / 1000;   // VideoFrame.duration is in us
+      let next = count > 1 ? dec.decode({ frameIndex: 1 }) : null;
+      const step = async ()=>{
+        if(!next){ cur.close(); dec.close(); return; }             // plays once: the last frame stays drawn
+        let n; try { n = (await next).image; } catch(e){ return; }  // a failed decode: the frame on show simply stays
+        const wait = due - performance.now();
+        if(wait > 1) await new Promise(res => setTimeout(res, wait));
+        draw(n); cur.close(); cur = n; i++;
+        due = Math.max(due, performance.now() - 30) + (n.duration || 90000) / 1000;
+        next = i + 1 < count ? dec.decode({ frameIndex: i + 1 }) : null;   // decoded while this one is on show
+        step();
+      };
+      step();
+      return true;
+    }
+    /* the plain <img>: the wave from frame 0 again - a fresh blob: URL of the same bytes (file://: a cache-bust of the
+       local file). Still downloading (the watchdog lifted the loader first): it shows from frame 0 when it lands. */
+    function restart(){
+      if(!img.isConnected || pending) return;
+      const old = blobUrl;
+      if(blob){ img.src = blobUrl = URL.createObjectURL(blob); if(old) URL.revokeObjectURL(old); }
+      else img.src = url + "?r=" + Date.now();
+    }
+    return { show, start, restart, ready };
+  })();
   // ---- [engine JS] r4/P2 boot loader: the loader until the LANDING's own files are in (Assets: CRIT + Swiftee's wave),
   // then it dismisses ITSELF into the landing (NO tap gate) - the rest of the lesson keeps loading behind the landing.
   // A 10s watchdog never strands the child; .done dedups the two. The same handler adds body.loaded (unblocks the
@@ -18102,93 +18173,239 @@ PVModules.HTO_ROCKET = {
 })();
 
 /* ============================================================================================
-   [L3S11 cover] THE TITLE PAGE OF MT03A01_L03_S11 - the reference build's chalkboard cover (the board, the boy at the right
-   edge turned to it, Swiftie in the left corner, the round play button under it), with this lesson's own content on the
-   board, in step with the greeting (vo_landing, 13.5 s):
-     "नमस्ते, दोस्त!" (0.1 s)               the boy rises in; four pots drop onto the board, one after another
-     "जब हमें एक ही संख्या …" (2.55 s)      a 3 under each pot, with the + signs: 3 + 3 + 3 + 3
-     "… बार-बार जोड़नी हो" (4.3 s)          the four 3s nod in turn
-     "आइए, गुणा की मदद से …" (8.8 s)        = 4 × 3 below: the 4 (orange: how many pots) as the pots glow, the 3 (blue:
-                                            in each pot) as the 3s glow; a burst of light; the boy hops
-   It restarts with the greeting and plays once; the play button waits for it ("sg-cover-built"). Colours as the lesson's
-   tutorial: orange = number of groups, blue = size of each group. (The deck's page 1: "Reveal pots, addition, then
-   multiplication. Start after VO.")
+   [L3S11 cover] THE TITLE PAGE OF MT03A01_L03_S11 (user 2026-12-26: "make the exact same screen layout inside the white frame as shown
+   in this figma reference ... completely synced with this vo"; then: "Instead of the 3 baskets make these three plates of the
+   pomegranates ... make 3 + 3 + 3 = 9 also with animation completely synced with the vo of the bg before and then change it to 3 x 3 = 9
+   on the same table"; then: "Now make this exact same layout ... and adjust the same title text font, size and the placement accordingly
+   and also add a very smooth eyes blinking animation of this standing girl") - the room, the table, the three plates and the girl of Figma
+   535-28 (she is 537-42, laid over that frame), the title on the wall beside her, the sum and then the product on the tabletop, in step
+   with the greeting (vo_landing, 6.12 s; the words' times are measured on its waveform); the girl blinks every 10 s, on her own time:
+     "नमस्ते दोस्त!" (0.26 s)                बार / बार / जोड़ना ,
+     "मैं हूँ स्विफ्टी।" (1.54)                  गुणा / करना / है।
+     "आज हम" (3.06)                         the plates light one by one, a 3 coming up in front of each
+     "जोड़" (3.64)                           the 3s draw together, + and + between them
+     "की मदद से" (3.86 / 4.00)                =, 9: all nine pomegranates pop - 3 + 3 + 3 = 9
+     "गुणा" (4.68)                           the sum folds up: a + turns into ×, the three plates pop, the last 3 melts into the second
+     "करना" (5.00)                          the three pomegranates of each plate, one, two, three
+     "सीखेंगे।" (5.32)                        all nine at once - 3 × 3 = 9; then everything settles
+   THE TEXT MOVES ONCE (user, the same day: "Dont make the text ... showing bouncing animation again and again it should onlly happen
+   once synced with the audio"): a word of the title, a digit, a sign comes in with a single pop on its beat and is still from then on;
+   the later beats are the plates' and the fruits' own. And only with the voice: where the browser refuses sound before the first tap,
+   the title stands there, still, and all of it plays with the voice at that tap (each word of the title then pops once, in its place).
+   A plate or a fruit lit = the lesson's highlight: it pops a little in a soft cream-gold glow. The play button waits for the voice and
+   for this ("sg-cover-built"). From the speaker the line plays again: the title stays still, the sum and the product are built anew.
    ============================================================================================ */
 (function(){
-  const hero = CARD.landing_hero, gate = $("startGate");
-  if(!hero || hero.kind !== "rep_mul" || !gate || typeof gsap === "undefined") return;
+  const hero = CARD.landing_hero, gate = $("startGate"), title = $("sgTitle");
+  if(!hero || hero.kind !== "rep_mul" || !gate || !title || typeof gsap === "undefined") return;
   const card = gate.querySelector(".sg-card"); if(!card) return;
-  gate.classList.add("sg-tt", "sg-story", "l3-cover");
-  const has = f => Object.prototype.hasOwnProperty.call(ASSET_SIZES, f);
-  const ART = "assets/codex/cover_board.webp", art = has(ART);
-  const scene = document.createElement("div"); scene.className = "cb-scene cw-scene" + (art ? " cw-art" : "");
-  scene.setAttribute("role", "img"); scene.setAttribute("aria-label", CARD.title.hi + ": 3 + 3 + 3 + 3 = 4 × 3");
-  scene.innerHTML = art ? '<img class="cb-art" src="' + ART + '" alt="">'
-    : '<i class="cw-board"></i><i class="cw-tray"><b class="cw-chalk"></b><b class="cw-chalk cw-chalk2"></b><b class="cw-duster"></b></i>';
+  gate.classList.add("sg-tt", "sg-story", "l3-cover", "l3v-live");
+  document.body.classList.add("l3v-page");   // (style.css: the sky's light stays on the sky)
+  /* ---- the scene */
+  const pic = (f, c) => '<img class="' + c + '" src="assets/title/title_' + f + '.webp" alt="" draggable="false">';
+  const svg = s => '<svg aria-hidden="true" focusable="false">' + s + '</svg>';
+  /* the title's lettering (style.css): side, side, edge, bevel, face - each the text again, on the baseline of the real one */
+  const ink = t => svg([["ks", ".068em"], ["ks", ".034em"], ["ke", 0], ["kh", 0], ["kf", ".022em"]]
+    .map(k => '<text class="l3v-' + k[0] + '" y="1" dy="' + k[1] + '">' + t + '</text>').join("")) + t;
+  /* the sum's and the product's: a light lower edge, then the face - flat, as the lesson writes its sums. A digit is type, its middle on
+     the baseline at 0, 0; a sign is drawn round its own middle, + and × the same cross, so that one turned by 45 degrees is the other */
+  const LAY = [["dl", 2], ["df", 0]];
+  const digit = t => svg(LAY.map(k => '<text class="l3v-' + k[0] + '" y="' + k[1] + '">' + t + '</text>').join(""));
+  const sign = d => svg(LAY.map(k => '<path class="l3v-' + k[0] + '" transform="translate(0 ' + k[1] + ')" d="' + d + '"/>').join(""));
+  const cross = (a, t, deg) =>{ const h = a / 2, k = t / 2, c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+    return "M" + [[-k, -h], [k, -h], [k, -k], [h, -k], [h, k], [k, k], [k, h], [-k, h], [-k, k], [-h, k], [-h, -k], [-k, -k]]
+      .map(p => (p[0] * c - p[1] * s).toFixed(2) + "," + (p[0] * s + p[1] * c).toFixed(2)).join("L") + "Z"; };
+  const PLUS = sign(cross(28, 8.4, 0)), TIMES = sign(cross(29, 8.4, 45)), EQUALS = sign([-11.3, 3.7].map(y => "M-13.5," + y + "H13.5V" + (y + 7.6) + "H-13.5Z").join(""));
+  const grad = (id, y1, y2, stops) => '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + y1 + '" y2="' + y2 + '">'
+    + stops.map(c => '<stop offset="' + c[0] + '" stop-color="' + c[1] + '"/>').join("") + '</linearGradient>';
+  const scene = document.createElement("div"); scene.className = "cb-scene l3v";
+  scene.setAttribute("role", "img"); scene.setAttribute("aria-label", CARD.title.hi + " 3 + 3 + 3 = 9, 3 × 3 = 9");
+  scene.innerHTML = '<svg class="l3v-defs" width="1" height="1" aria-hidden="true"><defs>'
+    + grad("l3vGold", -49.8, 12.8, [[0, "#FFEE86"], [.333, "#FFD231"], [.53, "#FFB912"], [.766, "#FF8E0A"], [1, "#FF7A00"]])   // (px from the baseline: the title's 56px letters)
+    + '</defs></svg>'
+    + pic("room", "l3v-room") + '<i class="l3v-shade"></i>' + pic("table", "l3v-table")
+    + [1, 2, 3].map(k => '<div class="l3v-b l3v-b' + k + '">' + pic("plate_glow", "l3v-gl l3v-bg") + pic("plate", "l3v-i")
+      + ["top", "left", "right"].map(p => '<span class="l3v-p l3v-' + p + '">' + pic("pom_" + p + "_glow", "l3v-gl l3v-pg") + pic("pom_" + p, "l3v-i") + '</span>').join("") + '</div>').join("")
+    /* 3 + 3 + 3 = 9: each on a foot of its own that slides along the table; the first + has the × on its foot too */
+    + [["three"], ["plus", "times"], ["three"], ["plus"], ["three"], ["equals"], ["nine"]].map(g => '<span class="l3v-d">'
+      + g.map(k => '<b class="l3v-n' + (/three|nine/.test(k) ? '">' + digit(k === "nine" ? 9 : 3) : ' l3v-sn">' + { plus: PLUS, times: TIMES, equals: EQUALS }[k]) + '</b>').join("") + '</span>').join("")
+    + '<i class="l3v-star"></i>'.repeat(7)
+    /* the girl at the end of the table (Figma 537-42); over her eyes the canvas of her blink */
+    + '<div class="l3v-girl">' + pic("girl", "l3v-i") + '<canvas class="l3v-lids" width="1" height="1" aria-hidden="true"></canvas></div>';
   card.insertBefore(scene, card.firstChild);
-  const add = (p, tag, cls)=>{ const e = document.createElement(tag); e.className = cls; p.appendChild(e); return e; };
-  const KID = "assets/cover25/boy.webp", kid = has(KID) ? add(scene, "img", "cw-kid") : null;
-  if(kid){ kid.src = KID; kid.alt = ""; kid.draggable = false; }
-  const lay = add(scene, "div", "l3c");
-  /* scene px (1213 x 630): the board's face x 270-943, y 136-466, centred on x 606 */
-  const POT = (CARD.assets && CARD.assets.image && CARD.assets.image.hero_pots) || "assets/Images/hero_pots.png";
-  const CX = 606, GAP = 150, xs = [0, 1, 2, 3].map(i => CX + (i - 1.5) * GAP);
-  const pots = xs.map((x, i)=>{ const p = add(lay, "i", "l3c-pot");
-    p.style.left = (x - 56) + "px"; p.style.backgroundImage = 'url("' + POT + '")';
-    p.style.backgroundPosition = (i % 2 ? "100%" : "0%") + " 0%"; return p; });   // (the picture's top pair: both sit at the same height)
-  const threes = xs.map(x =>{ const t = add(lay, "b", "l3c-n l3c-3"); t.textContent = "3"; t.style.left = (x - 40) + "px"; return t; });
-  const pluses = [0, 1, 2].map(i =>{ const t = add(lay, "b", "l3c-op l3c-plus"); t.textContent = "+"; t.style.left = ((xs[i] + xs[i + 1]) / 2 - 30) + "px"; return t; });
-  const eqRow = add(lay, "div", "l3c-eq");
-  eqRow.innerHTML = '<b class="l3c-op">=</b><b class="l3c-tile l3c-t4">4</b><b class="l3c-op">×</b><b class="l3c-tile l3c-t3">3</b>';
-  const [eqS, t4, xS, t3] = [...eqRow.children];
-  let tl = null, finished = false;
-  const built = ()=>{ finished = true; if(!window.__sgCoverBuilt){ window.__sgCoverBuilt = true; document.dispatchEvent(new Event("sg-cover-built")); } };
-  const burst = ()=>{ const r = eqRow.getBoundingClientRect(), s = scene.getBoundingClientRect(), k = (s.width / 1213) || 1;
-    const cx = (r.left - s.left + r.width / 2) / k, cy = (r.top - s.top + r.height / 2) / k;
-    for(let i = 0; i < 8; i++){ const e = add(lay, "i", "cb-glint"), a = i * Math.PI / 4;
-      gsap.timeline({ onComplete: ()=> e.remove() }).fromTo(e, { x: cx, y: cy, scale: .2, opacity: 0, rotation: 45 },
-        { x: cx + Math.cos(a) * 170, y: cy + Math.sin(a) * 60, scale: 1, opacity: 1, duration: .3, ease: "power2.out" }).to(e, { opacity: 0, scale: .2, duration: .3 }); } };
-  function build(){
+  scene.querySelectorAll("img").forEach(im =>{ if(im.decode) im.decode().catch(()=>{}); });   // (decoded under the loader, not as they show)
+  /* ---- the title: a piece per word; its text stays the card's own (user: "बार बार जोड़ना , गुणा करना है।" - the comma stands off जोड़ना, as
+     typed: it is part of that word's piece, a space away, and comes in with it) */
+  const words = [], text = title.textContent.trim();
+  title.textContent = "";
+  text.split(/\s+(?=[^\s,।])/).forEach((t, i)=>{
+    if(i) title.appendChild(document.createTextNode(" "));
+    const e = document.createElement("span"); e.className = "l3v-ink l3v-w"; e.setAttribute("data-t", t); e.innerHTML = ink(t.replace(/&/g, "&amp;").replace(/</g, "&lt;"));
+    ["l3v-soft"].forEach(c =>{ const x = document.createElement("i"); x.className = c; x.setAttribute("data-t", t); x.setAttribute("aria-hidden", "true"); e.appendChild(x); });
+    title.appendChild(e); words.push(e); });
+  const all = (s, r) => [...(r || scene).querySelectorAll(s)];
+  const plates = all(".l3v-b"), bGlow = all(".l3v-bg"), poms = plates.map(b => all(".l3v-p", b)), pGlow = plates.map(b => all(".l3v-pg", b));
+  const feet = all(".l3v-d"), nums = all(".l3v-n"), stars = all(".l3v-star");
+  const [fa, fp, fb, fq, fc, fe, fn] = feet, [na, plus, times, nb, plus2, nc, eq, nine] = nums, HID = .001;   // (HID: not seen, yet its layer is drawn and ready)
+  /* where they stand (scene px, along the table): each 3 in front of its plate; the sum; the product */
+  const UNDER = [354, 607, 858], row = (n, w) => Array.from({ length: n }, (_, k) => 606 + (k - (n - 1) / 2) * w), SUM = row(7, 62), PRO = row(5, 68);
+  /* the beats, s into the clip */
+  const AT = { words: [.26, .48, .86, 1.54, 1.76, 1.96], plate: [3.06, 3.2, 3.34], join: 3.5, plus: [3.64, 3.73], equals: 3.86, nine: 4,
+    fold: 4.68, each: 5, all: 5.32, rest: 5.8, end: 6.1 };
+  let tl = null, finished = false, phase = "", restT = 0, titleIn = false, standing = false;   // (titleIn: the title has come in, once and for all; standing: it is up, still, sound being refused)
+  /* settled: the lettering gives up its own layers once the play button is in (style.css: drawn sharp again at any new window size) */
+  const built = ()=>{ finished = true; clearTimeout(restT); restT = setTimeout(()=> gate.classList.remove("l3v-live"), 1100);
+    if(!window.__sgCoverBuilt){ window.__sgCoverBuilt = true; document.dispatchEvent(new Event("sg-cover-built")); } };
+  /* how the title takes part: "first" - it comes in word by word; "standing" - it is up already (sound was refused before the tap): each
+     word pops once, in its place; "in" - it has had its one entrance (the speaker's replay): it stays still. The rest starts over */
+  function build(how){
     if(tl) tl.kill();
-    lay.querySelectorAll(".cb-glint").forEach(e => e.remove());
-    gsap.set(pots, { y: -70, opacity: 0, scale: 1, filter: "none" });
-    gsap.set(threes.concat(pluses), { opacity: 0, scale: .4, y: 0 });
-    gsap.set([eqS, xS], { opacity: 0 }); gsap.set([t4, t3], { opacity: 0, scale: .3 });
-    if(kid) gsap.set(kid, { y: 90, opacity: 0 });
-    finished = false;
-    tl = gsap.timeline({ paused: true, onComplete: built }); scene._coverTimeline = tl;
-    if(kid) tl.to(kid, { y: 0, opacity: 1, duration: .7, ease: "back.out(1.5)" }, .1);
-    pots.forEach((p, i)=> tl.to(p, { y: 0, opacity: 1, duration: .55, ease: "bounce.out" }, .35 + i * .22));
-    threes.forEach((t, i)=>{ tl.to(t, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.4)" }, 2.6 + i * .36);
-      if(i < 3) tl.to(pluses[i], { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, 2.78 + i * .36); });
-    threes.forEach((t, i)=> tl.to(t, { scale: 1.3, duration: .16, yoyo: true, repeat: 1, ease: "power1.out" }, 4.35 + i * .26));
-    tl.to(eqS, { opacity: 1, duration: .3 }, 8.9);
-    tl.to(t4, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.2)" }, 9.15)
-      .to(pots, { scale: 1.12, duration: .18, yoyo: true, repeat: 1, ease: "power1.out", stagger: .06 }, 9.15);
-    tl.to(xS, { opacity: 1, duration: .3 }, 9.6);
-    tl.to(t3, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.2)" }, 9.85)
-      .to(threes, { scale: 1.3, duration: .18, yoyo: true, repeat: 1, ease: "power1.out", stagger: .06 }, 9.85);
-    tl.call(burst, null, 10.5);
-    if(kid) tl.to(kid, { keyframes: [{ y: -18, duration: .2, ease: "power2.out" }, { y: 0, duration: .45, ease: "bounce.out" }] }, 10.6);
-    tl.to({}, { duration: .3 }, 11.1);
+    finished = false; clearTimeout(restT); gate.classList.add("l3v-live");
+    const flat = a => [].concat(...a), fruit = flat(poms), lit = flat(pGlow), t = tl = gsap.timeline({ paused: true, onComplete: built, defaults: { immediateRender: false } }); scene._coverTimeline = tl;
+    const start = (set, at)=>{ [fa, fb, fc].forEach((f, k)=> set(f, { x: UNDER[k] }, at)); set(fp, { x: SUM[1] }, at); set(fq, { x: SUM[3] }, at); set(fe, { x: SUM[5] }, at); set(fn, { x: SUM[6] }, at);
+      set(nums, { scale: 1, rotation: 0 }, at); set(times, { rotation: -45, scale: .93 }, at); };
+    gsap.killTweensOf(words); gsap.set(words, { opacity: how === "first" ? HID : 1, scale: 1, y: 0, rotation: 0 });
+    if(how === "first"){ gsap.set(nums, { opacity: HID }); gsap.set(stars, { opacity: 0 }); gsap.set(plates.concat(fruit), { scale: 1 }); gsap.set(bGlow.concat(lit), { opacity: 0 }); start((e, v)=> gsap.set(e, v)); }
+    else { t.to(nums, { opacity: HID, duration: .24, ease: "none" }, 0).to(stars, { opacity: 0, duration: .1 }, 0)
+      .to(plates.concat(fruit), { scale: 1, duration: .24, ease: "sine.inOut" }, 0).to(bGlow.concat(lit), { opacity: 0, duration: .24, ease: "sine.inOut" }, 0); start((e, v, at)=> t.set(e, v, at), .26); }
+    /* the title, on the voice */
+    words.forEach((w, i)=>{ const at = AT.words[i] != null ? AT.words[i] : AT.words[AT.words.length - 1] + .18 * (i - AT.words.length + 1);
+      if(how === "first") t.fromTo(w, { scale: .5, y: 22, rotation: i % 2 ? 5 : -5 }, { scale: 1, y: 0, rotation: 0, duration: .58, ease: "back.out(1.9)" }, at)
+        .to(w, { opacity: 1, duration: .14, ease: "none" }, at);
+      else if(how === "standing") t.to(w, { scale: 1.07, y: -4, duration: .18, ease: "power2.out" }, at).to(w, { scale: 1, y: 0, duration: .36, ease: "sine.inOut" }, at + .18); });
+    /* a digit, a sign: one pop out of its own middle */
+    const come = (n, at)=> t.fromTo(n, { scale: .3 }, { scale: 1, duration: .42, ease: "back.out(1.9)" }, at).to(n, { opacity: 1, duration: .1, ease: "none" }, at);
+    const pop = (e, at, k)=> t.to(e, { scale: k, duration: .17, ease: "power2.out" }, at).to(e, { scale: 1.05, duration: .22, ease: "sine.inOut" }, at + .17);
+    const slide = (f, x, at, d)=> t.to(f, { x: x, duration: d, ease: "power2.inOut" }, at);
+    const plateLight = (on, at)=> t.to(bGlow, { opacity: on, duration: .24, ease: "sine.inOut" }, at);
+    /* आज हम: plate after plate lights with its pomegranates - they stay lit to the end - and its 3 comes up in front of it */
+    plates.forEach((b, k)=>{ const at = AT.plate[k];
+      t.to(b, { scale: 1.06, duration: .2, ease: "power2.out" }, at).to(b, { scale: 1, duration: .3, ease: "sine.inOut" }, at + .2).to(bGlow[k], { opacity: 1, duration: .2, ease: "power1.out" }, at);
+      poms[k].forEach((p, j)=>{ pop(p, at + j * .04, 1.12); t.to(pGlow[k][j], { opacity: 1, duration: .18, ease: "power1.out" }, at + j * .04); });
+      come([na, nb, nc][k], at + .02); });
+    /* जोड़ की मदद से: they draw together into 3 + 3 + 3, = 9 */
+    [[fa, 0], [fb, 2], [fc, 4]].forEach(f => slide(f[0], SUM[f[1]], AT.join, .42));
+    come(plus, AT.plus[0]); come(plus2, AT.plus[1]); plateLight(0, AT.equals); come(eq, AT.equals); come(nine, AT.nine); pop(fruit, AT.nine, 1.13);
+    /* गुणा: the sum folds up, smoothly. The first + turns (×, the same cross, comes in over it as they turn) and the second one spins away
+       as the 3s on its two sides move into its place, the last one melting into the other (never a "33"); the rest closes up. The three
+       plates pop: the first 3 */
+    [[fa, 0], [fp, 1], [fe, 3], [fn, 4]].forEach(f => slide(f[0], PRO[f[1]], AT.fold, .38)); slide(fb, PRO[2], AT.fold, .34); slide(fc, PRO[2], AT.fold, .34);
+    t.to(nc, { scale: .7, duration: .24, ease: "power1.in" }, AT.fold + .04).to(nc, { opacity: 0, duration: .13, ease: "none" }, AT.fold + .09);
+    t.to(plus, { rotation: 45, duration: .36, ease: "power2.inOut" }, AT.fold).to(times, { rotation: 0, scale: 1, duration: .36, ease: "power2.inOut" }, AT.fold)
+      .to(times, { opacity: 1, duration: .14, ease: "none" }, AT.fold + .06).to(plus, { opacity: 0, duration: .04, ease: "none" }, AT.fold + .2)
+      .to(plus2, { rotation: 90, scale: .2, duration: .22, ease: "power2.in" }, AT.fold).to(plus2, { opacity: 0, duration: .08, ease: "none" }, AT.fold + .14);
+    t.to(plates, { scale: 1.06, duration: .18, ease: "power2.out" }, AT.fold).to(plates, { scale: 1, duration: .28, ease: "sine.inOut" }, AT.fold + .18); plateLight(1, AT.fold);
+    /* करना: the second 3 - in each plate its three pomegranates, one, two, three */
+    plateLight(0, AT.each); poms.forEach(ps => ps.forEach((p, j)=> pop(p, AT.each + j * .06, 1.15)));
+    /* सीखेंगे: the nine at once, a few sparks round the 9 (x, y from its middle, size, colour - clear of the =) */
+    pop(fruit, AT.all, 1.16);
+    [[-37, -20, .55, "#FFFFFF"], [-20, -36, .45, "#FFF27A"], [21, -37, .55, "#FFFFFF"], [39, -21, .7, "#FFF27A"], [58, -5, .5, "#FFFFFF"], [42, 14, .6, "#FFF27A"], [-37, 10, .4, "#FFFFFF"]]
+      .forEach((p, i)=>{ const s = stars[i], ox = PRO[4], oy = 394; s.style.background = p[3];
+        t.fromTo(s, { x: ox + p[0] * .55, y: oy + p[1] * .55, scale: .2, rotation: -25 }, { x: ox + p[0], y: oy + p[1], scale: p[2], rotation: 20, duration: .42, ease: "power2.out" }, AT.all + .06)
+          .to(s, { opacity: 1, duration: .07, ease: "none" }, AT.all + .06).to(s, { scale: .1, opacity: 0, duration: .26, ease: "sine.in" }, AT.all + .5); });
+    t.to(fruit, { scale: 1, duration: .3, ease: "sine.inOut" }, AT.rest).to(lit, { opacity: 0, duration: .3, ease: "sine.inOut" }, AT.rest);
+    t.to({}, { duration: .01 }, AT.end - .01);
   }
-  const final = ()=>{ if(tl) tl.kill(); gsap.set(pots, { y: 0, opacity: 1, scale: 1 }); gsap.set(threes.concat(pluses, [eqS, xS, t4, t3]), { opacity: 1, scale: 1 });
-    if(kid) gsap.set(kid, { y: 0, opacity: 1 }); built(); };
-  build();
+  /* 3 × 3 = 9, at once (reduced motion) */
+  const final = ()=>{ if(tl) tl.kill(); gsap.set(words, { opacity: 1, scale: 1, y: 0, rotation: 0 }); [[fa, 0], [fp, 1], [fb, 2], [fc, 2], [fe, 3], [fn, 4]].forEach(f => gsap.set(f[0], { x: PRO[f[1]] }));
+    gsap.set(nums, { scale: 1, rotation: 0, opacity: 0 }); gsap.set([na, times, nb, eq, nine], { opacity: 1 });
+    gsap.set([plates, ...poms], { scale: 1 }); gsap.set([bGlow, ...pGlow, stars], { opacity: 0 }); built(); };
+  build("first");
+  /* ---- the girl's eyelids (user 2026-12-26: "add a very smooth eyes blinking animation of this standing girl ... should repeat after every
+     10 seconds ... very smooth and perfection"). Drawn, not swapped pictures: every screen frame has its own place on the way. Over her eyes
+     lies a small canvas, seen only while she blinks: her upper lash line comes down over the eye, its lashes turning with it; behind it
+     comes the lid, in skin made from her own face's colours (title_girl_lids.webp: her skin round the open eye, under it the lids shut, without their lash lines); the lower lid
+     rises a little to meet it - and back. Open, the drawn lines lie exactly on the painted ones, so the canvas comes and goes unseen.
+     The canvas stands on whole px of the page (style.css .l3v-lids; BOX). Measured on her picture (1024 x 1536), in its px; an eye's own numbers are upright - her head is tilted by 18 degrees round (405, 355).
+     shut: the line the lids meet on - its middle, half its width, its height at the left and the right corner, its depth; th: its half
+     thickness from left to right; hi, lo: the open lash line's upper and lower edge, from its left end; rim: the lower lid's edge, with half its line's thickness;
+     lash: its outline as painted, where it stands on the open line (at) and on the shut one (to), and there which way it points (dir) and how long it is (len) */
+  const LIDS = (()=>{
+    const PX = 1024 / 338, BOX = [99, 94, 70, 40].map(v => v * PX), SKIN = [307, 290, 199, 112], P = s => s.split(" ").map(q => q.split(",").map(Number)), mix = (a, b, p)=> a + (b - a) * p;
+    const EYES = [
+      { shut: [54, 33.6, 5, 2, 13], th: [0.5, 1.5, 2.4, 2.9, 2.6, 0.5],
+        hi: P("21.5,7.9 20.4,4 19.9,0 19.6,-2.9 19.2,-6 19.3,-9.7 19.9,-13.4 19.3,-17.9 20.1,-22.2 22.1,-25.9 24.8,-29.2 28,-32 31.6,-34.2 35.5,-35.9 39.6,-36.8 43.8,-37.1 47.8,-37 51.7,-36.5 55.5,-35.7 59.1,-34.5 62.5,-33.2 65.8,-31.7 69,-30.1 72.1,-28.3 75,-26.2 77.8,-23.9 80.4,-21.4 82.9,-18.7 85.2,-15.7 87,-12.4 88.2,-8.8 88.6,-5 88.3,-1.2 87.7,2.4 86.6,5.9 85.2,9.2"),
+        lo: P("21.8,7.8 21,3.9 20.8,0 20.7,-2.8 20.5,-5.7 21,-9.2 21.9,-12.6 23.1,-15.9 24.6,-19.1 26.7,-22.1 29.4,-24.5 32.4,-26.3 35.8,-27.6 39.1,-28.5 42.5,-29 45.7,-29.2 48.9,-29.2 52,-28.8 55,-28.3 57.9,-27.6 60.7,-26.7 63.4,-25.6 65.9,-24.3 68.3,-22.8 70.7,-21.1 72.9,-19.2 75.1,-17.3 77.2,-15.1 79.1,-12.7 80.7,-10.1 82.1,-7.2 83.2,-4.2 84.2,-1.1 84.8,2.2 84.8,5.6 84.6,9.1"),
+        rim: P("21.3,7.3,0.7 22.9,12.4,1 25.7,18.4,1 29.8,23.8,1 36.1,27.1,1 44,28.7,1 52,28.7,0.9 60,27.8,0.55 68.2,25.8,0.36 75.6,21.7,0.24 81.2,16.2,0.13 84.8,9.1,0.35"),
+        lash: [{ at: 21.6, to: 21.2, dir: 66, len: 7.4, pts: P("66.2,-32.3 68.2,-32.8 69.6,-33.5 70.9,-34.9 72.4,-36.7 71.9,-34.8 71.1,-33.2 70.1,-31.9 69,-31 68.9,-30.4 69.5,-29.9 68.5,-27.5 65.5,-29.5") },
+          { at: 24.8, to: 25, dir: 52, len: 9, pts: P("72.1,-28.1 73.8,-27.2 75.8,-26.8 77.3,-26.8 79.2,-27 80.9,-27.4 82.5,-28.3 83.5,-29.3 84.1,-30.6 83.9,-28.9 83.4,-27.1 82.6,-25.4 81.2,-24.2 79.3,-23.5 79.1,-22.6 76.5,-21 72.5,-25") },
+          { at: 28.1, to: 28.8, dir: 34, len: 10.6, pts: P("79.1,-22.6 80.3,-21.2 81.8,-19.8 84.7,-18 86.8,-17.2 88.9,-16.8 91,-16.8 92.6,-17.6 94.3,-19 93.5,-17.2 92.2,-15.2 90.6,-13.7 89.1,-13.1 87.4,-13.2 87.6,-12.1 84.5,-11 78.5,-19") },
+          { at: 30.7, to: 32.6, dir: 13, len: 11.6, pts: P("87.2,-12.9 88.4,-10.8 89.8,-8.8 91.5,-7.3 93,-6.6 94.6,-6.2 96.4,-6.4 98.6,-7.5 97.4,-5.7 96,-4.4 94,-3.3 92.3,-2.7 90.6,-2.5 88.6,-2.5 88.2,-0.6 86,0 85,-9") }] },
+      { shut: [-53, 18.8, 3, 8.5, 9], th: [0.5, 2.5, 2.7, 2.2, 1.4, 0.5],
+        hi: P("-69.7,1.8 -70.3,-0.1 -70.6,-2 -71.9,-4.1 -72.6,-6.4 -73.1,-8.8 -73.9,-11.7 -75,-15.3 -75.8,-19.3 -75.6,-23.3 -74.3,-26.8 -72.2,-29.8 -69.3,-32 -65.9,-33.3 -62.1,-33.2 -58.4,-32 -55,-30.2 -52,-28.2 -49.5,-25.9 -47.4,-23.7 -45.7,-21.5 -44.2,-19.4 -43.1,-17.5 -42,-15.7 -41.1,-14.1 -40.3,-12.5 -39.6,-11 -38.9,-9.6 -38.7,-7.9"),
+        lo: P("-69.5,1.7 -69.5,-0.2 -69.7,-2 -69.5,-3.8 -69,-5.6 -68.7,-7.4 -68.8,-9.5 -69.2,-11.9 -69.3,-14.5 -69.1,-17.4 -68.4,-20.2 -67.2,-22.9 -65.2,-24.9 -62.7,-26 -59.8,-26 -56.9,-25.2 -54.3,-23.9 -52,-22.4 -50,-20.9 -48.3,-19.5 -46.8,-18 -45.5,-16.6 -44.3,-15.3 -43.3,-14 -42.3,-12.8 -41.4,-11.6 -40.5,-10.3 -39.7,-9.1 -38.8,-7.9"),
+        rim: P("-68.3,1.3,0.3 -66.5,5.4,0.4 -64,10.2,0.6 -61.5,16.4,0.8 -58.3,20.7,0.9 -54.7,23.3,0.9 -49.9,25.4,0.9 -45.1,25.5,0.9 -40.1,24.4,0.6 -36,22.6,0.12 -33.7,18.6,0.15 -33.1,13,0.2 -33.5,6.9,0.26 -34.9,0.9,0.36 -36.9,-4,0.5 -38.9,-7.9,0.6"),
+        lash: [{ at: 10.7, to: 10.7, dir: 122, len: 7.4, pts: P("-70.6,-30.6 -72.4,-30.2 -74.6,-30.7 -77,-31.7 -79.4,-33.3 -77.6,-31.1 -75.6,-29.4 -73.7,-28.1 -73.6,-26.6 -71,-26.4 -69.6,-28.6") },
+          { at: 8.6, to: 7.4, dir: 142, len: 9, pts: P("-75.1,-24.3 -77.8,-24.1 -80.6,-25.1 -83.3,-27 -81.6,-24 -79.6,-21.9 -77.6,-20.4 -75.7,-19 -73.6,-18.6 -73,-22.6") },
+          { at: 6.4, to: 3.2, dir: 165, len: 10.6, pts: P("-75,-16 -77.4,-15 -79.6,-14.7 -82.4,-14.7 -85.6,-15.4 -82.9,-13 -80,-10.9 -77,-9.6 -74,-9.8 -72.4,-11 -73,-15") }] }];
+    EYES.forEach(E =>{ const [um, hw, vl, vr, dep] = E.shut, n = E.hi.length - 1, X = E.hi.map((_, i)=> -Math.cos(Math.PI * i / n));
+      const arc = x => [um + hw * x, mix(vl, vr, (x + 1) / 2) + dep * (1 - Math.pow(Math.abs(x), 2.2))];
+      const off = (x, way)=>{ const a = arc(Math.max(-1, x - .02)), b = arc(Math.min(1, x + .02)), d = Math.hypot(b[0] - a[0], b[1] - a[1]), c = arc(x);
+        const f = (x + 1) / 2 * (E.th.length - 1), i = Math.min(E.th.length - 2, Math.floor(f)), t = f - i, h = way * mix(E.th[i], E.th[i + 1], t * t * (3 - 2 * t)); return [c[0] - (b[1] - a[1]) / d * h, c[1] + (b[0] - a[0]) / d * h]; };
+      E.hi1 = X.map(x => off(x, -1)); E.lo1 = X.map(x => off(x, 1));
+      E.rim1 = E.rim.map(r =>{ const y = (r[1] - (vl + vr) / 2) / 24, x = (r[0] - um) / hw; return arc(y <= 0 ? Math.sign(x) : Math.cos(Math.atan2(y, x))); }); E.rim1[0] = arc(-1); E.rim1[E.rim1.length - 1] = arc(1);
+      E.lash.forEach(l =>{ const on = (a, at)=>{ const i = Math.floor(at); return [mix(a[i][0], a[i + 1][0], at - i), mix(a[i][1], a[i + 1][1], at - i)]; }, b0 = l.b0 = on(E.hi, l.at), h = on(E.hi1, l.to), o = on(E.lo1, l.to); l.b1 = [mix(h[0], o[0], .6), mix(h[1], o[1], .6)];
+        const far = q => Math.hypot(q[0] - b0[0], q[1] - b0[1]), k = l.pts.reduce((m, q, j)=> far(q) > far(l.pts[m]) ? j : m, 0), len = far(l.pts[k]), dx = (l.pts[k][0] - b0[0]) / len, dy = (l.pts[k][1] - b0[1]) / len;   // (its tip, the way it points)
+        const r = l.dir * Math.PI / 180, cx = Math.cos(r), cy = Math.sin(r), hand = Math.sign((l.pts[1][0] - b0[0]) * -dy + (l.pts[1][1] - b0[1]) * dx) || 1;   // (the side its outline starts on)
+        l.open = l.pts.map(q => [q[0] - b0[0], q[1] - b0[1]]);
+        l.shut = l.open.map((q, j)=>{ const f = Math.max(0, Math.min(1, (q[0] * dx + q[1] * dy) / len)), w = j === k ? 0 : 1.55 * Math.pow(1 - f, .8) * (j < k ? hand : -hand), u = f * l.len, z = w - Math.sign(cx) * f * f * l.len * .22;
+          return [cx * u - cy * z, cy * u + cx * z]; }); }); });                                    // (a fine thorn that curls up at its tip)
+    const go = (a, b, p)=> a.map((q, i)=> [mix(q[0], b[i][0], p), mix(q[1], b[i][1], p)]), C = Math.cos(Math.PI / 10), S = Math.sin(Math.PI / 10);
+    const line = (c, a, first)=> a.forEach((q, i)=>{ const r = a[i + 1]; if(!i) c[first ? "moveTo" : "lineTo"](q[0], q[1]); else if(i < a.length - 1) c.quadraticCurveTo(q[0], q[1], (q[0] + r[0]) / 2, (q[1] + r[1]) / 2); else c.lineTo(q[0], q[1]); });
+    /* both eyes at p: 0 open .. 1 shut; k: canvas px to one of the picture's */
+    return { BOX, draw(c, skin, p, k){
+      const eyes = EYES.map(E =>{ const hi = go(E.hi, E.hi1, p), lo = go(E.lo, E.lo1, p); return { E, hi, lo, mid: go(hi, lo, .5), rim: go(E.rim, E.rim1, p) }; });
+      const up = ()=> c.transform(C, -S, S, C, 405, 355), gap = e =>{ line(c, e.mid, true); line(c, e.rim.slice().reverse(), false); c.closePath(); };   // (gap: where the eye still shows)
+      c.setTransform(k, 0, 0, k, -BOX[0] * k, -BOX[1] * k); c.clearRect(...BOX); c.lineJoin = c.lineCap = "round"; c.imageSmoothingQuality = "low";
+      c.save(); c.beginPath(); c.rect(...BOX); c.save(); up(); eyes.forEach(gap); c.restore(); c.clip("evenodd"); 
+      const [x, y, w, h] = SKIN; if(p < .125) c.drawImage(skin, 0, 0, w, h, x, y, w, h); c.globalAlpha = Math.min(1, p * 8); c.drawImage(skin, 0, h, w, h, x, y, w, h); c.restore();   // (her own skin round the open eye, then the closed lid's)
+      c.save(); up();
+      eyes.forEach(e =>{
+        c.save(); c.beginPath(); gap(e); c.clip(); c.beginPath(); line(c, e.lo, true); c.strokeStyle = "rgba(58,34,40," + .078 * Math.min(1, p * 5) + ")"; if(p < .97) for(const w of [15, 9.5, 5]){ c.lineWidth = w; c.stroke(); } c.restore();   // the lid's soft shadow on the eye
+        const side = w => e.rim.map((q, i, a)=>{ const m = a[Math.max(0, i - 1)], n = a[Math.min(a.length - 1, i + 1)], d = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, h = w * e.E.rim[i][2]; return [q[0] - (n[1] - m[1]) / d * h, q[1] + (n[0] - m[0]) / d * h]; });
+        c.beginPath(); line(c, side(-1), true); line(c, side(1).reverse(), false); c.closePath(); c.fillStyle = "rgba(66,22,8,.88)"; c.fill();
+        c.fillStyle = "#0B0808"; c.beginPath(); line(c, e.hi, true); line(c, e.lo.slice().reverse(), false); c.closePath(); c.fill();
+        e.E.lash.forEach(l =>{ const x = mix(l.b0[0], l.b1[0], p), y = mix(l.b0[1], l.b1[1], p); c.beginPath(); go(l.open, l.shut, p).forEach((q, i)=> c[i ? "lineTo" : "moveTo"](x + q[0], y + q[1])); c.closePath(); c.fill(); if(p > .15 && p < .95){ c.lineWidth = Math.sin(Math.PI * p); c.strokeStyle = c.fillStyle; c.stroke(); } }); });
+      c.restore(); } };
+  })();
+  /* her blink: the lids come down in .22 s, stay shut a moment and open in .38 s, starting and ending softly; the canvas itself fades in and out
+     round that, over eyes as open as the painted ones. The first one falls between the title and the plates, then one every 10 s, on the page's
+     own time: it stops while the game is paused or the page is not in view (a blink that has begun ends), and goes on with or without the voice */
+  const BLINK = { first: 2.55, every: 10, come: .06, shut: .22, stay: .07, open: .38, go: .1 };
+  const lidC = scene.querySelector(".l3v-lids"), lidX = lidC.getContext("2d", { willReadFrequently: true }), lidSkin = new Image(); lidSkin.src = "assets/title/title_girl_lids.webp";
+  // (willReadFrequently: drawn in plain memory - so small a picture needs no graphics chip, and the first blink no pause while that gets ready for its shapes)
+  const wave = x => .5 - Math.cos(Math.PI * x) / 2;
+  let eyeNow = 0, eyeClock = 0, eyeNext = BLINK.first, eyeT = -1, eyeSeen = 0;   // (the last frame's time, the page's own time, the next blink's, the time in this one, how far the canvas is seen)
+  const lids = (p, seen)=>{ LIDS.draw(lidX, lidSkin, p, lidC.width / LIDS.BOX[2]); if(eyeSeen !== seen) lidC.style.opacity = eyeSeen = seen; };
+  const lidsFit = ()=>{ const n = Math.max(15, Math.min(90, Math.round(lidC.getBoundingClientRect().width * (window.devicePixelRatio || 1) * 2 / 7))); if(lidC.width !== 7 * n){ lidC.width = 7 * n; lidC.height = 4 * n; } };   // (twice the screen's px: fine edges)
+  const eyes = (now, on)=>{
+    const dt = eyeNow ? Math.min(.25, Math.max(0, (now - eyeNow) / 1000)) : 0; eyeNow = now;
+    if(eyeT >= 0) eyeT += dt;
+    if(on && lidSkin.naturalWidth){ eyeClock += dt; if(eyeClock >= eyeNext){ eyeT = eyeClock - eyeNext; eyeNext += BLINK.every; lidsFit(); } }
+    if(eyeT < 0) return;
+    const a = eyeT - BLINK.come, b = a - BLINK.shut, c = b - BLINK.stay, e = c - BLINK.open;
+    if(e >= BLINK.go){ eyeT = -1; lidC.style.opacity = eyeSeen = 0; return; }
+    lids(a <= 0 || e >= 0 ? 0 : b < 0 ? wave(a / BLINK.shut) : c < 0 ? 1 : 1 - wave(1 - Math.pow(1 - c / BLINK.open, 1.4)), a < 0 ? eyeT / BLINK.come : e > 0 ? 1 - e / BLINK.go : 1);
+  };
+  /* made ready under the loader - its size, a few drawings, unseen - so the first blink starts on its frame */
+  if(lidSkin.decode) lidSkin.decode().then(()=>{ if(eyeT < 0){ lidsFit(); [0, .5, 1].forEach(p => lids(p, 0)); lidX.getImageData(0, 0, 1, 1); } }).catch(()=>{});   // (getImageData: draws it now; refused on a page opened from disk - no matter)
+  scene._lids = p =>{ lidsFit(); lids(p, 1); };   // (for the checks: the lids at p)
   let restart = false;
-  /* [smooth load] (user 2026-12-17: "... should load and open very smoothly and perfectly synced") the board keeps the greeting's own
-     time. It used to run ~0.25 s ahead of the voice: it started when the loader was taken away, on its own clock, while the voice
-     started a moment after the loader began to fade and took a moment more to get going. Now, once the greeting is asked for, the
-     board waits for the voice to really start (while the clip is on its way, up to 4 s - as the tens cover; else 1.5 s), and while
-     the voice plays it follows the clip's clock - a step behind
-     (the start, a skipped frame) is caught up at once, a step ahead (the clip stalls) waits for it, a little drift is eased out.
-     It may start while the loader fades. Sound refused or failed: its own clock, as before. */
+  /* [smooth load] (user 2026-12-17: "... should load and open very smoothly and perfectly synced") the page keeps the greeting's own
+     time: once the greeting is asked for, it waits for the voice to really start (while the clip is on its way, up to 4 s; else 1.5 s),
+     and while the voice plays it follows the clip's clock - a step behind (the start, a skipped frame) is caught up at once, a step
+     ahead (the clip stalls) waits for it, a little drift is eased out. It may start while the loader fades. Sound failed (the clip does
+     not come): its own clock. Sound refused (the browser, before the first tap): nothing plays yet - the title stands there, still, over
+     the three plates, and everything comes with the voice at that tap, once */
   const LAND = (CARD.assets && CARD.assets.audio && CARD.assets.audio["vo_landing"]) || ("assets/voiceover/vo_landing." + AUDIO_EXT);
   let askedAt = 0, refused = false;
-  document.addEventListener("sg-greeting-start", ()=>{ if(!finished) restart = true; askedAt = performance.now(); refused = false; });
+  document.addEventListener("sg-greeting-start", ()=>{ restart = true; askedAt = performance.now(); refused = false; });
   document.addEventListener("vo-blocked", ()=>{ refused = true; });
   const voiceAt = ()=>{ const a = typeof currentAudio !== "undefined" ? currentAudio : null;
     return a && srcOf(a) === LAND && !a.paused && !a.ended && a.currentTime > 0 ? a.currentTime : -1; };
+  /* a phone turned upright mid-way: the "turn it" card holds the voice, and the picture with it (Screen, rotate) */
+  const held = ()=>{ const a = typeof currentAudio !== "undefined" ? currentAudio : null;
+    return document.documentElement.classList.contains("ask-rotate") && !!a && srcOf(a) === LAND && a.paused && !a.ended && a.currentTime > 0; };
   const follow = ()=>{
     const v = voiceAt();
     if(v >= 0){ let d = v - tl.time();
@@ -18199,20 +18416,27 @@ PVModules.HTO_ROCKET = {
     tl.timeScale(1);
     if(waiting()) tl.pause(); else tl.play();
   };
-  /* the greeting has been asked for and has not started yet: the board waits at its start - while the clip is on its way (playing,
-     no error) up to 4 s, else 1.5 s; refused: no wait */
-  const waiting = ()=>{ if(!askedAt || refused || tl.time() !== 0) return false;
+  const hold = ()=>{ tl.pause(); if(!standing && !titleIn && tl.time() === 0){ standing = true; gsap.to(words, { opacity: 1, duration: .3, ease: "none" }); } };
+  /* the greeting has been asked for and has not started yet: the page waits at its start - while the clip is on its way (playing,
+     no error) up to 4 s, else 1.5 s */
+  const waiting = ()=>{ if(!askedAt || tl.time() !== 0) return false;
     const a = typeof currentAudio !== "undefined" ? currentAudio : null, t = performance.now() - askedAt;
     return a && srcOf(a) === LAND && !a.paused && !a.ended && !a.error ? t < 4000 : t < 1500; };
-  const tick = ()=>{
+  const still = matchMedia("(prefers-reduced-motion:reduce)");
+  const tick = now =>{
     if(!scene.isConnected){ if(tl) tl.kill(); return; }
     const bl = document.getElementById("bootLoader");
     const active = document.body.classList.contains("is-start") && !gate.classList.contains("hidden") && (!bl || bl.classList.contains("done"));
+    if(!titleIn && (finished || tl.time() > AT.words[AT.words.length - 1] + .5)) titleIn = true;
+    if(restart && active){ restart = false; if(!still.matches) build(titleIn ? "in" : standing ? "standing" : "first"); }
     if(finished){}
-    else if(scene._reviewHold || !active || document.hidden || (typeof GamePause !== "undefined" && GamePause.paused)) tl.pause();
-    else if(matchMedia("(prefers-reduced-motion:reduce)").matches) final();
-    else { if(restart){ restart = false; build(); } follow(); }
-    scene.dataset.phase = finished ? "done" : (tl.time() < 2.6 ? "pots" : tl.time() < 8.9 ? "sum" : "mul");
+    else if(scene._reviewHold || !active || document.hidden || held() || (typeof GamePause !== "undefined" && GamePause.paused)) tl.pause();
+    else if(still.matches) final();
+    else if(refused) hold();
+    else follow();
+    eyes(now, active && !scene._reviewHold && !still.matches && !document.hidden && !document.documentElement.classList.contains("ask-rotate") && !(typeof GamePause !== "undefined" && GamePause.paused));
+    const at = tl.time(), part = finished ? "done" : at < AT.plate[0] ? "title" : at < AT.fold ? "sum" : "product";
+    if(part !== phase) scene.dataset.phase = phase = part;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
