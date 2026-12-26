@@ -4067,12 +4067,24 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 
 /* ==================== [T1 pots] page 1 (T1) - परी के गमले, the narrated tutorial (user 2026-12-14; app.js T1X) ====================
    Figma FLN-by-MJ-G3: 120-10 / 120-400..1182 / 120-1387 (the courtyard: Pari walks along the pots sowing them - user 2026-12-15)
-   and 66-2892 -> 66-2674 (the pots from the top, the sums). Every piece sits in the card's inner box (Figma's frame inside its
-   12 px border: 1205 x 622), in Figma px.
+   and 482-479 -> 482-710 (the pots from the top, the sums - user 2026-12-26). Every piece sits in the card's inner box (Figma's
+   frame inside its 12 px border: 1205 x 622), in Figma px.
    Highlights are HI02H12's: #E86A00 text with its .28s pop (p2WordPop), its orange ring on a box (0 0 0 5px rgba(232,106,0,.6)). */
 .tut-card.t1x-card{border-width:12px;border-color:#5A8FEE;box-shadow:0 8px 8.8px rgba(0,0,0,.25);}
-.tut-card.t1x-card .tut-mascot{left:-36px;bottom:-16px;}   /* (Swiftie and the speaker exactly where every page has them: the border's extra 2 px taken back) */
-.tut-card.t1x-card .tut-audio{left:76px;bottom:-18px;}
+/* (user 2026-12-26) the bird and the speaker by its foot, on pages 1 and 2: exactly the reference lesson's (mt03a03l03s03.vercel.app) -
+   the bird 208 px, the speaker 58 px at its place (its card's border is 2 px thinner: -34 / -14 and 92 / -16 there), its soft shadow
+   on the button itself, and while a line plays the whole button grey with its two waves blinking in turn */
+.tut-card.t1x-card .tut-mascot,.tut-card.t2x-card .tut-mascot{left:-36px;bottom:-16px;height:208px;}
+.tut-card.t1x-card .tut-audio,.tut-card.t2x-card .tut-audio{left:90px;bottom:-18px;}
+.tut-card.t1x-card .tut-audio svg,.tut-card.t2x-card .tut-audio svg{filter:drop-shadow(0 3px 6px rgba(0,0,0,.22));}
+body.spk-busy .tut-card.t1x-card .tut-audio,body.spk-busy .tut-card.t2x-card .tut-audio{transition:opacity .18s ease,filter .18s ease;}
+.tut-card.t1x-card .tut-audio.playing,.tut-card.t2x-card .tut-audio.playing{opacity:.5;filter:grayscale(1);}
+.tut-card.t1x-card .tut-audio.playing .wv,.tut-card.t2x-card .tut-audio.playing .wv{animation:hiWvBlink .8s ease-in-out infinite;}
+.tut-card.t1x-card .tut-audio.playing .wv2,.tut-card.t2x-card .tut-audio.playing .wv2{animation-delay:.25s;}
+/* ... and between two lines (the voice silent, the page still talking), as there: a little less grey, its waves still */
+body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing,body:not(.vo-busy) .tut-card.t2x-card .tut-audio.playing{opacity:.45;filter:grayscale(.75);}
+body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) .tut-card.t2x-card .tut-audio.playing .wv{animation:none;}
+@keyframes hiWvBlink{0%,100%{opacity:1;}50%{opacity:.15;}}
 .t1x{position:absolute;inset:0;z-index:1;border-radius:22px;overflow:hidden;background:#F2F7FA;pointer-events:none;
   font-family:'Baloo 2',var(--font-hi);font-weight:800;color:#002F76;}
 .t1x > *{position:absolute;}
@@ -4113,7 +4125,7 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 .t1x-pot.glow .t1x-lift{filter:drop-shadow(0 0 7px rgba(255,176,56,.85)) drop-shadow(0 0 1.5px rgba(232,106,0,.5));}
 .t1x[data-scr="2"] .t1x-pot{transform:translate(var(--tx),var(--ty)) scale(1,.92);opacity:0;}
 /* a pot from above (image411, 244 x 204): it comes in from where its side view was, as that one fades */
-.t1x-top{top:17px;width:244px;height:204px;opacity:0;transform:translate(var(--tx),var(--ty)) scale(1,1.08);transform-origin:48.98% 64.05%;
+.t1x-top{top:35px;width:244px;height:204px;opacity:0;transform:translate(var(--tx),var(--ty)) scale(1,1.08);transform-origin:48.98% 64.05%;
   transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .62s ease .42s;}
 .t1x-top .t1x-timg{position:absolute;left:0;top:0;width:244px;height:204px;object-fit:cover;}
 .t1x[data-scr="2"] .t1x-top{transform:translate(0px,0px) scale(1,1);opacity:1;}
@@ -4130,13 +4142,25 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 .t1x-n > b > i{transform-origin:50% 60%;transition:color .22s ease;}
 .t1x-n > b > i.hot{color:#E86A00 !important;animation:t1xWordPop .28s ease-out 1;}
 @keyframes t1xWordPop{0%{scale:1;}45%{scale:1.1;}100%{scale:1;}}   /* HI02H12's p2WordPop */
-.t1x-d3{font-size:90px;transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
-.t1x[data-scr="1"] .t1x-d3{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.11111);}
+/* the 3s: over the pots 100 px, in the sum 75 px */
+.t1x-d3{transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
+.t1x[data-scr="1"] .t1x-d3{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.33333);}
 .t1x[data-scr="2"] .t1x-d3{transform:translate(-50%,-50%) translate(0px,0px) scale(1);}
-/* the answer boxes (white, 4 px #DADADA, radius 10, 141 x 137) */
-.t1x-box{width:141px;height:137px;}
+/* the numbers' white boxes (482-479 / 481-46, user 2026-12-26): 89 x 87, a two-digit number's 105 x 103, radius 10, Figma's 4 px
+   #DADADA stroke outside them (so 97 x 95 and 113 x 111 in all, radius 14); the digits 75 px */
+.t1x-box{width:89px;height:87px;font-size:75px;}
+.t1x-box.two{width:105px;height:103px;}
 .t1x-box:not(.on){visibility:hidden;}
-.t1x-box > b{display:block;position:absolute;inset:-4px;}   /* Figma: the 4 px stroke is outside the 141 x 137 box */
+.t1x-box > b{display:block;position:absolute;inset:-4px;}
+/* ... and the same box behind each number of the sum (its text's <i>, so the two light up and pop as one): it comes in as the
+   numbers reach the sum - over the pots and the blazers they have none */
+.t1x-d3 > b > i,.t2x-d4 > b > i{position:relative;}
+.t1x-n > b > i > .t1x-nb{position:absolute;z-index:-1;left:50%;top:50%;width:97px;height:95px;margin:-47.5px 0 0 -48.5px;box-sizing:border-box;
+  background:#FFFFFF;border:4px solid #DADADA;border-radius:14px;opacity:0;transition:opacity .5s ease;}
+.t1x[data-scr="2"] .t1x-nb,.t2x[data-scr="2"] .t1x-nb{opacity:1;transition-delay:.62s;}
+/* बार turned into x: the 4 moves up to it (482-710) */
+.t1x .t1x-box{transition:translate .5s cubic-bezier(.45,.05,.35,1);}
+.t1x.mul .t1x-box.near{translate:30px 0;}
 .t1x-tile{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;background:#FFFFFF;
   border:4px solid #DADADA;border-radius:14px;line-height:normal;transition:border-color .22s ease,box-shadow .22s ease;}
 .t1x-tile > i{display:block;font-style:normal;color:#002F76;transition:color .22s ease;}
@@ -4160,12 +4184,11 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 
 /* ==================== [T2 tailor] page 2 (T2) - दर्जी के बटन, the narrated tutorial (user 2026-12-15; app.js T2X) ====================
    Figma FLN-by-MJ-G3: 124-1596 / 128-1825 .. 129-2850 (the tailor's shop; he sews the buttons on, blazer by blazer, and walks off)
-   and 82-3322 -> 112-3820 (the blazers from the front, the sums). Every
+   and 481-46 -> 82-3322 (the blazers from the front, the sums - user 2026-12-26). Every
    piece sits in the card's inner box (1205 x 622), in Figma px. The texts, the answer boxes, the running total, the brace and the
    sparks are page 1's own (.t1x-n, .t1x-box, .t1x-call, .t1x-ov, .t1x-spk and their keyframes - [T1 pots]): one look on both pages. */
 .tut-card.t2x-card{border-width:12px;border-color:#5A8FEE;box-shadow:0 8px 8.8px rgba(0,0,0,.25);}
-.tut-card.t2x-card .tut-mascot{left:-36px;bottom:-16px;}   /* (Swiftie and the speaker where every page has them, as on page 1) */
-.tut-card.t2x-card .tut-audio{left:76px;bottom:-18px;}
+/* (the bird and the speaker: page 1's rules) */
 .t2x{position:absolute;inset:0;z-index:1;border-radius:22px;overflow:hidden;background:#F2F7FA;pointer-events:none;
   font-family:'Baloo 2',var(--font-hi);font-weight:800;color:#002F76;}
 .t2x > *{position:absolute;}
@@ -4220,9 +4243,9 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 /* its own four buttons, lit up: a round window onto the same picture, bigger and glowing */
 .t2x-fbtn{position:absolute;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .2s ease,scale .25s ease,filter .25s ease;}
 .t2x-fbtn.hot{opacity:1;scale:1.3;filter:drop-shadow(0 0 3px #FFE27A) drop-shadow(0 0 6px rgba(232,106,0,.9));}
-/* the 4s: over the blazers (100 px) in the shop, in the sum (90 px) after it */
-.t2x-d4{font-size:90px;transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
-.t2x[data-scr="1"] .t2x-d4{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.11111);}
+/* the 4s: over the blazers (100 px) in the shop, in the sum (75 px, each on its white box) after it */
+.t2x-d4{transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
+.t2x[data-scr="1"] .t2x-d4{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.33333);}
 .t2x[data-scr="2"] .t2x-d4{transform:translate(-50%,-50%) translate(0px,0px) scale(1);}
 
 /* [t2-gate] (2026-12-16) the bird screen after page 2 = the reference MT02A05_L01_S01's (https://mt02a05l01s01-six.vercel.app/,
@@ -4254,13 +4277,13 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 html.no-anim .phase-gate.pg-ref #phaseGateTitle.pg-pop, html.no-anim .phase-gate.pg-ref.pg-up #phaseGateImg, html.no-anim .phase-gate.pg-ref.pg-talk #phaseGateImg{animation:none !important;}
 /* ===== [T3a trays] PAGE 3 (T3a) = the Figma frame 139-3185 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3X =====
    No card: the whole 1280 x 720 frame is drawn on the stage (.t3x, scaled by --fig-s exactly as the reference's .fig-t12 is), in
-   Figma px. The room (t3a_room.webp: the wall, skirting, tiled floor and the orange table, drawn to the frame) is the stage's own
+   Figma px. The room (t3a_room2.webp: the wall, skirting, tiled floor and the orange table, drawn to the frame) is the stage's own
    backdrop, so the bands round the stage carry it on. The title bar, its bird, its speaker, the options, their wiggle / tap / pop
    and the tapping hand are the reference's (MT02A05_L01_S01 page 4, its [fig-t12] and its hand), their keyframes copied here under
    t3x names. A highlight is a glow and a slight pop, nothing else: a warm white-gold glow (it reads on the terracotta trays, the
    cream horses and the orange table), held while its words are said, let go (.rel) after. */
 .stage.t3x-stage{--fig-s:1.04140625;}
-.stage.tut.t3x-stage{background:#E9D3BD url("assets/t3a/t3a_room.webp") 0 0/1333px 750px no-repeat;}
+.stage.tut.t3x-stage{background:#E9D3BD url("assets/t3a/t3a_room2.webp") 0 0/1333px 750px no-repeat;}
 body.tut-page.t3x-page{background:#E9D3BD;}
 .stage.tut.t3x-stage .slide-stage{padding:0;}
 .stage.t3x-stage .slide-host{position:relative;gap:0;}
@@ -4292,16 +4315,18 @@ body.tut-page.t3x-page{background:#E9D3BD;}
 body.vo-busy .t3x-chip .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t3x-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 /* the trays (each its picture's box): they land together as page 1's pots do - t1xPotDrop's touch-down squash at 55% and its little
-   rebound, from a short height (20px, the rebound in step) - each one's shadow on the table darkening in under it (t1xShIn) */
+   rebound, from a short height (20px, the rebound in step) - each one's shadow on the table darkening in under it (t1xShIn). The
+   trays (the user's, 2026-12-26) are rounded rectangles, their foot at 87 - 89% of the picture: the shadow is the soft shadow of that
+   shape, cast from just inside the tray's own lower part (its left, right and bottom from app.js, each tray its own) */
 .t3x-tray{pointer-events:none;}
-.t3x-tsh{position:absolute;left:7%;width:86%;top:79%;height:25%;border-radius:50%;opacity:0;
-  background:radial-gradient(closest-side,rgba(112,48,10,.36),rgba(112,48,10,.2) 58%,rgba(112,48,10,0));}
+.t3x-tsh{position:absolute;top:60%;border-radius:0 0 22px 22px;opacity:0;transform-origin:50% 100%;
+  box-shadow:0 5px 8px 1px rgba(112,48,10,.42);}
 .t3x-tray.in .t3x-tsh{animation:t1xShIn .7s ease-out both;}
-.t3x-tdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 97%;}
+.t3x-tdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 88%;}
 .t3x-tray.in .t3x-tdrop{animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
 @keyframes t3xTrayDrop{0%{opacity:0;transform:translateY(-20px);}55%{opacity:1;transform:translateY(0) scale(1.03,.94);}
   76%{transform:translateY(-2.6px) scale(.99,1.02);}100%{opacity:1;transform:none;}}
-.t3x-tlift{position:absolute;inset:0;transform-origin:50% 90%;}
+.t3x-tlift{position:absolute;inset:0;transform-origin:50% 81%;}
 .t3x-timg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
 .t3x-horse{position:absolute;transform-origin:50% 88%;}
 .t3x-horse img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
@@ -4383,12 +4408,12 @@ body.vo-busy .t3x .t3x-opt{pointer-events:none !important;}   /* while a line pl
 /* ===== [T3b bangles] PAGE 4 (T3b) = the Figma frame 156-3453 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3Y =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t3y, Figma px, no scaling), from
    the frame's own layers (the Figma connector): the room (t3b_room.webp, "image 450" at its place and size) is the stage's backdrop,
-   so the bands round the stage carry it on; the table ("image 451") and its soft shadow; three boxes of bangles ("image 449"); the
+   so the bands round the stage carry it on; the table ("image 451") and its soft shadow; three boxes of bangles (544-44's trays, "image 449" / 452 / 453, 2026-12-26); the
    label bar "[ ] बार 5 = 15"; the options 3 / 5 / 4; the title bar (its band, its circle - the reference's bird in it, and page 3's
    speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so are
    their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayDrop, t3xTrayPh / Rel, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples
-   and sparks). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow (it reads on the red velvet
-   boxes, the bangles, the wooden table and the cream label), held while its words are said, let go (.rel) after. */
+   and sparks). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow (it reads on the red
+   trays, the bangles, the wooden table and the cream label), held while its words are said, let go (.rel) after. */
 .stage.t3y-stage{--fig-s:1;}
 .stage.tut.t3y-stage{background:#FDD6CA url("assets/t3b/t3b_room.webp") -366px -411px/2065px 1162px no-repeat;}
 body.tut-page.t3y-page{background:#FDD6CA;}
@@ -4407,30 +4432,37 @@ body.tut-page.t3y-page{background:#FDD6CA;}
 .t3y-bsh{position:absolute;left:0;top:3px;width:100%;height:100%;max-width:none;display:block;filter:brightness(0) blur(2px);opacity:0;}
 .t3y-box.in .t3y-bsh{animation:t3yShIn .7s ease-out both;}
 @keyframes t3yShIn{0%{opacity:0;}55%{opacity:.35;}100%{opacity:.35;}}
-.t3y-bdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 97%;}
+.t3y-bdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 86%;}   /* (at the tray's feet: 85.5% down its picture) */
 .t3y-box.in .t3y-bdrop{animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
-.t3y-blift{position:absolute;inset:0;transform-origin:50% 90%;}
+.t3y-blift{position:absolute;inset:0;transform-origin:50% 79%;}
 .t3y-bimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
 /* a box lit: page 3's tray (it pops to 6%, held at 4%, in the glow) */
 .t3y-blift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
 .t3y-blift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
 /* a bangle: its own cut-out laid exactly over it in the box picture, shown only while it is lit - it pops up from where it stands
-   (to 14%, held at 9%) in a smaller glow; let go, it settles back and the picture's own bangle is there again */
-.t3y-bangle{position:absolute;transform-origin:50% 100%;opacity:0;}
-.t3y-bangle img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
+   (to 14%, held at 9%) in a smaller glow; let go, it settles back and the picture's own bangle is there again. Its far side, over the
+   roll, runs on down behind the roll (.t3y-far: cut off along the roll's upper edge, which does not move), so the ring stays whole */
+.t3y-bangle{position:absolute;opacity:0;}
+.t3y-bangle img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;transform-origin:50% 100%;}
+.t3y-far{position:absolute;inset:0;-webkit-clip-path:inset(-30% -40% 87.29% -40%);clip-path:inset(-30% -40% 87.29% -40%);}
 .t3y-bangle.ph{animation:t3yBanglePh .45s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t3yBanglePh{0%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{opacity:1;transform:scale(1.14);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
-  100%{opacity:1;transform:scale(1.09);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
+.t3y-bangle.ph img{animation:t3yBangleUp .45s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3yBanglePh{0%{opacity:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
+  55%{opacity:1;filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
+  100%{opacity:1;filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
+@keyframes t3yBangleUp{0%{transform:scale(1);}55%{transform:scale(1.14);}100%{transform:scale(1.09);}}
 .t3y-bangle.ph.rel{animation:t3yBangleRel .4s ease-in-out both;}
-@keyframes t3yBangleRel{0%{opacity:1;transform:scale(1.09);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
-  99%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the label bar (Figma: 362 x 120 at 488,375 - cream, its 4px maroon edge, 15px corners, 0 4px 2px shadow): it comes in with the
-   title bar, empty; its parts come in with the words they stand for (the title's word pop). Its blank (82 x 86, white, a 3px dashed
-   maroon edge, 8px corners) pops in, pulses until the options are out, and takes the chosen number (its edge then solid) */
+.t3y-bangle.ph.rel img{animation:t3yBangleDown .4s ease-in-out both;}
+@keyframes t3yBangleRel{0%{opacity:1;filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
+  99%{opacity:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
+  100%{opacity:0;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
+@keyframes t3yBangleDown{0%{transform:scale(1.09);}99%,100%{transform:scale(1);}}
+/* the label bar (Figma: 362 x 120 at 488,375 - cream, its 4px maroon edge, 15px corners, 0 4px 2px shadow): it comes in
+   whole - its box, the blank and "बार 5 = 15" in one piece - as the voice comes to the question the title asks (user 2026-12-26). Its
+   blank (82 x 86, white, a 3px dashed maroon edge, 8px corners) pulses until the options are out, and takes the chosen number (its
+   edge then solid) */
 .t3y-labw{width:362px;height:120px;opacity:0;}
-.t3y.bar-in .t3y-labw{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) .1s both;}
+.t3y-labw.in{opacity:1;animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
 .t3y-lab{position:absolute;left:0;top:0;width:362px;height:120px;box-sizing:border-box;background:#FEF9DE;border:4px solid #830758;border-radius:15px;
   box-shadow:0 4px 2px rgba(0,0,0,.35);transform-origin:50% 50%;}
 .t3y-lab.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
@@ -4442,12 +4474,10 @@ body.tut-page.t3y-page{background:#FDD6CA;}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
 .t3y-eq{position:absolute;left:214px;top:56px;width:306px;transform:translate(-50%,-50%);text-align:center;white-space:pre;
   font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#830758;}
-.t3y-ew{display:inline-block;opacity:0;}
-.t3y-ew.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t3y-ew{display:inline-block;}
 .t3y-ew.times{color:#002F76;}
 .t3y-ew.sign{color:#E2652F;}
-.t3y-blank{position:absolute;width:82px;height:86px;opacity:0;}
-.t3y-blank.in{opacity:1;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
+.t3y-blank{position:absolute;width:82px;height:86px;}
 @keyframes t3yPopIn{0%{opacity:0;transform:scale(.3);}45%{opacity:1;transform:scale(1.1);}72%{transform:scale(.97);}100%{opacity:1;transform:scale(1);}}
 .t3y-bbox{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:3px dashed #830758;border-radius:8px;
   display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;}
@@ -4553,7 +4583,7 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t3y.bar-in .t3y-bar,.t3y.bar-in .t3y-labw,.t3y-box.in .t3y-bdrop,.t3y-box.in .t3y-bsh,.t3y-w.in,.t3y-ew.in,.t3y-blank.in,.t3y-tag.in,.t3y-opt.in{animation-duration:.01s;}
+  .t3y.bar-in .t3y-bar,.t3y-labw.in,.t3y-box.in .t3y-bdrop,.t3y-box.in .t3y-bsh,.t3y-w.in,.t3y-tag.in,.t3y-opt.in{animation-duration:.01s;}
 }
 /* ===== [T3c samosas] PAGE 5 (T3c) = the Figma frame 167-3750 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3Z =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t3z, Figma px, no scaling), from
@@ -4607,23 +4637,22 @@ body.tut-page.t3z-page{background:#FDD4B6;}
 @keyframes t3zSam2Rel{0%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   99%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the label bar (Figma: 362 x 120 at 483,419 - cream, its 4px olive edge, 15px corners, 0 4px 2px shadow): it comes in with the
-   title bar, empty; its parts come in with the words they stand for (the title's word pop). Its blank (82 x 86 at 636,436, white, a
-   3px dashed olive edge, 8px corners) pops in, pulses until the options are out, and takes the chosen number (its edge then solid) */
+/* the label bar (Figma: 362 x 120 at 483,419 - cream, its 4px olive edge, 15px corners, 0 4px 2px shadow): it comes in
+   whole - its box, the blank and "5 बार = 10" in one piece - as the voice comes to the question the title asks (user 2026-12-26). Its
+   blank (82 x 86 at 636,436, white, a 3px dashed olive edge, 8px corners) pulses until the options are out, and takes the chosen
+   number (its edge then solid) */
 .t3z-labw{width:362px;height:120px;opacity:0;}
-.t3z.bar-in .t3z-labw{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) .1s both;}
+.t3z-labw.in{opacity:1;animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
 .t3z-lab{position:absolute;left:0;top:0;width:362px;height:120px;box-sizing:border-box;background:#FEF9DE;border:4px solid #405C03;border-radius:15px;
   box-shadow:0 4px 2px rgba(0,0,0,.35);transform-origin:50% 50%;}
 .t3z-lab.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
 .t3z-lab.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
 .t3z-eq{position:absolute;width:306px;transform:translate(-50%,-50%);text-align:center;white-space:pre;
   font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#405C03;}
-.t3z-ew{display:inline-block;opacity:0;}
-.t3z-ew.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t3z-ew{display:inline-block;}
 .t3z-ew.times{color:#002F76;}
 .t3z-ew.sign{color:#E2652F;}
-.t3z-blank{position:absolute;width:82px;height:86px;opacity:0;}
-.t3z-blank.in{opacity:1;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
+.t3z-blank{position:absolute;width:82px;height:86px;}
 .t3z-bbox{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:3px dashed #405C03;border-radius:8px;
   display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;}
 .t3z-blank.pulse .t3z-bbox{animation:t3yBlankPulse 1.1s ease-in-out infinite;}
@@ -4716,7 +4745,7 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t3z.bar-in .t3z-bar,.t3z.bar-in .t3z-labw,.t3z-plate.in .t3z-pdrop,.t3z-plate.in .t3z-psh,.t3z-w.in,.t3z-ew.in,.t3z-blank.in,.t3z-tag.in,.t3z-opt.in{animation-duration:.01s;}
+  .t3z.bar-in .t3z-bar,.t3z-labw.in,.t3z-plate.in .t3z-pdrop,.t3z-plate.in .t3z-psh,.t3z-w.in,.t3z-tag.in,.t3z-opt.in{animation-duration:.01s;}
 }
 /* ===== [T4 eggs] PAGE 6 (T4) = the Figma frame 172-3978 (FLN-by-MJ-G3, user 2026-12-16) - app.js T4E =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t4e, Figma px, no scaling), from
@@ -4878,18 +4907,18 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
   .t4e.bar-in .t4e-bar,.t4e-w.in,.t4e-rw.in,.t4e-box.in,.t4e-res.in,.t4e-opt.in{animation-duration:.01s;}
   .t4e-hand.roam{transition:none;}
 }
-/* ===== [T5a malas] PAGE 7 (T5a) = the Figma frame 180-5 (FLN-by-MJ-G3, user 2026-12-16) - app.js T5M =====
+/* ===== [T5a malas] PAGE 7 (T5a) = the Figma frame 180-5 (FLN-by-MJ-G3, user 2026-12-16), its garlands those of 486-1354 (2026-12-26) - app.js T5M =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5m, Figma px, no scaling), from
    the frame's own layers (the Figma connector): the room (t5_room.webp, "image 464" at its place and size) is the stage's backdrop,
    so the bands round the stage carry it on; the title bar (its band, its circle - the reference's bird in it, and page 3's speaker);
-   the options 3 + 8 / 8 × 8 / 3 × 8 (Figma's cream cards on navy plates); three garlands of eight marigolds ("image 467" / "468" /
-   "469" - one picture) and the rod they hang from ("image 466", over them); 8 + 8 + 8 (each 8 in its garland's loop) and the box
+   the options 3 + 8 / 8 × 8 / 3 × 8 (Figma's cream cards on navy plates); three garlands of eight pink flowers, each hung on its own
+   hook on the wall (one picture, in layers); 8 + 8 + 8 (each 8 in its garland's loop) and the box
    below them, both in page 6's boxes in this page's navy. The bird, the speaker, the options' wiggle / tap / pop and the tapping hand
    are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayPh / Rel - a garland lit,
    t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the boxes' pop-in, the answer box's glow and its fill are page 4's
    ([T3b bangles]: t3yPopIn, t3yLabPh / Rel, t3yFillIn, t3yFlyX); a flower lit, the boxes lit and 3 × 8's way up are page 6's ([T4
    eggs]: t4eEggPh / Rel, t4eBoxPh / Rel, t4eFlyY). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow
-   (it reads on the orange flowers and the pale blue wall), held while its words are said, let go (.rel) after. */
+   (it reads on the pink flowers and the pale blue wall), held while its words are said, let go (.rel) after. */
 .stage.t5m-stage{--fig-s:1;}
 /* the room (Figma: 1332 x 751 at 1,-1, on the frame's #F6FBFF): the frame's 1px column at x 0 is the room's own first column, from a
    second copy under it - else the bands' mirrored copies would show it as a pale seam down the stage's edge */
@@ -4952,10 +4981,10 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
 .t5m-oin.pulse{animation:t5mOptPulse 1.1s ease-in-out infinite;}
 @keyframes t5mOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(30,150,255,0));}
   50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(238,248,255,.95)) drop-shadow(0 0 11px rgba(30,150,255,.8));}}
-/* the garlands (each the picture's own box, as Figma fits it, clipped above the rod's middle line), their pictures there from the
-   start but hidden: each is hung on the rod as the page first appears (.in) - it fades in just above its hooks and drops onto them,
-   its strings take its weight (.t5m-catch: a slight stretch from the top, and back) and it sways a little to rest (.t5m-hang: a shear
-   from the line it hangs from, so both strings stay on the rod) - 1 s, never again */
+/* the garlands (each the picture's own box, as Figma fits it), their pictures there from the start but hidden: each is hung on its
+   hook as the page first appears (.in) - it fades in just above the hook and drops onto it, its string takes its weight (.t5m-catch: a
+   slight stretch from the top, and back) and it sways a little to rest (.t5m-hang: a shear from the point it hangs from, so its string
+   stays on the hook) - 1 s, never again. The garland is behind the hook, its front strand (.front) over it: both move as one */
 .t5m-mala{pointer-events:none;opacity:0;}
 .t5m-mala.in{opacity:1;animation:t5mMalaIn .16s ease-out both;}
 .t5m-hang,.t5m-catch,.t5m-mlift{position:absolute;inset:0;}
@@ -4975,9 +5004,14 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
   60%{transform:scaleY(1.003);animation-timing-function:cubic-bezier(.45,0,.55,1);}
   70%,100%{transform:scaleY(1);}}
 .t5m-mimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* a garland lit: page 3's tray (it pops to 6%, held at 4%, in the glow) - from the point it hangs from, its flowers with it */
+/* a garland lit: page 3's tray (it pops to 6%, held at 4%, in the glow) - from the point it hangs from, its flowers with it; its front
+   strand over the hook pops with it, without a glow of its own */
 .t5m-mlift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
 .t5m-mlift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
+.t5m-mala.front .t5m-mlift.ph{animation-name:t5mFrontPh;}
+.t5m-mala.front .t5m-mlift.ph.rel{animation-name:t5mFrontRel;}
+@keyframes t5mFrontPh{0%{transform:scale(1);}55%{transform:scale(1.06);}100%{transform:scale(1.04);}}
+@keyframes t5mFrontRel{from{transform:scale(1.04);}to{transform:scale(1);}}
 /* a flower: its own cut-out laid exactly over it in the garland picture, shown only while it is lit (at rest the garland is the
    picture itself, exactly). Lit, it pops up from its middle (to 10%, held at 6%) in a small glow (page 6's eggs); let go, it settles
    back and its cut-out fades into the picture under it */
@@ -4985,8 +5019,8 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
 .t5m-fl img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
 .t5m-fl.ph{animation:t4eEggPh .45s cubic-bezier(.2,.8,.3,1) both;}
 .t5m-fl.ph.rel{animation:t4eEggRel .4s ease-in-out both;}
-/* the rod (its own pixels' box - "image 466" at its place and size), over the garlands' strings */
-.t5m-rod{display:block;max-width:none;pointer-events:none;}
+/* the hooks (each its own pixels' box), over the garlands, still */
+.t5m-hook{display:block;max-width:none;pointer-events:none;}
 /* 8 + 8 + 8 (page 6's boxes - white, 10px corners, a 2px edge drawn outside the box, 12px round its outer corners - in this page's navy;
    Baloo 2 SemiBold 58px #012F76): each pops in with its words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign
    orange (page 6's) */

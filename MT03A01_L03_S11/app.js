@@ -4323,7 +4323,8 @@ Object.assign(SlideModules, L3.modules);
 /* ---------- [T1 pots] page 1 (T1): परी के गमले - the narrated tutorial, every line with its own animation (user 2026-12-14) ----------
    Layout: Figma FLN-by-MJ-G3 120-10 (the courtyard, Pari, four empty pots - 6-5's, with the Pari of the user's sprite), 120-400 /
    594 / 787 / 983 (she walks to each pot in turn and drops 3 seeds into it), 120-1182 (she has walked off to the right), 120-1387
-   (= 58-2001: a 3 over each pot), 66-2892 -> 66-2674 (the pots from above, 3 + 3 + 3 + 3 = 12 and 4 बार 3 = 12 -> 4 x 3 = 12).
+   (= 58-2001: a 3 over each pot), 482-479 -> 482-710 (user 2026-12-26, in place of 66-2892 -> 66-2674: the pots from above,
+   3 + 3 + 3 + 3 = 12 and 4 बार 3 = 12 -> 4 x 3 = 12, every number on its own white box).
    Everything sits in the card's inner box (Figma's frame inside its 12 px border, 1205 x 622), in Figma px; Swiftie and the
    speaker stay where every page has them.
    The lines are the SME deck's page 2 (its Recommendations, lines 1-13), all 13 recorded clips (s02-s05: the recordings
@@ -4377,7 +4378,7 @@ const T1X = (function(){
     { x: 730, y: 316, w: 213, sx: 767, sy: 524, sw: 139, sh: "shB" },
     { x: 915, y: 316, w: 214, sx: 953, sy: 524, sw: 138, sh: "shA" }];
   const PV = { x: 107.1, y: 174.55 };                  // the pot itself (the opaque part of its picture): its middle in its 214 x 263 box
-  const TOPX = [54, 272, 490, 708], TOPY = 17;         // 66-2892: the pots from above (image411, 244 x 204) - placed as Figma's render shows them
+  const TOPX = [66, 284, 502, 720], TOPY = 35;         // 482-479: the pots from above (image411, 244 x 204) - placed as Figma's render shows them
   const TV = { x: 119.5, y: 130.65 };                  // ... and their middle
   /* the seeds where they lie (image409, 41.015 x 20.507): middle x, y, turn (deg), flip, size - Figma's scaleY(-1) rotate(165deg) is rotate(-165deg) scale(1,-1) */
   const SEEDS = [
@@ -4385,8 +4386,8 @@ const T1X = (function(){
     [[615.46, 440.88, -165, -1, 1], [650.80, 433.38, -44.65, 1, 1], [685.75, 442.49, 19.41, 1, 1]],
     [[803.46, 440.89, -165, -1, 1], [838.80, 433.38, -44.65, 1, 1], [871.85, 441.12, 21.74, 1, 1]],
     [[991.55, 440.55, -9.68, 1, 1.0733], [1023.64, 434.86, -45.87, 1, 1], [1060.89, 441.13, 30, 1, 1]]];
-  /* ... and from above: Figma's three, moved down (and 2 px right) into the middle of the soil (user 2026-12-14: they sat high in it) */
-  const SEEDS_TOP = [[139.46, 88.31, -165, -1, 1], [175.80, 83.81, -44.65, 1, 1], [208.46, 87.41, 5.92, 1, 1]], TOPDX = [0, 219, 436, 655];
+  /* ... and from above, as 482-479 lays them in the first pot (in the others: TOPDX further right) */
+  const SEEDS_TOP = [[147.46, 103.21, 165, -1, 1], [183.80, 98.71, -44.65, 1, 1], [216.46, 102.31, 5.92, 1, 1]], TOPDX = [0, 219, 436, 655];
   const SW = 41.015, SH = 20.507;
   /* Pari (user 2026-12-15): the sprite the user gave (Animations/: 36 frames of 452 x 786, 110 ms apart) as t1_girl_sheet.webp - 6 x 6
      cells, each with a 2 px clear gutter so no frame bleeds into the next (the falling seeds drawn into its frames 22-35 taken out:
@@ -4417,7 +4418,7 @@ const T1X = (function(){
   const REACH = [15, 16, 17, 18, 19, 20, 21, 22], LET = [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], BACK = [21, 20, 19, 18];
   const TIP = { 23: [408.6, 301], 27: [411.8, 294], 31: [420.4, 288] };
   const D1 = [[464, 337], [651, 337], [837, 337], [1023, 337]];          // 58-2001 / 120-1387: a 3 over each pot (100 px)
-  const D2 = [[176.5, 273], [394.5, 273], [612.5, 273], [830.5, 273]];    // 66-2892: the same 3s in the sum (90 px)
+  const D2 = [[186.5, 310.5], [404.5, 310.5], [621.5, 310.5], [840.5, 310.5]];    // 482-479: the same 3s in the sum (75 px), each in the middle of its white box
   /* the clips' lengths (s): a clip that cannot play keeps its cues on the clock */
   const DUR = { s01: 2.88, s02: 3.28, s03: 3.72, s04: 7.88, s05: 3.72, s06: 4.72, s07: 6.56, s08: 3.28, s09: 7.00, s10: 6.04, s11: 4.04, s12: 6.28, s13: 8.24 };
   /* Pari's eyes, in her sprite's px (452 x 786, frame 0 - her standing picture), traced from the art: x, the top and the bottom of
@@ -4542,16 +4543,19 @@ const T1X = (function(){
     const txt = (s, x, y, size, color, cls)=>{
       const o = el(sc, "div", "t1x-n" + (cls ? " " + cls : ""), "left:" + x + "px;top:" + y + "px;font-size:" + size + "px;" + (color ? "color:" + color + ";" : ""));
       const b = el(o, "b"), i = el(b, "i"); i.textContent = s; o._b = b; o._i = i; return o; };
-    const box = (s, x, y)=>{ const o = el(sc, "div", "t1x-box", "left:" + x + "px;top:" + y + "px"), b = el(o, "b"), t = el(b, "span", "t1x-tile"), i = el(t, "i");
-      i.textContent = s; i.style.fontSize = "85px"; o._b = b; o._i = t; return o; };
-    const n3 = D2.map((p, i)=>{ const o = txt("3", p[0], p[1], 90, "", "t1x-d3");
+    /* a number on its white box (482-479: 89 x 87, a two-digit one 105 x 103), all 75 px; the 3s of the sum are texts with the same
+       box behind them (.t1x-nb), which comes in as they go down from over the pots */
+    const box = (s, x, y)=>{ const o = el(sc, "div", "t1x-box" + (s.length > 1 ? " two" : ""), "left:" + x + "px;top:" + y + "px"), b = el(o, "b"), t = el(b, "span", "t1x-tile"), i = el(t, "i");
+      i.textContent = s; o._b = b; o._i = t; return o; };
+    const n3 = D2.map((p, i)=>{ const o = txt("3", p[0], p[1], 75, "", "t1x-d3"); el(o._i, "span", "t1x-nb");
       o.style.setProperty("--dx", (D1[i][0] - p[0]) + "px"); o.style.setProperty("--dy", (D1[i][1] - p[1]) + "px"); return o; });
-    const plus = [284.5, 502.5, 720.5].map(x => txt("+", x, 276, 75, "#3FA309"));
-    const eq1 = txt("=", 934.5, 276, 75, "#E2652F"), box12a = box("12", 1006, 201);
-    const box4 = box("4", 232, 362), box3 = box("3", 565, 362), box12b = box("12", 863, 362);
-    const baar = txt("बार", 465.5, 437, 75, "#002F76"), times = txt("x", 469, 437, 75, "#EF00CF"), eq2 = txt("=", 785.5, 437, 75, "#E2652F");
+    const plus = [294.5, 512.5, 730.5].map(x => txt("+", x, 314, 75, "#3FA309"));
+    const eq1 = txt("=", 953.5, 314, 75, "#E2652F"), box12a = box("12", 1015, 259);
+    const box4 = box("4", 296, 417), box3 = box("3", 600, 417), box12b = box("12", 852, 409);
+    box4.classList.add("near");   // (it moves up to the x: morph)
+    const baar = txt("बार", 492, 465, 70, "#002F76"), times = txt("x", 502, 461, 75, "#EF00CF"), eq2 = txt("=", 765.5, 467, 75, "#E2652F");
     times.setAttribute("aria-label", "गुणा");
-    const lbl4 = txt("4 बार", 503.5, 360, 34, "#E86A00");
+    const lbl4 = txt("4 बार", 513.5, 411, 34, "#E86A00");
     const ov = svg(sc, "svg", { class: "t1x-ov", width: 1205, height: 622, viewBox: "0 0 1205 622" });
     const braceP = svg(ov, "path", { class: "off" });
     const rig = blinkRig(girl, alive);
@@ -4727,7 +4731,7 @@ const T1X = (function(){
       })).catch(e =>{ console.error("[t1]", e); });
     }
     /* ---- the brace under the sum (the running total grows under it; later "4 बार" hangs from it) ---- */
-    const BR = { x0: 146.5, y: 318, h: 18 }, bx = k => D2[k][0] + 30;
+    const BR = { x0: 142, y: 369, h: 18 }, bx = k => D2[k][0] + 44.5;   // from the first 3's white box to the right edge of the last one added
     let brX = null, brRaf = 0, sum = null;
     const braceD = (x0, x1)=>{ const y = BR.y, h = BR.h, m = (x0 + x1) / 2, r = Math.min(14, (x1 - x0) / 6), c = y + h / 2;
       return "M" + x0 + "," + y + " Q" + x0 + "," + c + " " + (x0 + r) + "," + c + " L" + (m - r) + "," + c + " Q" + m + "," + c + " " + m + "," + (y + h) +
@@ -4752,18 +4756,18 @@ const T1X = (function(){
     }
     function flyTotal(){   // the 12 goes up into its box
       if(!sum) return; const c = sum; sum = null;
-      const tx = 1076.5 - c._x, ty = 269.5 - c._y, kf = [];
+      const tx = 1067.5 - c._x, ty = 310.5 - c._y, kf = [];
       for(let j = 0; j <= 8; j++){ const t = j / 8; kf.push({ translate: (tx * t).toFixed(1) + "px " + (ty * t - 60 * 4 * t * (1 - t)).toFixed(1) + "px", opacity: t < .8 ? 1 : 1 - (t - .8) * 5 }); }
       A(c, kf, 360, "cubic-bezier(.45,.05,.35,1)", "forwards"); setTimeout(()=> c.remove(), 420);
     }
-    function morph(){   // बार goes, x comes in its place
-      hot(baar, false);
+    function morph(){   // बार goes, x comes in its place - and the 4 moves up to it, 30 px (482-479 -> 482-710: x is narrower than बार)
+      hot(baar, false); sc.classList.add("mul");
       const a = A(baar._b, [{ transform: "scale(1) rotate(0deg)", opacity: 1 }, { transform: "scale(1.12) rotate(0deg)", opacity: 1, offset: .25 }, { transform: "scale(.15) rotate(-35deg)", opacity: 0 }],
                   420, "cubic-bezier(.5,0,.75,0)", "forwards");
       later(440, ()=>{ baar.classList.remove("on"); if(a) a.cancel(); });
       later(230, ()=>{ times.classList.add("on"); A(times._b, [{ transform: "scale(0) rotate(-200deg)", opacity: 0 }, { transform: "scale(1.3) rotate(12deg)", opacity: 1, offset: .65 },
                                                              { transform: "scale(1) rotate(0deg)", opacity: 1 }], 520, "cubic-bezier(.2,.8,.3,1)");
-        reveal(); sparks(469, 437); });
+        reveal(); sparks(502, 461); });
     }
     function toTop(){ rig.stop(); side.forEach(g => g.classList.remove("glow")); sc.dataset.scr = "2"; try{ playSfxFile("sfx_whoosh", .35); }catch(e){} }
 
@@ -4843,7 +4847,7 @@ const T1X = (function(){
         [6.48, ()=> side.forEach(potPop)]]);
       await wait(300);
 
-      /* 5 - आइए देखते हैं कि परी ने कुल कितने बीज बोए। - the view turns to the four pots from above (66-2892), then all four together
+      /* 5 - आइए देखते हैं कि परी ने कुल कितने बीज बोए। - the view turns to the four pots from above (482-479), then all four together
          (कुल 2.10) */
       await wait(500);
       await line("s05", [
@@ -4946,9 +4950,9 @@ const T1X_SFX = {
 /* ---------- [T2 tailor] page 2 (T2): दर्जी के बटन - the narrated tutorial, every line with its own animation (user 2026-12-15) ----------
    Layout: Figma FLN-by-MJ-G3 124-1596 (the tailor's shop: the tailor, five blazers on their stands - user 2026-12-15, in place of
    77-3111), 128-1825 -> 128-2026 / 2226 / 2430 -> 129-2638 -> 129-2850 (the tailor walks to each blazer in turn and sews its 4
-   buttons on, one by one, then walks off to the right; once he has gone, a 4 over each blazer), 82-3322 -> 112-3820 (the blazers
-   from the front: 4 + 4 + 4 + 4 + 4 = 20 and 5 बार 4 = 20 -> 5 x 4 = 20). Everything sits in the card's inner box (1205 x 622), in
-   Figma px, as on page 1.
+   buttons on, one by one, then walks off to the right; once he has gone, a 4 over each blazer), 481-46 -> 82-3322 (user 2026-12-26,
+   in place of the earlier 82-3322 -> 112-3820: the blazers from the front, 4 + 4 + 4 + 4 + 4 = 20 and 5 बार 4 = 20 -> 5 x 4 = 20,
+   every number on its own white box). Everything sits in the card's inner box (1205 x 622), in Figma px, as on page 1.
    The lines: "audio_4 T1" (आइए, एक और उदाहरण देखते हैं।), then the SME deck's page 3 (its Recommendations, lines 2-10) - "audio_2 T2"
    .. "audio_11 T2" (vo_t2_s02 .. s10). A cue is a time in its clip (s), on the word it belongs to.
    Sounds: the five stands land together as page 1's pots do, on one plate-put-down at the touch-down; the tailor's footsteps (on
@@ -4968,8 +4972,8 @@ const T2X = (function(){
   const SSH = [252, 444, 632, 820, 1008], SSHY = 521;          // ... their shadows (Ellipse 3799, 144 x 37)
   const BX = [318, 507, 696, 885, 1074], BY = [263, 293, 323, 353];   // 128-2026 .. 129-2850: the buttons (image421, 31 x 30, its shadow): 4 down each blazer
   const D1 = [[319.5, 69], [506.5, 69], [693.5, 69], [880.5, 69], [1067.5, 69]];       // 129-2850: a 4 over each blazer (100 px)
-  const D2 = [[119.5, 298], [306.5, 298], [495.5, 298], [687.5, 298], [877.5, 298]];   // 82-3322: the same 4s in the sum (90 px)
-  const FX = [3, 193, 383, 573, 763], FY = 12;                 // 82-3322: the blazers from the front (image420, 240 x 227)
+  const D2 = [[117.5, 327.5], [311.5, 327.5], [500.5, 327.5], [692.5, 327.5], [882.5, 327.5]];   // 481-46: the same 4s in the sum (75 px), each in the middle of its white box
+  const FX = [8, 198, 388, 578, 768], FY = 37;                 // 481-46: the blazers from the front (image420, 240 x 227)
   /* a blazer's middle in its picture on the stand (in the 290 x 435 box) and from the front (in the 240 x 227 box) - from the front
      it is 0.925 as big: as the view turns, each one goes over into the other */
   const SB = { x: 144.8, y: 169.2 }, FB = { x: 119.5, y: 110.9 }, FS = 0.925;
@@ -5193,14 +5197,15 @@ const T2X = (function(){
     const txt = (s, x, y, size, color, cls)=>{
       const o = el(sc, "div", "t1x-n" + (cls ? " " + cls : ""), "left:" + x + "px;top:" + y + "px;font-size:" + size + "px;" + (color ? "color:" + color + ";" : ""));
       const b = el(o, "b"), i = el(b, "i"); i.textContent = s; o._b = b; o._i = i; return o; };
-    const box = (s, x, y)=>{ const o = el(sc, "div", "t1x-box", "left:" + x + "px;top:" + y + "px"), b = el(o, "b"), t = el(b, "span", "t1x-tile"), i = el(t, "i");
-      i.textContent = s; i.style.fontSize = "85px"; o._b = b; o._i = t; return o; };
-    const n4 = D2.map((p, i)=>{ const o = txt("4", p[0], p[1], 90, "", "t2x-d4");
+    /* a number on its white box, 75 px, and the sum's 4s with theirs behind them: page 1's (481-46: the same boxes) */
+    const box = (s, x, y)=>{ const o = el(sc, "div", "t1x-box" + (s.length > 1 ? " two" : ""), "left:" + x + "px;top:" + y + "px"), b = el(o, "b"), t = el(b, "span", "t1x-tile"), i = el(t, "i");
+      i.textContent = s; o._b = b; o._i = t; return o; };
+    const n4 = D2.map((p, i)=>{ const o = txt("4", p[0], p[1], 75, "", "t2x-d4"); el(o._i, "span", "t1x-nb");
       o.style.setProperty("--dx", (D1[i][0] - p[0]) + "px"); o.style.setProperty("--dy", (D1[i][1] - p[1]) + "px"); return o; });
-    const plus = [214.5, 408.5, 597.5, 787.5].map(x => txt("+", x, 298, 75, "#3FA309"));
-    const eq1 = txt("=", 975.5, 311, 75, "#E2652F"), box20a = box("20", 1047, 236);
-    const box5 = box("5", 219, 388), box4 = box("4", 552, 388), box20b = box("20", 850, 388);
-    const baar = txt("बार", 452.5, 463, 75, "#002F76"), times = txt("x", 456, 463, 75, "#EF00CF"), eq2 = txt("=", 772.5, 463, 75, "#E2652F");
+    const plus = [214.5, 408.5, 597.5, 787.5].map(x => txt("+", x, 328, 75, "#3FA309"));
+    const eq1 = txt("=", 976.5, 335, 75, "#E2652F"), box20a = box("20", 1042, 276);
+    const box5 = box("5", 333, 440), box4 = box("4", 576, 440), box20b = box("20", 818, 432);
+    const baar = txt("बार", 498, 490, 70, "#002F76"), times = txt("x", 499, 486, 75, "#EF00CF"), eq2 = txt("=", 741.5, 490, 75, "#E2652F");
     times.setAttribute("aria-label", "गुणा");
     const ov = svg(sc, "svg", { class: "t1x-ov", width: 1205, height: 622, viewBox: "0 0 1205 622" });
     const braceP = svg(ov, "path", { class: "off" });
@@ -5490,7 +5495,7 @@ const T2X = (function(){
       })).catch(e =>{ console.error("[t2]", e); });
     }
     /* ---- the brace under the sum (the running total grows under it) - page 1's ---- */
-    const BR = { x0: 89.5, y: 343, h: 18 }, bx = k => D2[k][0] + 30;
+    const BR = { x0: 73, y: 386, h: 18 }, bx = k => D2[k][0] + 44.5;
     let brX = null, brRaf = 0, sum = null;
     const braceD = (x0, x1)=>{ const y = BR.y, h = BR.h, m = (x0 + x1) / 2, r = Math.min(14, (x1 - x0) / 6), c = y + h / 2;
       return "M" + x0 + "," + y + " Q" + x0 + "," + c + " " + (x0 + r) + "," + c + " L" + (m - r) + "," + c + " Q" + m + "," + c + " " + m + "," + (y + h) +
@@ -5515,7 +5520,7 @@ const T2X = (function(){
     }
     function flyTotal(){   // the 20 goes up into its box
       if(!sum) return; const c = sum; sum = null;
-      const tx = 1117.5 - c._x, ty = 304.5 - c._y, kf = [];
+      const tx = 1094.5 - c._x, ty = 327.5 - c._y, kf = [];
       for(let j = 0; j <= 8; j++){ const t = j / 8; kf.push({ translate: (tx * t).toFixed(1) + "px " + (ty * t - 60 * 4 * t * (1 - t)).toFixed(1) + "px", opacity: t < .8 ? 1 : 1 - (t - .8) * 5 }); }
       A(c, kf, 360, "cubic-bezier(.45,.05,.35,1)", "forwards"); setTimeout(()=> c.remove(), 420);
     }
@@ -5526,9 +5531,9 @@ const T2X = (function(){
       later(440, ()=>{ baar.classList.remove("on"); if(a) a.cancel(); });
       later(230, ()=>{ times.classList.add("on"); A(times._b, [{ transform: "scale(0) rotate(-200deg)", opacity: 0 }, { transform: "scale(1.3) rotate(12deg)", opacity: 1, offset: .65 },
                                                              { transform: "scale(1) rotate(0deg)", opacity: 1 }], 520, "cubic-bezier(.2,.8,.3,1)");
-        reveal(); sparks(456, 463); });
+        reveal(); sparks(499, 486); });
     }
-    /* the view turns to the blazers from the front (82-3322): the shop goes (the tailor has walked off), each blazer goes over into
+    /* the view turns to the blazers from the front (481-46): the shop goes (the tailor has walked off), each blazer goes over into
        its picture from the front, the 4s go down into the sum */
     function toFront(){ rig.stop(); stands.forEach(g => g.classList.remove("glow")); sc.dataset.scr = "2"; try{ playSfxFile("sfx_whoosh", .35); }catch(e){} }
 
@@ -5599,7 +5604,7 @@ const T2X = (function(){
         [6.68, ()=> stands.forEach((g, i)=> standPop(i))]]);
       await wait(300);
 
-      /* 5 - आइए देखते हैं कि दर्जी को कुल कितने बटन लगाने हैं। - the view turns to the blazers from the front (82-3322), then all five
+      /* 5 - आइए देखते हैं कि दर्जी को कुल कितने बटन लगाने हैं। - the view turns to the blazers from the front (481-46), then all five
          together (कुल 2.02) */
       await wait(500);
       await line("s05", [
@@ -5690,9 +5695,10 @@ const T2X_SFX = {
 
 /* ---------- [T3a trays] page 3 (T3a): "कुल खिलौनों की संख्या पता करने के लिए सही जोड़ चुनिए।" - the question as the Figma frame
    (user 2026-12-16: FLN-by-MJ-G3 139-3185). No card: the whole 1280 x 720 frame is drawn on the stage (.t3x, scaled by --fig-s as
-   the reference's .fig-t12 is), in Figma px: the room (its wall, skirting, tiled floor and orange table - t3a_room.webp, the stage's
+   the reference's .fig-t12 is), in Figma px: the room (its wall, skirting, tiled floor and orange table - t3a_room2.webp, the stage's
    backdrop, so the bands round the stage carry it on), the title bar (the reference's, MT02A05_L01_S01 page 4: its band, its bird in
-   the circle, its speaker), three terracotta trays of four clay horses on the table, and the options 4 + 4 + 4 / 3 + 4 / 3 + 3 + 3.
+   the circle, its speaker), three terracotta trays of four clay horses on the table, their saddle cloths blue, maroon and green (the user's own pictures of
+   2026-12-26, in the places and at the size of the first ones), and the options 4 + 4 + 4 / 3 + 4 / 3 + 3 + 3.
    The flow (the user's steps; the SME deck's page 4, Guided Practice G1, its Recommendations):
    0. the room and the title bar without its words; the three trays land on the table together as page 1's pots do (t1xPotDrop,
       from a short height), the cup's clink (sfx_t3a_cup, the user's file) on their touch-down;
@@ -5719,14 +5725,16 @@ const T3X = (function(){
   const DIR = "assets/t3a/";
   const BIRD = { talk: DIR + "ref_sw_head_talking.webp", tryagain: DIR + "ref_sw_head_tryagain_anim.webp",
                  hint: DIR + "ref_sw_head_hint_anim.webp", celebrate: DIR + "ref_sw_head_celebrate_anim.webp" };
-  /* the trays: each picture's box in Figma px (the picture is the tray art's 1581 x 995), and its four horses in the art's px - h1 top
+  /* the trays: each picture's box in Figma px (the picture is 1581 x 995: the user's tray (2026-12-26) laid on the first tray's canvas,
+     its horses where the first one's stood); how much of it the tray itself fills (s: its left and right side and its foot, in %, for
+     its shadow); and its four horses in the picture's px - h1 top
      left, h2 top middle (at the back), h3 bottom middle (in front), h4 right. Each horse is its own cut-out laid exactly over the
      horse in the tray picture, so it can glow and pop by itself */
   const TW = 1581, TH = 995;
   const TRAYS = [
-    { c: "blue",   x: 169.5, y: 223.5, w: 293.3, h: 184.6, hs: [[252, 126, 426, 402], [720, 12, 394, 370], [446, 380, 440, 396], [926, 230, 430, 404]] },
-    { c: "maroon", x: 495,   y: 194,   w: 291.7, h: 183.6, hs: [[250, 120, 432, 414], [722, 4, 394, 382], [444, 378, 446, 402], [928, 228, 432, 410]] },
-    { c: "green",  x: 820,   y: 223.5, w: 292.5, h: 184.1, hs: [[248, 126, 446, 406], [720, 6, 396, 380], [446, 378, 446, 400], [926, 228, 432, 408]] }];
+    { c: "blue",   x: 169.5, y: 223.5, w: 293.3, h: 184.6, s: [6.3, 93.7, 86.8], hs: [[272, 125, 420, 402], [744, 6, 394, 372], [474, 389, 428, 386], [957, 236, 420, 396]] },
+    { c: "maroon", x: 495,   y: 194,   w: 291.7, h: 183.6, s: [3.5, 96.2, 88.5], hs: [[248, 120, 424, 412], [728, 6, 392, 378], [452, 397, 436, 390], [945, 238, 424, 404]] },
+    { c: "green",  x: 820,   y: 223.5, w: 292.5, h: 184.1, s: [2.5, 97.4, 87.4], hs: [[257, 129, 420, 402], [731, 8, 390, 374], [461, 391, 436, 388], [947, 235, 422, 402]] }];
   const PAINT = [1, 0, 3, 2];      // the horses drawn back to front (a popping horse never covers one in front of it)
   const COUNT = [0, 2, 1, 3];      // ... and counted left to right
   /* the options (Figma 139-3185 as the user resized them 2026-12-20: 299 x 117 navy plates under 299 x 111 cream faces at x 106 / 517 /
@@ -5776,13 +5784,13 @@ const T3X = (function(){
     /* ---- the scene ---- */
     const trays = TRAYS.map((T, i)=>{
       const t = el(fr, "div", "t3x-tray t" + i, "left:" + T.x + "px;top:" + T.y + "px;width:" + T.w + "px;height:" + T.h + "px");
-      el(t, "i", "t3x-tsh");                                 // its shadow on the table (it darkens in as the tray lands)
+      el(t, "i", "t3x-tsh", "left:" + (T.s[0] + 1.8) + "%;right:" + (101.8 - T.s[1]) + "%;bottom:" + (101.6 - T.s[2]) + "%");   // its shadow on the table (it darkens in as the tray lands)
       const drop = el(t, "div", "t3x-tdrop"), lift = el(drop, "div", "t3x-tlift");
-      pic(lift, DIR + "t3a_tray_" + T.c + ".webp", "t3x-timg");
+      pic(lift, DIR + "t3a_tray2_" + T.c + ".webp", "t3x-timg");
       const hs = [];
       PAINT.forEach(k =>{ const b = T.hs[k];
         const h = el(lift, "div", "t3x-horse", "left:" + pct(b[0], TW) + ";top:" + pct(b[1], TH) + ";width:" + pct(b[2], TW) + ";height:" + pct(b[3], TH));
-        pic(h, DIR + "t3a_tray_" + T.c + "_h" + (k + 1) + ".webp"); hs[k] = h; });
+        pic(h, DIR + "t3a_tray2_" + T.c + "_h" + (k + 1) + ".webp"); hs[k] = h; });
       t._lift = lift; t._hs = COUNT.map(k => hs[k]);         // its horses left to right
       return t;
     });
@@ -6096,16 +6104,17 @@ const T3X_SFX = {
    frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t3y, no scaling): the room
    (t3b_room.webp, Figma's "image 450" - the stage's backdrop, so the bands round the stage carry it on), the title bar (page 3's:
    the reference's bird in the circle and its speaker, on Figma's band), the table ("image 451") with its soft shadow on the floor,
-   three boxes of five bangles on it ("image 449 / 452 / 453" - one picture; each bangle is its own cut-out of it, laid exactly over
-   it and shown only while it is lit), the label bar on the table ("[ ] बार 5 = 15") and the options 3 / 5 / 4.
+   three boxes of five bangles on it ("image 449 / 452 / 453": the trays and places of 544-44, user 2026-12-26; each bangle is its own
+   cut-out of the picture, laid exactly over it and shown only while it is lit), the label bar on the table ("[ ] बार 5 = 15") and the options 3 / 5 / 4.
    The flow (the user's steps; the SME deck's page 5, Guided Practice G2, its Recommendations):
-   0. the room, the table, the title bar and the label bar without their words; the three boxes land on the table together as page
+   0. the room, the table and the title bar without its words; the three boxes land on the table together as page
       1's pots do (from a short height, as page 3's trays), the first jingle of the user's bangles sound on their touch-down
       (sfx_t3b_bangles: the file's first jingles, 0.64 - 1.66 s - the whole of it runs 7.8 s);
    1. "यहाँ चूड़ियों के 3 डिब्बे हैं।" (audio_ G2): the bangles light up on "चूड़ियों", the boxes one by one on "3 डिब्बे";
    2. "हर डिब्बे में 5 चूड़ियाँ हैं। कुल चूड़ियाँ पता करने के लिए 5 को कितनी बार जोड़ेंगे? सही संख्या चुनिए।" (audio_ G2 2): the boxes one
-      by one on "हर डिब्बे में", each box's five bangles one by one on "5 चूड़ियाँ"; the title comes in whole on its first word, and the
-      label bar's with the words they stand for - "= 15" on "कुल चूड़ियाँ", "5" on "5 को", the blank on "कितनी", "बार" on "बार"; the
+      by one on "हर डिब्बे में", each box's five bangles one by one on "5 चूड़ियाँ"; the title comes in whole on its first word,
+      "कुल", and the label bar with it, whole too - its box, the blank and "बार 5 = 15" in one piece (user 2026-12-26: it stood there
+      empty from the start before, and its parts came one by one with their words); the
       blank pulses from "जोड़ेंगे?" until the options are out (the deck: "Pulsate the blank");
    3. the options pop in one by one on the pops of the user's "options appear" sound (page 3's: its first three, 120 ms apart);
    4. the answer, as page 3 answers (the reference's): a wrong tap - its wrong sound, one wiggle, the bird's try-again clip; 1st:
@@ -6128,16 +6137,21 @@ const T3Y = (function(){
   const DIR = "assets/t3b/", REF = "assets/t3a/";
   const BIRD = { talk: REF + "ref_sw_head_talking.webp", tryagain: REF + "ref_sw_head_tryagain_anim.webp",
                  hint: REF + "ref_sw_head_hint_anim.webp", celebrate: REF + "ref_sw_head_celebrate_anim.webp" };
-  /* the boxes (Figma px - image 449 / 452 / 453: one picture, the box art's 1774 x 887, of which t3b_box.webp is 0.4) and the five
-     bangles in it, left to right (teal, red, blue, purple, green): each cut-out's box in the art's px */
-  const AW = 1774, AH = 887;
-  const BOXES = [{ x: 259, y: 239, w: 237, h: 119 }, { x: 548, y: 219, w: 238, h: 119 }, { x: 839, y: 239, w: 237, h: 119 }];
-  const BANGLES = [[315, 150, 220, 420], [560, 150, 195, 425], [805, 150, 170, 420], [1025, 150, 195, 420], [1250, 150, 210, 420]];
+  /* the boxes - Figma 544-44's bangle trays (user 2026-12-26) - and the five bangles on each, left to right (teal, red, blue, purple,
+     green): each cut-out's box in the picture's px. The frame's images 449 / 452 / 453 are 237 - 238 x 119 at x 263 / 548 / 835,
+     y 239 / 199 / 239, each filled by the picture (1890 x 832) at its full height; here the whole picture, 270.32 x 119, lies on the same
+     middles (the frame's images shave 1.4 px off each end of the tray). t3b_box3.webp is the picture at 811 px */
+  const AW = 1890, AH = 832;
+  const BOXES = [{ x: 246.34, y: 239, w: 270.32, h: 119 }, { x: 531.84, y: 199, w: 270.32, h: 119 }, { x: 818.34, y: 239, w: 270.32, h: 119 }];
+  const BANGLES = [[284, 97, 272, 531], [568, 97, 240, 531], [853, 97, 194, 531], [1096, 97, 238, 531], [1345, 97, 270, 531]];
+  /* four of them show their far side over the roll: a second picture on the same canvas carries it on down behind the roll, and is seen
+     only above the roll's upper edge (.t3y-far), so that a bangle popping up stays a whole ring */
+  const FAR = [1, 1, 0, 1, 1];
   // (user 2026-12-20) no + signs between the boxes any more - the 5s alone
   /* 5 + 5 + 5 (the right answer shown, the deck's "Reveal 5 below each box, followed by the addition symbols"): a 5 under the middle
      of each box, on the table's front edge as the boxes stand (the middle one further back), a + in each gap between them - clear of
-     the boxes and of the label bar (Figma px: the side boxes' feet end at y 352, the middle one's at 332, the label bar starts at 375) */
-  const FIVES = [[377.5, 372], [667, 354], [957.5, 372]];
+     the boxes and of the label bar (Figma px: the side boxes' feet end at y 341, the middle one's at 301, the label bar starts at 375) */
+  const FIVES = [[381.5, 372], [667, 334], [953.5, 372]];
   const OPT_CX = [246.5, 666.5, 1086.5], OPT_Y = 598, OPT_W = 263, OPT_H = 115;   // the options (Figma 156-3453, 2026-12-20: 263 x 115, by their middles)
   const TXT_Y = 656;                                                                 // ... their numbers' line, by its middle
   const LAB = { x: 488, y: 375 }, BLANK = { x: 504, y: 392, w: 82, h: 86 };          // the label bar and its blank (Figma px)
@@ -6191,29 +6205,29 @@ const T3Y = (function(){
     pic(fr, DIR + "t3b_table.webp", "t3y-table");               // the table (image 451)
     const boxes = BOXES.map((B, i)=>{
       const b = el(fr, "div", "t3y-box b" + i, "left:" + B.x + "px;top:" + B.y + "px;width:" + B.w + "px;height:" + B.h + "px");
-      pic(b, DIR + "t3b_box.webp", "t3y-bsh");                // its shadow on the table (Figma: 0 3px 4px #00000059 - it darkens in as the box lands)
+      pic(b, DIR + "t3b_box3.webp", "t3y-bsh");                // its shadow on the table (Figma: 0 3px 4px #00000059 - it darkens in as the box lands)
       const drop = el(b, "div", "t3y-bdrop"), lift = el(drop, "div", "t3y-blift");
-      pic(lift, DIR + "t3b_box.webp", "t3y-bimg");
+      pic(lift, DIR + "t3b_box3.webp", "t3y-bimg");
       b._bs = BANGLES.map((q, k)=>{
         const g = el(lift, "div", "t3y-bangle", "left:" + pct(q[0], AW) + ";top:" + pct(q[1], AH) + ";width:" + pct(q[2], AW) + ";height:" + pct(q[3], AH));
-        pic(g, DIR + "t3b_bangle_" + (k + 1) + ".webp"); return g; });
+        if(FAR[k]) pic(el(g, "div", "t3y-far"), DIR + "t3b_bangle3_far" + (k + 1) + ".webp");
+        pic(g, DIR + "t3b_bangle3_" + (k + 1) + ".webp"); return g; });
       b._lift = lift;
       return b;
     });
     const bangles = [].concat(...boxes.map(b => b._bs));
-    /* the label bar (Figma 167:3689 / 167:3696 / 156:3653): "[ ] बार 5 = 15" - its parts come in with the words they stand for; its
+    /* the label bar (Figma 167:3689 / 167:3696 / 156:3653): "[ ] बार 5 = 15" - one piece, all of it in at once; its
        text is Figma's own (" बार 5 = 15", centred with its leading space) */
     const EQ = d.equation || { times_hi: "बार", n: 5, total: 15 };
     const labw = el(fr, "div", "t3y-labw", "left:" + LAB.x + "px;top:" + LAB.y + "px");
     const lab = el(labw, "div", "t3y-lab");
     lab.setAttribute("aria-label", "? " + EQ.times_hi + " " + EQ.n + " = " + EQ.total);
     const blank = el(lab, "div", "t3y-blank", "left:" + (BLANK.x - LAB.x - 4) + "px;top:" + (BLANK.y - LAB.y - 4) + "px");
-    const fill = el(el(blank, "div", "t3y-bbox"), "span", "t3y-fill");   // (the box pulses by itself: the blank's own pop-in never replays)
+    const fill = el(el(blank, "div", "t3y-bbox"), "span", "t3y-fill");   // (the box pulses by itself)
     const eq = el(lab, "div", "t3y-eq");
-    const part = (cls, t)=>{ const s = el(eq, "span", "t3y-ew " + cls); s.textContent = t; return s; };
+    const part = (cls, t)=>{ el(eq, "span", "t3y-ew " + cls).textContent = t; };
     const gap = ()=> eq.appendChild(document.createTextNode(" "));
-    gap(); const eTimes = part("times", EQ.times_hi); gap(); const eN = part("n", String(EQ.n)); gap();
-    const eSign = part("sign", "="); gap(); const eTot = part("tot", String(EQ.total));
+    gap(); part("times", EQ.times_hi); gap(); part("n", String(EQ.n)); gap(); part("sign", "="); gap(); part("tot", String(EQ.total));
     /* the title bar: the band, its words (each its own span, all in together), the bird in the circle and the speaker */
     const bar = el(fr, "div", "t3y-bar");
     el(bar, "div", "t3y-msh");                                 // (Figma's one shadow under the band and the circle together: the circle's under the band)
@@ -6289,13 +6303,13 @@ const T3Y = (function(){
     const kth = k => boxes.map(b => b._bs[k]);                 // the k-th bangle of every box
     const fiveLit = on => fives.forEach(f => lit(f._i, on));
     const letGo = ()=>{ allBoxes(false); bangleLit(bangles, false); fiveLit(false); };
-    /* the label bar's parts, the 5s and the +s: in once (a line said again never makes them pop again) */
+    /* the label bar and the 5s: in once (a line said again never brings them in again) */
     const showIn = list => list.forEach(e =>{ if(e && !e.classList.contains("in")) e.classList.add("in"); });
-    const labelAll = ()=> showIn([eSign, eTot, eN, blank, eTimes]);
+    const labelIn = ()=> showIn([labw]);
     /* the blank's pulse (the deck): a gentle beat with the glow; it ends its beat (never a jump back) */
     let pulsing = false;
     const blankPulse = on =>{
-      if(on){ if(pulsing || blank.classList.contains("filled")) return; pulsing = true; showIn([blank]); blank.classList.add("pulse"); return; }
+      if(on){ if(pulsing || blank.classList.contains("filled")) return; pulsing = true; labelIn(); blank.classList.add("pulse"); return; }
       if(!pulsing) return; pulsing = false;
       let gone = false; const stop = ()=>{ if(gone) return; gone = true; blank.removeEventListener("animationiteration", stop); if(!pulsing) blank.classList.remove("pulse"); };
       blank.addEventListener("animationiteration", stop); setTimeout(stop, 1300);
@@ -6309,7 +6323,7 @@ const T3Y = (function(){
       if(flown || !alive() || !rightOpt) return; flown = true;
       const ax = parseFloat(rightOpt.style.left) + OPT_W / 2 + 0.5, ay = TXT_Y;
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
-      blankPulse(false); blank.classList.remove("pulse"); showIn([blank]);
+      blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3y-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
       el(f, "div", "t3y-flyi").textContent = rightOpt._txt.textContent;
       restart(f, "go");
@@ -6382,10 +6396,8 @@ const T3Y = (function(){
                      [1.29, ()=>{ allBoxes(false); bangleLit(kth(0)); }], [1.45, ()=> bangleLit(kth(1))], [1.61, ()=> bangleLit(kth(2))],
                      [1.77, ()=> bangleLit(kth(3))], [1.93, ()=> bangleLit(kth(4))], [2.40, ()=> bangleLit(bangles, false)]];
     const CUE_WORDS = [[WORDS[0], titleIn]];   // (user 2026-12-20: the whole title at once, on its first word)
-    // ... and the label bar's parts with the words they stand for: "= 15" on "कुल चूड़ियाँ" (3.05), "5" on "5 को" (4.58), the blank on
-    // "कितनी" (5.17), "बार" on "बार" (5.50); the blank pulses from "जोड़ेंगे?" (5.70)
-    const CUE_LABEL = [[3.05, ()=> showIn([eSign, eTot])], [4.58, ()=> showIn([eN])], [5.17, ()=> showIn([blank])],
-                       [5.50, ()=> showIn([eTimes])], [5.70, ()=> blankPulse(true)]];
+    // ... and with it the label bar, all of it at once (user 2026-12-26); its blank pulses from "जोड़ेंगे?" (5.70)
+    const CUE_LABEL = [[WORDS[0], labelIn], [5.70, ()=> blankPulse(true)]];
     // audio_ G2 5: "हर डिब्बे में 5-5 चूड़ियाँ हैं। ध्यान से देखिए, 5 चूड़ियों के ऐसे कितने बराबर समूह हैं?" - पाँच-पाँच चूड़ियाँ 1.39 - 2.29:
     // the first box's five bangles one by one; कितने 6.21, बराबर 6.64, समूह 6.98: the three boxes one by one
     const CUE_HINT = [[1.39, ()=> bangleLit([boxes[0]._bs[0]])], [1.60, ()=> bangleLit([boxes[0]._bs[1]])], [1.81, ()=> bangleLit([boxes[0]._bs[2]])],
@@ -6441,7 +6453,7 @@ const T3Y = (function(){
       later(200, tick);
     })();
 
-    /* ---- 0. the scene comes in: the title bar and the label bar (no words yet), then the boxes land together on the jingle ---- */
+    /* ---- 0. the scene comes in: the title bar (no words yet), then the boxes land together on the jingle ---- */
     const enter = ()=>{
       later(BAR_IN_MS, ()=> fr.classList.add("bar-in"));
       later(BOXES_AT_MS, ()=>{
@@ -6450,14 +6462,14 @@ const T3Y = (function(){
       });
       later(INTRO_AT_MS, intro);
     };
-    /* 1. + 2. the two lines (the second brings the title's words and the label bar's); then the options */
+    /* 1. + 2. the two lines (the second brings the title's words and the label bar); then the options */
     const intro = ()=>{
       line("intro", CUE_INTRO).then(()=>{
         if(!alive()) return;
         later(200, ()=> allBoxes(false));
         later(GAP_MS, ()=> line("ask", CUE_ASK.concat(CUE_WORDS, CUE_LABEL)).then(()=>{
           if(!alive()) return;
-          titleIn(); labelAll();   // (a line that could not play: its words anyway)
+          titleIn(); labelIn();   // (a line that could not play: they come anyway)
           letGo();
           later(OPTS_AFTER_MS, showOpts);
         }));
@@ -6543,7 +6555,7 @@ const T3Y = (function(){
     Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{})).concat([sounds]))
       .then(()=> later(250, go));
     later(1500, go);
-    later(25000, ()=>{ if(!qOpen && !solved && !optsShown){ titleIn(); labelAll(); showOpts(); } });
+    later(25000, ()=>{ if(!qOpen && !solved && !optsShown){ titleIn(); labelIn(); showOpts(); } });
   }
   return { mount };
 })();
@@ -6567,14 +6579,15 @@ const T3Y_SFX = {
    the chutney bowl, so a lit samosa that stands behind the other one or the bowl stays behind them), the label bar on the table
    ("5 बार [ ] = 10") and the options 5 / 3 / 2.
    The flow (the user's steps; the SME deck's page 6, Guided Practice G3, its Recommendations):
-   0. the room, the table, the title bar and the label bar without their words; the five plates land on the table together as page
+   0. the room, the table and the title bar without its words; the five plates land on the table together as page
       1's pots do (from a short height, as page 3's trays), the clatter of the user's plate sound on their touch-down
       (sfx_t3c_plates: the file's clatter, 1.10 - 2.20 s - the whole of it runs 4.7 s);
    1. "यहाँ 5 प्लेटें हैं। हर प्लेट में 2 समोसे हैं।" (audio_G3 1): the plates one by one on "5 प्लेटें हैं", one by one again on "हर
       प्लेट में", then every plate's two samosas one by one on "2 समोसे";
    2. "कुल समोसे पता करने के लिए किस संख्या को 5 बार जोड़ेंगे? सही संख्या चुनिए।" (audio_G3 2): all the samosas light up on "कुल
-      समोसे"; the title comes in whole on its first word, and the label bar's with the words they stand for - "= 10" on "कुल समोसे",
-      the blank on "किस संख्या", "5" on "5", "बार" on "बार"; the blank pulses from "जोड़ेंगे?" until the options are out (the deck:
+      समोसे"; the title comes in whole on its first word, "कुल", and the label bar with it, whole too - its box, the blank and
+      "5 बार = 10" in one piece (user 2026-12-26: it stood there empty from the start before, and its parts came one by one with
+      their words); the blank pulses from "जोड़ेंगे?" until the options are out (the deck:
       "Pulsate the blank");
    3. the options pop in one by one on the pops of the user's "options appear" sound (page 3's file: its first three, 120 ms apart);
    4. the answer, as page 3 answers (the reference's): a wrong tap - its wrong sound, one wiggle, the bird's try-again clip; 1st:
@@ -6678,20 +6691,20 @@ const T3Z = (function(){
     });
     const samosas = [].concat(...plates.map(p => p._ss));
     /* the label bar (Figma: "5 बार [ ] = 10" - two texts round the blank, " 5 बार " and " = 10", each centred as Figma centres them:
-       with its leading space, its trailing one hanging - so " 5 बार" here): its parts come in with the words they stand for */
+       with its leading space, its trailing one hanging - so " 5 बार" here): one piece, all of it in at once */
     const EQ = d.equation || { times_hi: "बार", n: 5, total: 10 };
     const labw = el(fr, "div", "t3z-labw", "left:" + LAB.x + "px;top:" + LAB.y + "px");
     const lab = el(labw, "div", "t3z-lab");
     lab.setAttribute("aria-label", EQ.n + " " + EQ.times_hi + " ? = " + EQ.total);
     const IN = 4;                                              // (the bar's 4px edge: its parts are placed inside it)
     const blank = el(lab, "div", "t3z-blank", "left:" + (BLANK.x - LAB.x - IN) + "px;top:" + (BLANK.y - LAB.y - IN) + "px");
-    const fill = el(el(blank, "div", "t3z-bbox"), "span", "t3z-fill");   // (the box pulses by itself: the blank's own pop-in never replays)
+    const fill = el(el(blank, "div", "t3z-bbox"), "span", "t3z-fill");   // (the box pulses by itself)
     const eqL = el(lab, "div", "t3z-eq", "left:" + (EQ_L - LAB.x - IN) + "px;top:" + (EQ_Y - LAB.y - IN) + "px");
     const eqR = el(lab, "div", "t3z-eq", "left:" + (EQ_R - LAB.x - IN) + "px;top:" + (EQ_Y - LAB.y - IN) + "px");
-    const part = (eq, cls, t)=>{ const s = el(eq, "span", "t3z-ew " + cls); s.textContent = t; return s; };
+    const part = (eq, cls, t)=>{ el(eq, "span", "t3z-ew " + cls).textContent = t; };
     const gap = eq => eq.appendChild(document.createTextNode(" "));
-    gap(eqL); const eN = part(eqL, "n", String(EQ.n)); gap(eqL); const eTimes = part(eqL, "times", EQ.times_hi);
-    gap(eqR); const eSign = part(eqR, "sign", "="); gap(eqR); const eTot = part(eqR, "tot", String(EQ.total));
+    gap(eqL); part(eqL, "n", String(EQ.n)); gap(eqL); part(eqL, "times", EQ.times_hi);
+    gap(eqR); part(eqR, "sign", "="); gap(eqR); part(eqR, "tot", String(EQ.total));
     /* the title bar: the band, its words (each its own span, all in together), the bird in the circle and the speaker */
     const bar = el(fr, "div", "t3z-bar");
     el(bar, "div", "t3z-msh");                                 // (Figma's one shadow under the band and the circle together: the circle's under the band)
@@ -6768,13 +6781,13 @@ const T3Z = (function(){
     const kth = k => plates.map(p => p._ss[k]);                // the k-th samosa of every plate (0: the front one, 1: the back one)
     const twoLit = on => twos.forEach(t => lit(t._i, on));
     const letGo = ()=>{ allPlates(false); samLit(samosas, false); twoLit(false); };
-    /* the label bar's parts, the 2s and the +s: in once (a line said again never makes them pop again) */
+    /* the label bar and the 2s: in once (a line said again never brings them in again) */
     const showIn = list => list.forEach(e =>{ if(e && !e.classList.contains("in")) e.classList.add("in"); });
-    const labelAll = ()=> showIn([eSign, eTot, blank, eN, eTimes]);
+    const labelIn = ()=> showIn([labw]);
     /* the blank's pulse (the deck): a gentle beat with the glow; it ends its beat (never a jump back) */
     let pulsing = false;
     const blankPulse = on =>{
-      if(on){ if(pulsing || blank.classList.contains("filled")) return; pulsing = true; showIn([blank]); blank.classList.add("pulse"); return; }
+      if(on){ if(pulsing || blank.classList.contains("filled")) return; pulsing = true; labelIn(); blank.classList.add("pulse"); return; }
       if(!pulsing) return; pulsing = false;
       let gone = false; const stop = ()=>{ if(gone) return; gone = true; blank.removeEventListener("animationiteration", stop); if(!pulsing) blank.classList.remove("pulse"); };
       blank.addEventListener("animationiteration", stop); setTimeout(stop, 1300);
@@ -6788,7 +6801,7 @@ const T3Z = (function(){
       if(flown || !alive() || !rightOpt) return; flown = true;
       const ax = parseFloat(rightOpt.style.left) + OPT_W / 2 + 0.5, ay = TXT_Y;
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
-      blankPulse(false); blank.classList.remove("pulse"); showIn([blank]);
+      blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3z-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
       el(f, "div", "t3z-flyi").textContent = rightOpt._txt.textContent;
       restart(f, "go");
@@ -6863,10 +6876,8 @@ const T3Z = (function(){
     // "पता करने", 1.30)
     const CUE_ASK = [[0.49, ()=> samLit(samosas)], [1.30, ()=> samLit(samosas, false)]];
     const CUE_WORDS = [[WORDS[0], titleIn]];   // (user 2026-12-20: the whole title at once, on its first word)
-    // ... and the label bar's parts with the words they stand for: "= 10" on "कुल समोसे" (0.49), the blank on "किस संख्या" (2.18), "5"
-    // on "5" (3.09), "बार" on "बार" (3.37); the blank pulses from "जोड़ेंगे?" (3.67)
-    const CUE_LABEL = [[0.49, ()=> showIn([eSign, eTot])], [2.18, ()=> showIn([blank])], [3.09, ()=> showIn([eN])],
-                       [3.37, ()=> showIn([eTimes])], [3.67, ()=> blankPulse(true)]];
+    // ... and with it the label bar, all of it at once (user 2026-12-26); its blank pulses from "जोड़ेंगे?" (3.67)
+    const CUE_LABEL = [[WORDS[0], labelIn], [3.67, ()=> blankPulse(true)]];
     // audio_G3 5: "हर समूह में बराबर समोसे हैं। किसी एक समूह के समोसे गिनिए।" - समूह 0.57: all five plates (to the sentence's end, 2.48);
     // एक 3.48: the first plate; समोसे 4.30, गिनिए 4.69: its two samosas one by one
     const CUE_HINT = [[0.57, ()=> allPlates()], [2.60, ()=> allPlates(false)], [3.48, ()=> plateLit(0)],
@@ -6922,7 +6933,7 @@ const T3Z = (function(){
       later(200, tick);
     })();
 
-    /* ---- 0. the scene comes in: the title bar and the label bar (no words yet), then the plates land together on the clatter ---- */
+    /* ---- 0. the scene comes in: the title bar (no words yet), then the plates land together on the clatter ---- */
     const enter = ()=>{
       later(BAR_IN_MS, ()=> fr.classList.add("bar-in"));
       later(PLATES_AT_MS, ()=>{
@@ -6931,14 +6942,14 @@ const T3Z = (function(){
       });
       later(INTRO_AT_MS, intro);
     };
-    /* 1. + 2. the two lines (the second brings the title's words and the label bar's); then the options */
+    /* 1. + 2. the two lines (the second brings the title's words and the label bar); then the options */
     const intro = ()=>{
       line("intro", CUE_INTRO).then(()=>{
         if(!alive()) return;
         later(200, letGo);
         later(GAP_MS, ()=> line("ask", CUE_ASK.concat(CUE_WORDS, CUE_LABEL)).then(()=>{
           if(!alive()) return;
-          titleIn(); labelAll();   // (a line that could not play: its words anyway)
+          titleIn(); labelIn();   // (a line that could not play: they come anyway)
           letGo();
           later(OPTS_AFTER_MS, showOpts);
         }));
@@ -7024,7 +7035,7 @@ const T3Z = (function(){
     Promise.all(pics.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(()=>{})).concat([sounds]))
       .then(()=> later(250, go));
     later(1500, go);
-    later(25000, ()=>{ if(!qOpen && !solved && !optsShown){ titleIn(); labelAll(); showOpts(); } });
+    later(25000, ()=>{ if(!qOpen && !solved && !optsShown){ titleIn(); labelIn(); showOpts(); } });
   }
   return { mount };
 })();
@@ -7526,15 +7537,15 @@ const T4E = (function(){
 })();
 SlideModules.T4_EGGS = T4E;
 /* ---------- [T5a malas] page 7 (T5a): "कुल फूलों की संख्या पता करने के लिए सही गुणा चुनिए।" - the question as the Figma frame (user
-   2026-12-16: FLN-by-MJ-G3 180-5, read through the Figma connector - its own layers, pictures and numbers). No card: the frame is
-   1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t5m, no scaling): the room (t5_room.webp,
-   Figma's "image 464" - the stage's backdrop, so the bands round the stage carry it on), the title bar (page 3's: the reference's bird
-   in the circle and its speaker, on Figma's band), the options 3 + 8 / 8 × 8 / 3 × 8, three garlands of eight marigolds ("image 467" /
-   "image 468" / "image 469" - one picture; each flower is its own cut-out of it laid exactly over it) and the rod they hang from
-   ("image 466", over them) - Figma's order.
+   2026-12-16: FLN-by-MJ-G3 180-5; its garlands since 2026-12-26 those of 486-1354 - both read through the Figma connector, their own
+   layers, pictures and numbers). No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in
+   Figma px (.t5m, no scaling): the room (t5_room.webp, Figma's "image 464" - the stage's backdrop, so the bands round the stage carry
+   it on), the title bar (page 3's: the reference's bird in the circle and its speaker, on Figma's band), the options 3 + 8 / 8 × 8 /
+   3 × 8 and three garlands of eight pink flowers, each hung on its own hook on the wall (one picture; each flower is its own cut-out
+   of it laid exactly over it).
    The flow (the user's steps; the SME deck's page 8, Guided Practice G5, its Recommendations):
-   0. the room, the rod and the title bar without its words (it rises in as page 3's does); the garlands are hung on the rod one after
-      another - each drops onto its hooks and swings to rest (once, as the page first appears); no options;
+   0. the room, the hooks and the title bar without its words (it rises in as page 3's does); the garlands are hung on them one after
+      another - each drops onto its hook and swings to rest (once, as the page first appears); no options;
    1. "यहाँ 3 मालाएँ हैं।" (audio_G5): the garlands light up one by one on "3 मालाएँ";
    2. "हर माला में 8 फूल हैं। कुल फूलों की संख्या पता करने के लिए सही गुणा चुनिए।" (audio_G5 2): the garlands one by one on "हर माला
       में"; on "8 फूल हैं" each garland's eight flowers light up one after another along its string (the deck: "Highlight the malas and
@@ -7556,7 +7567,7 @@ SlideModules.T4_EGGS = T4E;
       their navy plates on the orange floor (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
       line again. After the 3rd wrong tap the hand stays on 3 × 8 and nothing more is said.
    (The deck puts each 8 "below each mala" and 3 बार 8 / 3 × 8 "below the addition expression"; below the garlands there is room for
-   one row only - 146 px down to the options - so each 8 sits in its garland's loop, the +s between the garlands, and the answer's box
+   one row only - 109 px down to the options - so each 8 sits in its garland's loop, the +s between the garlands, and the answer's box
    below them.) While a line plays no option takes a tap. The speaker says the title's line again with its highlights, every time
    (user 2026-12-20). A highlight is page 3's: a glow and a slight pop, nothing else (no ring, no outline) - a warm white-gold glow.
    CSS [T5a malas]. ---------- */
@@ -7564,25 +7575,24 @@ const T5M = (function(){
   const DIR = "assets/t5/", REF = "assets/t3a/";
   const BIRD = { talk: REF + "ref_sw_head_talking.webp", tryagain: REF + "ref_sw_head_tryagain_anim.webp",
                  hint: REF + "ref_sw_head_hint_anim.webp", celebrate: REF + "ref_sw_head_celebrate_anim.webp" };
-  /* the garlands (Figma px: 311 x 297 at 206 / 511 / 816, 179 - one picture, the art's 1283 x 1226, which Figma fits as cover: at
-     311/1283, centred, 297.18 high); t5_mala.webp is its own pixels' box (CROP, the art's px) at 0.5. In the art's px: each flower's
-     cut-out box - down the garland's left side, across its foot, up its right side - and its middle, where it pops from; and the
-     point the garland hangs from (between its two strings, on the rod's middle line), where it sways, stretches and pops from */
-  const AW = 1283, AH = 1226, CROP = [64, 52, 1204, 1174];
-  const MALA_X = [206, 511, 816], MALA_Y = 179, MALA_W = 311, MALA_H = 297;
-  const FLOWERS = [[216, 182, 222, 212, 327, 289], [186, 426, 228, 216, 298, 535], [232, 676, 222, 214, 344, 784], [388, 876, 226, 208, 498, 982],
-                   [656, 878, 230, 208, 772, 981], [824, 678, 224, 210, 936, 784], [870, 432, 222, 210, 981, 537], [842, 184, 224, 216, 954, 293]];
-  const HANG = [641, 78];
-  /* the rod (Figma: 1038 x 346 at 148,27 - the art's 2172 x 724; t5_rod.webp is its own pixels' box, as they are). Over the garlands
-     its tube runs from y 187 to 213; nothing of a garland is drawn above its middle (ROD_MID), so whichever way a garland moves (hung,
-     lit), its strings never show above the rod */
-  const ROD = { x: 148, y: 27, w: 1038, aw: 2172, crop: [46, 84, 2080, 592] }, ROD_MID = 200;
+  /* the garlands (Figma 486-1354: 241 x 322 at 218 / 546 / 874, 180 - one picture, the art's 1086 x 1448, which Figma fits as cover: at
+     322/1448, centred, 241.5 wide). The art is in three layers, each its own pixels' box (the art's px) at 0.5, painted in this order: the
+     garland (MALA: its string, the back strand carried on up behind the hook's arm, and its flowers); the hook on the wall (HOOK),
+     which never moves; and the string's front strand again (FRONT), over the hook, moving with the garland - so the string stays
+     threaded over the arm however the garland moves (hung, lit). In the art's px too: each flower's cut-out box - down the garland's
+     left side, across its foot, up its right side - and its middle, where it pops from; and the point the garland hangs from (where its
+     string lies on the arm), where it sways, stretches and pops from */
+  const AW = 1086, AH = 1448, MALA = [96, 208, 894, 1136], HOOK = [350, 104, 354, 216], FRONT = [302, 206, 276, 282];
+  const MALA_X = [218, 546, 874], MALA_Y = 180, MALA_W = 241, MALA_H = 322;
+  const FLOWERS = [[162, 486, 228, 204, 277, 590], [96, 712, 236, 202, 215, 816], [142, 944, 238, 210, 261, 1051], [296, 1126, 232, 218, 412, 1238],
+                   [554, 1126, 236, 218, 673, 1239], [704, 946, 238, 208, 825, 1051], [752, 712, 238, 204, 871, 816], [694, 486, 228, 204, 807, 590]];
+  const HANG = [540, 235];
   /* 8 + 8 + 8 (the deck: "Reveal 8 below each mala, followed by the addition symbols"): each 8 in its garland's loop, the +s halfway
      between them, by their middles (boxes as page 6's - white, 12px corners, a 2px edge outside them - in this page's navy: 8s 65 x 63,
      +s 46 x 44); the box below them for "3 बार 8", then 3 × 8 (page 6's: 75px high with its edge; "3 बार 8" 213px, "3 × 8" 165px - its
-     outer size), its middle under the middle 8's, 14px below the garlands */
-  const SUM_Y = 335, BOX8_CX = [361.5, 666.5, 971.5], PLUS_CX = [514, 819], BOX8 = [65, 63], PLUS = [46, 44];
-  const RES = { cx: 666.5, y: 455, h: 75 }, RES_W = { times: 213, x: 165 };
+     outer size), its middle under the middle 8's, halfway between the garlands and the options */
+  const SUM_Y = 361, BOX8_CX = [338.5, 666.5, 994.5], PLUS_CX = [502.5, 830.5], BOX8 = [65, 63], PLUS = [46, 44];
+  const RES = { cx: 666.5, y: 494.5, h: 75 }, RES_W = { times: 213, x: 165 };
   const OPT_CX = [255.5, 666.5, 1077.5], OPT_Y = 587, OPT_W = 299, FACE_H = 111.429;   // the options (Figma 180-5, 2026-12-20: 299 x 111.43 faces on 299 x 117 plates, by their middles)
   const TXT_Y = 643;                                                                // ... their words' line, by its middle (Figma: at cx + .5)
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G5 2 says them
@@ -7665,32 +7675,32 @@ const T5M = (function(){
       return b;
     });
     const rightOpt = opts.find(o => o._right) || opts[0];
-    /* the garlands: each its picture's own box (as Figma fits it), clipped above the rod's middle line (its glow free on the other
-       sides); in it, what hangs (.t5m-hang: dropped onto the hooks and swaying, and .t5m-catch: its strings taking the weight - hung
-       once, as the page first appears) and what lights up (.t5m-mlift), all from the point it hangs from; the flowers, each exactly over
-       itself in the picture (shown only while it is lit - at rest the garland is its picture alone) */
-    const S = MALA_W / AW, TOP0 = MALA_Y + (MALA_H - AH * S) / 2;
-    const hangAt = pct(HANG[0] - CROP[0], CROP[2]) + " " + pct(HANG[1] - CROP[1], CROP[3]);
+    /* the garlands: behind the hooks, each its picture's own box (as Figma fits it); in it, what hangs (.t5m-hang: dropped onto the hook
+       and swaying, and .t5m-catch: its string taking the weight - hung once, as the page first appears) and what lights up
+       (.t5m-mlift), all from the point it hangs from; the flowers, each exactly over itself in the picture (shown only while it is lit -
+       at rest the garland is its picture alone). Then the hooks, still; then each garland's front strand (.front), over its hook,
+       hung and lit with it */
+    const S = MALA_H / AH, LEFT0 = (MALA_W - AW * S) / 2;
+    const boxAt = (i, b)=> "left:" + px(MALA_X[i] + LEFT0 + b[0] * S) + ";top:" + px(MALA_Y + b[1] * S) + ";width:" + px(b[2] * S) + ";height:" + px(b[3] * S);
+    const hung = (i, b, cls)=>{
+      const m = el(fr, "div", "t5m-mala p" + i + cls, boxAt(i, b)), at = pct(HANG[0] - b[0], b[2]) + " " + pct(HANG[1] - b[1], b[3]);
+      m._lift = ["t5m-hang", "t5m-catch", "t5m-mlift"].reduce((p, c)=>{ const e = el(p, "div", c); e.style.transformOrigin = at; return e; }, m);
+      return m;
+    };
     const malas = MALA_X.map((x, i)=>{
-      const top = TOP0 + CROP[1] * S, cut = px(ROD_MID - top);
-      const m = el(fr, "div", "t5m-mala p" + i, "left:" + px(x + CROP[0] * S) + ";top:" + px(top) + ";width:" + px(CROP[2] * S) + ";height:" + px(CROP[3] * S) +
-        ";clip-path:polygon(-60px " + cut + ",calc(100% + 60px) " + cut + ",calc(100% + 60px) calc(100% + 60px),-60px calc(100% + 60px))");
-      const hang = el(m, "div", "t5m-hang"); hang.style.transformOrigin = hangAt;
-      const hold = el(hang, "div", "t5m-catch"); hold.style.transformOrigin = hangAt;
-      const lift = el(hold, "div", "t5m-mlift"); lift.style.transformOrigin = hangAt;
-      pic(lift, DIR + "t5_mala.webp", "t5m-mimg");
+      const m = hung(i, MALA, "");
+      pic(m._lift, DIR + "t5_mala2.webp", "t5m-mimg");
       m._fl = FLOWERS.map((F, k)=>{
-        const f = el(lift, "div", "t5m-fl f" + k, "left:" + pct(F[0] - CROP[0], CROP[2]) + ";top:" + pct(F[1] - CROP[1], CROP[3]) +
-          ";width:" + pct(F[2], CROP[2]) + ";height:" + pct(F[3], CROP[3]));
+        const f = el(m._lift, "div", "t5m-fl f" + k, "left:" + pct(F[0] - MALA[0], MALA[2]) + ";top:" + pct(F[1] - MALA[1], MALA[3]) +
+          ";width:" + pct(F[2], MALA[2]) + ";height:" + pct(F[3], MALA[3]));
         f.style.transformOrigin = pct(F[4] - F[0], F[2]) + " " + pct(F[5] - F[1], F[3]);
-        pic(f, DIR + "t5_flower_" + k + ".webp");
+        pic(f, DIR + "t5_flower2_" + k + ".webp");
         return f;
       });
-      m._lift = lift;
       return m;
     });
-    { const SR = ROD.w / ROD.aw, c = ROD.crop;               // the rod, over the garlands' strings
-      pic(fr, DIR + "t5_rod.webp", "t5m-rod", "left:" + px(ROD.x + c[0] * SR) + ";top:" + px(ROD.y + c[1] * SR) + ";width:" + px(c[2] * SR) + ";height:" + px(c[3] * SR)); }
+    MALA_X.forEach((x, i)=> pic(fr, DIR + "t5_hook.webp", "t5m-hook", boxAt(i, HOOK)));
+    malas.forEach((m, i)=>{ m._front = hung(i, FRONT, " front"); pic(m._front._lift, DIR + "t5_mala2_front.webp", "t5m-mimg"); });
     /* 8 + 8 + 8 (hidden until their words): each box pops in by itself, its face (._i) lights up */
     const EQ = d.equation || { groups: 3, times_hi: "बार", n: 8 };
     const sum = (cx, wh, cls, t)=>{
@@ -7756,7 +7766,7 @@ const T5M = (function(){
     /* ---- the highlights: a glow and a slight pop (.ph), let go (.rel) - page 3's ---- */
     const lit = (e, on)=>{ if(!e) return; if(on === false){ if(e.classList.contains("ph") && !e.classList.contains("rel")) e.classList.add("rel"); return; }
       e.classList.remove("rel"); restart(e, "ph"); };
-    const malaLit = (i, on)=> lit(malas[i] && malas[i]._lift, on);
+    const malaLit = (i, on)=>{ const m = malas[i]; if(m){ lit(m._lift, on); lit(m._front._lift, on); } };
     const allMalas = on => malas.forEach((m, i)=> malaLit(i, on));
     const allFl = ()=> malas.reduce((a, m)=> a.concat(m._fl), []);
     const flLit = (list, on)=> list.forEach(f => lit(f, on));
@@ -7914,10 +7924,10 @@ const T5M = (function(){
       later(200, tick);
     })();
 
-    /* ---- 0. the scene comes in: the title bar rises in (no words yet) and the garlands are hung on the rod one after another ---- */
+    /* ---- 0. the scene comes in: the title bar rises in (no words yet) and the garlands are hung on their hooks one after another ---- */
     const enter = ()=>{
       later(BAR_IN_MS, ()=> fr.classList.add("bar-in"));
-      malas.forEach((m, i)=> later(HANG_AT_MS[i], ()=> m.classList.add("in")));
+      malas.forEach((m, i)=> later(HANG_AT_MS[i], ()=>{ m.classList.add("in"); m._front.classList.add("in"); }));
       later(INTRO_AT_MS, intro);
     };
     /* 1. + 2. the two lines (the second brings the title's words); then the options */
@@ -12527,29 +12537,33 @@ const ASSET_SIZES = {
   "assets/t3a/ref_sw_head_tryagain_anim.webp": 429222,
   "assets/t3a/sfx_t3a_cup.mp3": 11040,
   "assets/t3a/sfx_t3a_options.wav": 112364,
-  "assets/t3a/t3a_room.webp": 70334,
-  "assets/t3a/t3a_tray_blue.webp": 102234,
-  "assets/t3a/t3a_tray_blue_h1.webp": 15762,
-  "assets/t3a/t3a_tray_blue_h2.webp": 14834,
-  "assets/t3a/t3a_tray_blue_h3.webp": 16700,
-  "assets/t3a/t3a_tray_blue_h4.webp": 16040,
-  "assets/t3a/t3a_tray_green.webp": 94864,
-  "assets/t3a/t3a_tray_green_h1.webp": 16090,
-  "assets/t3a/t3a_tray_green_h2.webp": 14390,
-  "assets/t3a/t3a_tray_green_h3.webp": 15718,
-  "assets/t3a/t3a_tray_green_h4.webp": 15752,
-  "assets/t3a/t3a_tray_maroon.webp": 97062,
-  "assets/t3a/t3a_tray_maroon_h1.webp": 16012,
-  "assets/t3a/t3a_tray_maroon_h2.webp": 14562,
-  "assets/t3a/t3a_tray_maroon_h3.webp": 15234,
-  "assets/t3a/t3a_tray_maroon_h4.webp": 15784,
+  "assets/t3a/t3a_room2.webp": 67008,
+  "assets/t3a/t3a_tray2_blue.webp": 69730,
+  "assets/t3a/t3a_tray2_blue_h1.webp": 16950,
+  "assets/t3a/t3a_tray2_blue_h2.webp": 15302,
+  "assets/t3a/t3a_tray2_blue_h3.webp": 16602,
+  "assets/t3a/t3a_tray2_blue_h4.webp": 17100,
+  "assets/t3a/t3a_tray2_green.webp": 71856,
+  "assets/t3a/t3a_tray2_green_h1.webp": 17136,
+  "assets/t3a/t3a_tray2_green_h2.webp": 15694,
+  "assets/t3a/t3a_tray2_green_h3.webp": 17128,
+  "assets/t3a/t3a_tray2_green_h4.webp": 17408,
+  "assets/t3a/t3a_tray2_maroon.webp": 71816,
+  "assets/t3a/t3a_tray2_maroon_h1.webp": 17176,
+  "assets/t3a/t3a_tray2_maroon_h2.webp": 15414,
+  "assets/t3a/t3a_tray2_maroon_h3.webp": 16846,
+  "assets/t3a/t3a_tray2_maroon_h4.webp": 16816,
   "assets/t3b/sfx_t3b_bangles.wav": 90008,
-  "assets/t3b/t3b_bangle_1.webp": 7066,
-  "assets/t3b/t3b_bangle_2.webp": 6470,
-  "assets/t3b/t3b_bangle_3.webp": 6374,
-  "assets/t3b/t3b_bangle_4.webp": 6814,
-  "assets/t3b/t3b_bangle_5.webp": 6816,
-  "assets/t3b/t3b_box.webp": 61202,
+  "assets/t3b/t3b_bangle3_1.webp": 5730,
+  "assets/t3b/t3b_bangle3_2.webp": 5250,
+  "assets/t3b/t3b_bangle3_3.webp": 4928,
+  "assets/t3b/t3b_bangle3_4.webp": 5874,
+  "assets/t3b/t3b_bangle3_5.webp": 5704,
+  "assets/t3b/t3b_bangle3_far1.webp": 1042,
+  "assets/t3b/t3b_bangle3_far2.webp": 1070,
+  "assets/t3b/t3b_bangle3_far4.webp": 952,
+  "assets/t3b/t3b_bangle3_far5.webp": 1008,
+  "assets/t3b/t3b_box3.webp": 28246,
   "assets/t3b/t3b_room.webp": 17708,
   "assets/t3b/t3b_table.webp": 112110,
   "assets/t3c/sfx_t3c_plates.wav": 97064,
@@ -12571,16 +12585,17 @@ const ASSET_SIZES = {
   "assets/t4/t4_front_f.webp": 13544,
   "assets/t4/t4_room.webp": 22320,
   "assets/t4/t4_tray.webp": 39190,
-  "assets/t5/t5_flower_0.webp": 6368,
-  "assets/t5/t5_flower_1.webp": 6464,
-  "assets/t5/t5_flower_2.webp": 6456,
-  "assets/t5/t5_flower_3.webp": 6522,
-  "assets/t5/t5_flower_4.webp": 6786,
-  "assets/t5/t5_flower_5.webp": 6462,
-  "assets/t5/t5_flower_6.webp": 6296,
-  "assets/t5/t5_flower_7.webp": 6480,
-  "assets/t5/t5_mala.webp": 57548,
-  "assets/t5/t5_rod.webp": 66320,
+  "assets/t5/t5_flower2_0.webp": 5638,
+  "assets/t5/t5_flower2_1.webp": 5576,
+  "assets/t5/t5_flower2_2.webp": 5490,
+  "assets/t5/t5_flower2_3.webp": 5614,
+  "assets/t5/t5_flower2_4.webp": 5722,
+  "assets/t5/t5_flower2_5.webp": 5530,
+  "assets/t5/t5_flower2_6.webp": 5590,
+  "assets/t5/t5_flower2_7.webp": 5444,
+  "assets/t5/t5_mala2.webp": 53564,
+  "assets/t5/t5_mala2_front.webp": 4794,
+  "assets/t5/t5_hook.webp": 7868,
   "assets/t5/t5_room.webp": 26998,
   "assets/t5b/t5b_boy.webp": 45182,
   "assets/t5b/t5b_girl.webp": 48052,
