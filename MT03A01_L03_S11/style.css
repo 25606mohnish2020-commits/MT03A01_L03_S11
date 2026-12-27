@@ -3849,8 +3849,9 @@ body.sw-away #audioChip{opacity:0;pointer-events:none;transition:opacity .15s;}
 .l3v .l3v-room{left:-8px;top:-31px;width:1229px;height:692px;}
 .l3v-shade{position:absolute;left:260px;top:454px;width:700px;height:96px;border-radius:6px;background:rgba(133,80,34,.3216);opacity:.65;filter:blur(4px);}
 .l3v .l3v-table{left:201px;top:179px;width:810px;height:456px;}
-/* the girl: her whole picture, 338 x 507 (it is clear all round her and ends beyond the frame); .l3v-lids the box of her eyes in it, seen while she blinks */
-.l3v-girl{position:absolute;left:902px;top:23px;width:338px;height:507px;}
+/* the girl: her whole picture, 338 x 507 (it is clear all round her and ends beyond the frame), where Figma's 537-42 is now (user
+   2026-12-26: 16 px lower than before); .l3v-lids the box of her eyes in it, seen while she blinks */
+.l3v-girl{position:absolute;left:902px;top:39px;width:338px;height:507px;}
 .l3v-lids{position:absolute;left:99px;top:94px;width:70px;height:40px;opacity:0;pointer-events:none;}
 .l3v-b{position:absolute;top:217px;width:222px;height:148px;transform-origin:50% 90%;}
 .l3v-b1{left:244px;} .l3v-b2{left:497px;} .l3v-b3{left:749px;width:220px;height:147px;}
@@ -3879,8 +3880,8 @@ body.l3v-page.is-start .sg-glow{z-index:0;}
 
 /* the title: on the wall, level with the girl's face, over the middle of the table and as wide as its far edge, 40 px clear of her hair (user:
    "make this exact same layout ... and adjust the same title text font, size and the placement accordingly": 56 px; it was 68, and ran into
-   her). Each word comes in on its own, once; .l3v-soft is its shadow on the wall */
-.sg-story.l3-cover .sg-content{top:85px;}
+   her; 2026-12-26: 7 px higher, then 5 more: 73, first 85). Each word comes in on its own, once; .l3v-soft is its shadow on the wall */
+.sg-story.l3-cover .sg-content{top:73px;}
 .sg-story.l3-cover #sgTitle,.sg-story.l3-cover #sgTitle.compact{top:0;max-width:none;font-size:56px;font-weight:700;line-height:1.15;white-space:nowrap;word-spacing:.1em;text-shadow:none;}
 .l3v-w{transform-origin:50% 58%;}
 .l3v-soft{position:absolute;left:0;top:0;z-index:-1;font-style:normal;color:transparent;text-shadow:0 .13em .1em rgba(60,20,110,.3);}
@@ -4619,12 +4620,12 @@ body.tut-page.t3z-page{background:#FDD4B6;}
 /* a plate lit: page 3's tray (it pops to 6%, held at 4%, in the glow) */
 .t3z-plift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
 .t3z-plift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
-/* a samosa: its own cut-out laid exactly over it in the plate picture - the back one shown only while it is lit, the front one and
-   the bowl always there over it (so the back one, lit, stays behind them) - it pops up from where it stands (to 10%, held at 6%) in
+/* a samosa: its own cut-out laid exactly over it in the plate picture - the back one shown only while it is lit, the front one
+   always there over it (so the back one, lit, stays behind it) - it pops up from where it stands (to 10%, held at 6%) in
    a smaller glow; let go, it settles back */
-.t3z-sam,.t3z-bowl{position:absolute;}
+.t3z-sam{position:absolute;}
 .t3z-sam{transform-origin:50% 100%;}
-.t3z-sam img,.t3z-bowl img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
+.t3z-sam img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
 .t3z-sam.s2{opacity:0;}
 .t3z-sam.ph{animation:t3zSamPh .45s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes t3zSamPh{0%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
@@ -4751,7 +4752,7 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t4e, Figma px, no scaling), from
    the frame's own layers (the Figma connector): the room (t4_room.webp, "image 461" at its place and size) is the stage's backdrop,
    so the bands round the stage carry it on; the table ("image 455" - page 5's own picture, t3c_table.webp) and its soft shadow; two
-   trays of eight eggs ("image 462" / "image 463" - one picture); 8 + 8 below them (white boxes, Figma's lavender edge); the options
+   trays of eight eggs ("image 462" / "image 463" - one picture); 8 + 8 above them (white boxes, Figma's lavender edge); the options
    2 + 8 / 8 × 8 / 2 × 8 (Figma's lavender cards); the title bar (its band, its circle - the reference's bird in it, and page 3's
    speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so are
    their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayPh / Rel, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks);
@@ -4778,6 +4779,14 @@ body.tut-page.t4e-page{background:#FED3BE;}
 /* a tray lit: page 3's tray (it pops to 6%, held at 4%, in the glow) - its eggs with it */
 .t4e-tlift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
 .t4e-tlift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
+/* ... and on the question's line ("हर ट्रे में 8 अंडे हैं। कुल अंडों ...") it only glows: half as strong, no pop (user 2026-12-26: "highlight only
+   the tray ... with subtle glow only not too much") */
+.t4e-tlift.soft.ph{animation:t4eTrayGlow .5s ease-out both;}
+@keyframes t4eTrayGlow{from{filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,236,170,0));}
+  to{filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,236,170,.65));}}
+.t4e-tlift.soft.ph.rel{animation:t4eTrayGlowRel .5s ease-in-out both;}
+@keyframes t4eTrayGlowRel{from{filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,236,170,.65));}
+  to{filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,236,170,0));}}
 /* an egg: its own cut-out laid exactly over it in the tray picture, shown only while it is lit (at rest the tray is the picture
    itself, exactly); the parts of the tray in front of each row are laid over that row the same way, shown while an egg of the tray
    is lit (.eg), so a lit egg stays behind them. Lit, it pops up from where it sits (to 10%, held at 6%) in a small glow (page 5's
@@ -4794,7 +4803,7 @@ body.tut-page.t4e-page{background:#FED3BE;}
 @keyframes t4eEggRel{0%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   80%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* 8 + 8 (Figma: the 8s' boxes 73 x 71 at 488,333 and 772,333, the +'s 55 x 53 at 639,346 - white, 10px corners, a 2px #877FC5 edge
+/* 8 + 8 (Figma: the 8s' boxes 73 x 71 at 479,191 and 781,191, the +'s 55 x 53 at 639,204 - white, 10px corners, a 2px #877FC5 edge
    drawn outside the box (Figma's outside stroke: 12px round its outer corners); Baloo 2 SemiBold 65px #413C6C): each pops in with its
    words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign orange (page 4's lit chips) */
 .t4e-box{opacity:0;transform:scale(.3);pointer-events:none;}
@@ -4811,7 +4820,7 @@ body.tut-page.t4e-page{background:#FED3BE;}
 .t4e-boxi.ph.rel .t4e-bt{color:#413C6C;}
 @keyframes t4eBoxRel{from{transform:scale(1.08);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the answer below 8 + 8 (the deck: "2 बार 8", then the right option 2 × 8 moved there): 8 + 8's own box (white, its lavender edge,
+/* the answer below the trays (the deck: "2 बार 8", then the right option 2 × 8 moved there): 8 + 8's own box (white, its lavender edge,
    75px high with it, as an 8's), its middle under the +'s, as wide as its words with a margin round them - it narrows as "2 बार 8"
    gives way to 2 × 8;
    the words are the options' (Baloo 2 Bold 60px). It pops in as its first word is said; lit (2 × 8 in it), page 4's label glow, held */

@@ -6575,8 +6575,9 @@ const T3Y_SFX = {
    frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t3z, no scaling): the room
    (t3c_room.webp, Figma's "image 456" - the stage's backdrop, so the bands round the stage carry it on), the title bar (page 3's:
    the reference's bird in the circle and its speaker, on Figma's band), the table ("image 455") with its soft shadow on the floor,
-   five plates of two samosas on it ("image 454" - one picture; each samosa is its own cut-out of it laid exactly over it, and so is
-   the chutney bowl, so a lit samosa that stands behind the other one or the bowl stays behind them), the label bar on the table
+   five plates of two samosas on it (one picture - the user's own of 2026-12-27, without the chutney bowl, in the place and size of
+   Figma's "image 454"; each samosa is its own cut-out of it laid exactly over it, so a lit one that stands behind the other stays
+   behind it), the label bar on the table
    ("5 बार [ ] = 10") and the options 5 / 3 / 2.
    The flow (the user's steps; the SME deck's page 6, Guided Practice G3, its Recommendations):
    0. the room, the table and the title bar without its words; the five plates land on the table together as page
@@ -6610,12 +6611,13 @@ const T3Z = (function(){
   const DIR = "assets/t3c/", REF = "assets/t3a/";
   const BIRD = { talk: REF + "ref_sw_head_talking.webp", tryagain: REF + "ref_sw_head_tryagain_anim.webp",
                  hint: REF + "ref_sw_head_hint_anim.webp", celebrate: REF + "ref_sw_head_celebrate_anim.webp" };
-  /* the plates (Figma px - image 454, five times: one picture, the plate art's 1774 x 887, of which t3c_plate.webp is 0.4), in reading
-     order: the back row left to right, then the front row (Figma's A B C, E D); and in each, the cut-outs' boxes in the art's px - the
-     front samosa, the back one (only its part that shows) and the chutney bowl */
+  /* the plates (Figma px - image 454's boxes, five times one picture: its art's 1774 x 887, of which t3c_plate2.webp is 0.4 - the
+     user's plate of 2026-12-27, its rim laid on the rim of the one before), in reading order: the back row left to right, then the
+     front row (Figma's A B C, E D); and in each, the cut-outs' boxes in the art's px - the front samosa and the back one (only its
+     part that shows) */
   const AW = 1774, AH = 887;
   const PLATES = [{ x: 353, y: 215 }, { x: 571, y: 215 }, { x: 789, y: 215 }, { x: 449, y: 306 }, { x: 684, y: 306 }];
-  const SAM = [[345, 110, 600, 510], [740, 0, 475, 480]], BOWL = [940, 385, 390, 300];
+  const SAM = [[395, 150, 630, 520], [807.5, 50, 495, 485]];
   // (user 2026-12-20) no + signs between the plates any more - the 2s alone
   /* 2 + 2 + 2 + 2 + 2 (the right answer shown, the deck's "Reveal 2 below each plate, followed by the addition symbols"): a 2 on the
      front of each plate, below its samosas (by the plate's middle: the art's x 857, 92.75 px into it), a + between each two in reading
@@ -6676,15 +6678,14 @@ const T3Z = (function(){
     pic(fr, DIR + "t3c_table.webp", "t3z-table");               // the table (image 455)
     const plates = PLATES.map((P, i)=>{
       const p = el(fr, "div", "t3z-plate p" + i, "left:" + P.x + "px;top:" + P.y + "px");
-      pic(p, DIR + "t3c_plate.webp", "t3z-psh");              // its shadow on the table (Figma: 0 4px 4px #00000059 - it darkens in as the plate lands)
+      pic(p, DIR + "t3c_plate2.webp", "t3z-psh");             // its shadow on the table (Figma: 0 4px 4px #00000059 - it darkens in as the plate lands)
       const drop = el(p, "div", "t3z-pdrop"), lift = el(drop, "div", "t3z-plift");
-      pic(lift, DIR + "t3c_plate.webp", "t3z-pimg");
+      pic(lift, DIR + "t3c_plate2.webp", "t3z-pimg");
       const box = (q, cls)=> el(lift, "div", cls, "left:" + pct(q[0], AW) + ";top:" + pct(q[1], AH) + ";width:" + pct(q[2], AW) + ";height:" + pct(q[3], AH));
-      /* the back samosa (shown only while it is lit), the bowl and the front samosa over it (always there - the picture's own, until
+      /* the back samosa (shown only while it is lit) and the front samosa over it (always there - the picture's own, until
          one of them is lit) */
-      const back = box(SAM[1], "t3z-sam s2"); pic(back, DIR + "t3c_samosa_2.webp");
-      pic(box(BOWL, "t3z-bowl"), DIR + "t3c_bowl.webp");
-      const front = box(SAM[0], "t3z-sam s1"); pic(front, DIR + "t3c_samosa_1.webp");
+      const back = box(SAM[1], "t3z-sam s2"); pic(back, DIR + "t3c_samosa2_2.webp");
+      const front = box(SAM[0], "t3z-sam s1"); pic(front, DIR + "t3c_samosa2_1.webp");
       p._ss = [front, back];                                   // its samosas left to right: the front one, the back one
       p._lift = lift;
       return p;
@@ -7054,24 +7055,25 @@ const T3Z_SFX = {
    in the circle and its speaker, on Figma's band), the table ("image 455" - page 5's own picture, t3c_table.webp) with its soft
    shadow on the floor, two trays of eight eggs on it ("image 462" / "image 463" - one picture; each egg is its own cut-out of it laid
    exactly over it, and so are the parts of the tray that stand in front of each row of eggs, so a lit egg stays behind what is in
-   front of it), 8 + 8 below the trays and the options 2 + 8 / 8 × 8 / 2 × 8.
+   front of it), 8 + 8 above the trays (user 2026-12-26: the frame as it is now - it had them below) and the options 2 + 8 / 8 × 8 / 2 × 8.
    The flow (the user's steps; the SME deck's page 7, Guided Practice G4, its Recommendations):
    0. the room, the table and its two trays, and the title bar without its words (it rises in as page 3's does); no 8 + 8, no options;
    1. "यहाँ अंडों की 2 ट्रे हैं।" (audio_G4): all the eggs light up on "अंडों", then the trays one by one on "2 ट्रे";
-   2. "हर ट्रे में 8 अंडे हैं। कुल अंडों की संख्या पता करने के लिए सही गुणा चुनिए।" (audio_G4 2 (1)): the trays one by one on "हर
-      ट्रे में"; on "8 अंडे हैं" each tray's eggs light up with its 8 coming in below it, then the + between them (the deck: "Reveal 8
+   2. "हर ट्रे में 8 अंडे हैं। कुल अंडों की संख्या पता करने के लिए सही गुणा चुनिए।" (audio_G4 2 (1)): the trays glow one by one on "हर
+      ट्रे में" and stay lit while, on "8 अंडे हैं", the 8 of each comes in above it, then the + between them (the deck: "Reveal 8
       below each tray, followed by the addition symbol between the two numbers, forming 8 + 8"); the title comes in whole on its first
-      word, and all the eggs light up on "कुल अंडों";
+      word, and both trays glow again on "कुल अंडों". On this line only the trays are lit, in a soft glow without a pop, and no egg
+      (user 2026-12-26: "instead of highlighting each egg in the tray , highlight only the tray as before with subtle glow only");
    3. the options pop in one by one on the pops of the user's "options appear" sound (page 3's file: its first three, 120 ms apart);
    4. the answer, as page 3 answers (the reference's): a wrong tap - its wrong sound, one wiggle, the bird's try-again clip; 1st:
       "8 को कितनी बार जोड़ा गया है?" (audio_G4 4); 2nd: "यहाँ 8 के 2 बराबर समूह हैं। 8 को 2 बार जोड़ने को गुणा में कैसे लिखेंगे?"
       (audio_G4 5) - both trays on "2 बराबर समूह", then both 8s on "8 को 2 बार जोड़ने"; 3rd: "यहाँ 8 के 2 बराबर समूह हैं। यानी, 8 को 2
       बार जोड़ेंगे। इसे गुणा में 2 गुणा 8 लिखेंगे।" (audio_G4 6) - the trays one by one, then 8 + 8 part by part; "2 बार 8" comes in
-      below 8 + 8 with the words "8 को 2 बार"; on "2 गुणा 8" 2 + 8 and 8 × 8 switch off and the reference's hand taps on 2 × 8 (the
+      below the trays with the words "8 को 2 बार"; on "2 गुणा 8" 2 + 8 and 8 × 8 switch off and the reference's hand taps on 2 × 8 (the
       bird's hint clip, kept). The right tap: it goes green, the bird's celebrate clip, the reference's correct sound, confetti and its
       sound; before a 3rd wrong tap "शाबाश! यहाँ 8 के 2 बराबर समूह हैं। हमने 8 को 2 बार जोड़ा है। इसे गुणा में 2 गुणा 8 लिखते हैं।"
       (audio_G4 3) - the trays one by one on "2 बराबर समूह", both 8s on "8 को 2 बार", and on "2 गुणा 8" the chosen 2 × 8 moving from
-      its option to below 8 + 8, lit there; after a 3rd wrong tap it moves at once (no line, as the reference), taking the place of
+      its option to below the trays, lit there; after a 3rd wrong tap it moves at once (no line, as the reference), taking the place of
       "2 बार 8" - and the lesson moves on by itself (no आगे, as page 3);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the question's instruction (vo_t4_s02_ask)
       is said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a violet glow that suits
@@ -7084,23 +7086,23 @@ const T4E = (function(){
   const DIR = "assets/t4/", REF = "assets/t3a/", TABLE = "assets/t3c/t3c_table.webp";
   const BIRD = { talk: REF + "ref_sw_head_talking.webp", tryagain: REF + "ref_sw_head_tryagain_anim.webp",
                  hint: REF + "ref_sw_head_hint_anim.webp", celebrate: REF + "ref_sw_head_celebrate_anim.webp" };
-  /* the trays (Figma px: 244 x 122 at 403,203 and 687,203 - one picture, the tray art's 1774 x 887, of which t4_tray.webp is 0.4); in
+  /* the trays (Figma px: 244 x 122 at 396,276 and 694,276 - one picture, the tray art's 1774 x 887, of which t4_tray.webp is 0.4); in
      the art's px, each egg's cut-out box (the back row left to right, then the front row) and the middle of its lower edge, where it
      pops from (a back egg's: where the front egg below it meets it); and the two layers that stand in front of each row (the front
      eggs and the middle ridges in front of the back row; the front wall and its ridges in front of the front row) */
   const AW = 1774, AH = 887;
-  const TRAYS = [{ x: 403, y: 203 }, { x: 687, y: 203 }];
+  const TRAYS = [{ x: 396, y: 276 }, { x: 694, y: 276 }];
   const EGGS = [[195, 70, 330, 310, 361, 313], [555, 70, 325, 310, 717, 311], [905, 70, 325, 305, 1067, 309], [1255, 70, 330, 310, 1421, 310],
                 [150, 305, 350, 340, 325, 638], [520, 305, 345, 340, 691, 637], [890, 305, 350, 340, 1064, 638], [1265, 305, 350, 340, 1439, 638]];
   const FRONT = [[135, 295, 1510, 185], [90, 550, 1585, 195]];
-  /* 8 + 8 (Figma px): the 8s' boxes (73 x 71) and the +'s (55 x 53) - their 2px edges drawn outside them, as Figma strokes them - and
-     the middles of their texts */
-  const BOX8 = [{ x: 488, y: 333, w: 73, h: 71, tx: 524.5, ty: 369 }, { x: 772, y: 333, w: 73, h: 71, tx: 808.5, ty: 369 }];
-  const PLUS = { x: 639, y: 346, w: 55, h: 53, tx: 667, ty: 373 };
-  /* the box below 8 + 8 (the deck: "reveal 2 बार 8 below the addition expression", "move the correct option 2 × 8 below the addition
-     expression"): 8 + 8's own box (white, its lavender edge; 75px high with its edge, as an 8's), its middle under the +'s, 12px below
-     the row's edges; as wide as its words with a margin round them ("2 बार 8" 168px, "2 × 8" 119px, in the options' Baloo 2 Bold
-     60px) - its outer size */
+  /* 8 + 8, above the trays (Figma px): the 8s' boxes (73 x 71) and the +'s (55 x 53) - their 2px edges drawn outside them, as Figma
+     strokes them - and the middles of their texts */
+  const BOX8 = [{ x: 479, y: 191, w: 73, h: 71, tx: 515.5, ty: 227 }, { x: 781, y: 191, w: 73, h: 71, tx: 817.5, ty: 227 }];
+  const PLUS = { x: 639, y: 204, w: 55, h: 53, tx: 667, ty: 231 };
+  /* the box below the trays (the deck: "reveal 2 बार 8 below the addition expression", "move the correct option 2 × 8 below the addition
+     expression"): 8 + 8's own box (white, its lavender edge; 75px high with its edge, as an 8's), its middle under the +'s, 20px below
+     the trays (where it was before 8 + 8 went above them); as wide as its words with a margin round them ("2 बार 8" 168px, "2 × 8"
+     119px, in the options' Baloo 2 Bold 60px) - its outer size */
   const RES = { cx: 666.5, y: 418, h: 75 }, RES_W = { times: 213, x: 165 };
   const OPT_CX = [255.5, 666.5, 1077.5], OPT_Y = 587, OPT_W = 299, FACE_H = 111.429;   // the options (Figma 172-3978, 2026-12-20: 299 x 111.43 faces on 299 x 117 plates, by their middles)
   const TXT_Y = 646;                                                                // ... their words' line, by its middle (Figma: at cx + .5)
@@ -7111,7 +7113,7 @@ const T4E = (function(){
   const POPS = [8, 128, 248];      // the options sound: its first three pops (ms into it) - one option on each (page 3's)
   const BAR_IN_MS = 0, INTRO_AT_MS = 900, GAP_MS = 450, OPTS_AFTER_MS = 400, OPEN_AFTER_MS = 300;
   const WRONG_LOCK_MS = 750, WG_MS = 640, WG_REL_MS = 260, PRAISE_MS = 900, DONE_MS = 1200;   // the reference's own (page 3's)
-  const FLY_MS = 640;              // 2 × 8's way from its option to below 8 + 8
+  const FLY_MS = 640;              // 2 × 8's way from its option to below the trays
   const artSrc = p => (Assets.blob(p) && Assets.url(p)) || p;
   /* the speaker (the reference's chip - page 3's, its ids its own) */
   const SPK_SVG = '<svg viewBox="0 0 62 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g filter="url(#t4eChipShadow)"><rect x="8" y="4" width="46" height="44" rx="22" fill="url(#t4eChipGrad)"/><rect x="6" y="2" width="50" height="48" rx="24" stroke="white" stroke-width="4"/><path d="M29.8466 19.0574C29.8804 19.0524 29.9145 19.0496 29.9487 19.0488C30.6094 19.0317 31.0021 19.5124 31.0015 20.1414C31.0008 20.9661 31.0003 21.7911 31.0005 22.6158L31.001 27.7212L31.0009 30.5591C31.0009 31.0364 31.0122 31.5472 30.9863 32.0228C30.9662 32.2709 30.902 32.4608 30.7251 32.643C30.3831 32.9952 29.8337 33.0842 29.4386 32.7671C29.0784 32.4781 28.7473 32.1159 28.4181 31.7862L26.4414 29.8087C26.1771 29.5426 25.9071 29.2636 25.6339 29.0081C25.0227 28.9649 24.3645 29.017 23.7487 28.9979C23.445 28.9885 23.1625 29.0211 22.8589 28.9606C22.3751 28.8616 22.0618 28.4823 22.0642 27.9824C22.0706 26.5937 22.0287 25.1949 22.0828 23.8081C22.0884 23.6626 22.2302 23.4334 22.3309 23.3252C22.454 23.1907 22.6146 23.0963 22.792 23.0543C23.0567 22.9904 23.5328 23.016 23.8224 23.0128C24.4143 23.0063 25.0171 23.0277 25.609 23.0073C25.6794 22.9529 25.8505 22.7743 25.919 22.706L26.5305 22.0945L28.5396 20.0838C28.9157 19.7059 29.3217 19.1749 29.8466 19.0574Z" fill="white"/><path class="wv wv2" d="M36.2367 18.6905C36.8783 18.6449 37.3041 19.231 37.6725 19.6829C38.7675 21.0046 39.4982 22.5894 39.7923 24.2804C40.2503 26.8763 39.6548 29.5478 38.1378 31.7035C37.8393 32.1274 37.508 32.5324 37.149 32.9063C36.9404 33.1236 36.7646 33.2558 36.4622 33.3081C36.2013 33.3412 35.9378 33.2717 35.7272 33.1144C35.5185 32.9615 35.3816 32.7298 35.3483 32.4733C35.2786 31.9235 35.5696 31.6821 35.8914 31.3297C36.0448 31.1639 36.1901 30.9908 36.3269 30.811C38.3669 28.136 38.4986 24.4654 36.6555 21.6511C36.4826 21.3899 36.2966 21.1376 36.0984 20.8951C35.8252 20.5652 35.3947 20.2691 35.3472 19.8184C35.2845 19.2225 35.6439 18.768 36.2367 18.6905Z" fill="white"/><path class="wv wv1" d="M33.3868 21.5044C33.9769 21.4549 34.2563 21.7845 34.5981 22.1981C35.1982 22.924 35.6149 23.7691 35.8211 24.6886C36.171 26.2384 35.8867 27.8637 35.0314 29.2026C34.7421 29.6568 34.2333 30.3745 33.6937 30.4946C33.1633 30.5437 32.6759 30.2927 32.5495 29.7376C32.3921 29.0462 32.9849 28.6956 33.3274 28.1763C34.2088 26.833 34.1932 25.0908 33.288 23.7635C33.0747 23.4522 32.6159 23.0564 32.5518 22.7133C32.4377 22.1027 32.7745 21.619 33.3868 21.5044Z" fill="white"/></g><defs><filter id="t4eChipShadow" x="0" y="0" width="62" height="60" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="4"/><feGaussianBlur stdDeviation="2"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><linearGradient id="t4eChipGrad" x1="8" y1="26" x2="54" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#1987FC"/><stop offset="1" stop-color="#1565F4"/></linearGradient></defs></svg>';
@@ -7189,7 +7191,7 @@ const T4E = (function(){
     };
     const box8 = BOX8.map((B, i)=> sum(B, "n n" + i, String(EQ.n)));
     const plus = sum(PLUS, "plus", "+");
-    /* the box below 8 + 8: "2 बार 8" (after the 3rd wrong tap, its parts with their words), then 2 × 8 (the right answer moved into it) */
+    /* the box below the trays: "2 बार 8" (after the 3rd wrong tap, its parts with their words), then 2 × 8 (the right answer moved into it) */
     const res = el(fr, "div", "t4e-res", "left:" + RES.cx + "px;top:" + RES.y + "px");   // (by its middle: the box is centred on it)
     res.setAttribute("aria-label", EQ.groups + " " + EQ.times_hi + " " + EQ.n);
     const resi = el(res, "div", "t4e-resi", "width:" + RES_W.times + "px"), rt = el(resi, "div", "t4e-rt");
@@ -7270,7 +7272,10 @@ const T4E = (function(){
     /* ---- the highlights: a glow and a slight pop (.ph), let go (.rel) - page 3's ---- */
     const lit = (e, on)=>{ if(!e) return; if(on === false){ if(e.classList.contains("ph") && !e.classList.contains("rel")) e.classList.add("rel"); return; }
       e.classList.remove("rel"); restart(e, "ph"); };
-    const trayLit = (i, on)=> lit(trays[i] && trays[i]._lift, on);
+    const trayLit = (i, on)=>{ const e = trays[i] && trays[i]._lift; if(e && on !== false) e.classList.remove("ph", "rel", "soft"); lit(e, on); };
+    /* on the question's line a tray only glows, softly, without the pop (.soft); one that glows already just stays lit */
+    const trayGlow = i =>{ const e = trays[i] && trays[i]._lift; if(!e) return; const c = e.classList;
+      if(c.contains("soft") && c.contains("ph") && !c.contains("rel")) return; c.remove("ph", "rel"); c.add("soft"); lit(e); };
     const allTrays = on => trays.forEach((t, i)=> trayLit(i, on));
     const eggsOf = i => (trays[i] ? trays[i]._eggs : []);
     const allEggs = ()=> eggsOf(0).concat(eggsOf(1));
@@ -7293,7 +7298,7 @@ const T4E = (function(){
     // (the box takes its width before it comes in - never a narrowing as it pops)
     const resIn = w =>{ if(res.classList.contains("in")) return; resi.style.width = w + "px"; void resi.offsetWidth; res.classList.add("in"); };
     const resPart = s =>{ if(flown) return; resIn(RES_W.times); showIn([s]); };
-    /* 2 × 8 moves from its option to below 8 + 8 (the deck: "move the correct option 2 × 8 below the addition expression"): the box
+    /* 2 × 8 moves from its option to below the trays (the deck: "move the correct option 2 × 8 below the addition expression"): the box
        comes in (if it is not in yet) as wide as 2 × 8, or narrows to it as "2 बार 8" fades; 2 × 8 lands in it and it lights up (held -
        the page's answer) */
     /* (Figma px: from the option's words - their line's middle, Figma's (cx + .5, 650) - to the box's middle) */
@@ -7369,20 +7374,20 @@ const T4E = (function(){
     // audio_G4: "यहाँ अंडों की 2 ट्रे हैं।" - अंडों 0.94: all the eggs (let go 1.50); दो 1.66, ट्रे 1.92: the trays one by one (to the
     // line's end, 2.39)
     const CUE_INTRO = [[0.94, ()=> eggLit(allEggs())], [1.50, ()=> eggLit(allEggs(), false)], [1.66, ()=> trayLit(0)], [1.92, ()=> trayLit(1)]];
-    // audio_G4 2 (1): "हर ट्रे में 8 अंडे हैं। कुल अंडों की संख्या ..." - हर 0.25, ट्रे 0.69: the trays one by one (let go 1.25); आठ 1.41:
-    // the first tray's eggs, its 8 in below it; अंडे 1.68: the second tray's eggs, its 8; हैं 2.00: the + between them, forming 8 + 8 (the
-    // eggs let go 2.40); अंडों 2.95: all the eggs (let go on "पता", 3.86)
-    const CUE_ASK = [[0.25, ()=> trayLit(0)], [0.69, ()=> trayLit(1)], [1.25, ()=> allTrays(false)],
-                     [1.41, ()=>{ eggLit(eggsOf(0)); sumOn(box8[0]); }], [1.68, ()=>{ eggLit(eggsOf(1)); sumOn(box8[1]); }], [2.00, ()=> sumOn(plus)],
-                     [2.40, ()=>{ eggLit(allEggs(), false); sums().forEach(o => sumLit(o, false)); }],
-                     [2.95, ()=> eggLit(allEggs())], [3.86, ()=> eggLit(allEggs(), false)]];
+    // audio_G4 2 (1): "हर ट्रे में 8 अंडे हैं। कुल अंडों की संख्या ..." - the trays only, in their soft glow, no egg (user 2026-12-26): हर
+    // 0.25, ट्रे 0.69: one by one, held while आठ 1.41 and अंडे 1.68 bring in their 8s above them and हैं 2.00 the + between them, forming
+    // 8 + 8 (let go 2.40); अंडों 2.95: both trays (let go on "पता", 3.86)
+    const CUE_ASK = [[0.25, ()=> trayGlow(0)], [0.69, ()=> trayGlow(1)],
+                     [1.41, ()=> sumOn(box8[0])], [1.68, ()=> sumOn(box8[1])], [2.00, ()=> sumOn(plus)],
+                     [2.40, ()=>{ allTrays(false); sums().forEach(o => sumLit(o, false)); }],
+                     [2.95, ()=>{ trayGlow(0); trayGlow(1); }], [3.86, ()=> allTrays(false)]];
     const CUE_WORDS = [[WORDS[0], titleIn]];   // (user 2026-12-20: the whole title at once, on its first word)
     // audio_G4 5: "यहाँ 8 के 2 बराबर समूह हैं। 8 को 2 बार जोड़ने को गुणा में कैसे लिखेंगे?" - दो 1.79: both trays, one after the other
     // (to the sentence's end, 3.18); आठ 3.99: both 8s, one after the other (to the line's end)
     const CUE_HINT = [[1.79, ()=> trayLit(0)], [2.03, ()=> trayLit(1)], [3.30, ()=> allTrays(false)],
                       [3.99, ()=> sumLit(box8[0])], [4.23, ()=> sumLit(box8[1])]];
     // audio_G4 6: "यहाँ 8 के 2 बराबर समूह हैं। यानी, 8 को 2 बार जोड़ेंगे। इसे गुणा में 2 गुणा 8 लिखेंगे।" - दो 1.59: the trays one by one;
-    // समूह 2.48: 8 + 8, part by part (let go with the trays, 3.35); आठ 4.36, दो 5.03, बार 5.18: "2 बार 8" in below 8 + 8, each part on
+    // समूह 2.48: 8 + 8, part by part (let go with the trays, 3.35); आठ 4.36, दो 5.03, बार 5.18: "2 बार 8" in below the trays, each part on
     // its word; "2 गुणा 8" from 7.85: 2 + 8 and 8 × 8 switch off, the hand on 2 × 8 (8.00)
     const CUE_SHOW = [[1.59, ()=> trayLit(0)], [1.83, ()=> trayLit(1)],
                       [2.48, ()=> sumLit(box8[0])], [2.68, ()=> sumLit(plus)], [2.88, ()=> sumLit(box8[1])],
@@ -7392,7 +7397,7 @@ const T4E = (function(){
                       [8.00, ()=>{ if(!solved) handAt("right"); }]];
     // audio_G4 3: "शाबाश! यहाँ 8 के 2 बराबर समूह हैं। हमने 8 को 2 बार जोड़ा है। इसे गुणा में 2 गुणा 8 लिखते हैं।" - दो 2.68: the trays
     // one by one (let go 3.95); आठ 4.90: both 8s, one after the other (let go 6.40); दो 7.95 ("2 गुणा 8"): 2 × 8 moves from its option
-    // to below 8 + 8 (in on "8", 8.59 - then lit)
+    // to below the trays (in on "8", 8.59 - then lit)
     const CUE_PRAISE = [[2.68, ()=> trayLit(0)], [2.92, ()=> trayLit(1)], [3.95, ()=> allTrays(false)],
                         [4.90, ()=> sumLit(box8[0])], [5.14, ()=> sumLit(box8[1])], [6.40, ()=> sums().forEach(o => sumLit(o, false))],
                         [7.95, ()=> flyIn()]];
@@ -12567,11 +12572,10 @@ const ASSET_SIZES = {
   "assets/t3b/t3b_room.webp": 17708,
   "assets/t3b/t3b_table.webp": 112110,
   "assets/t3c/sfx_t3c_plates.wav": 97064,
-  "assets/t3c/t3c_bowl.webp": 8858,
-  "assets/t3c/t3c_plate.webp": 45006,
+  "assets/t3c/t3c_plate2.webp": 38708,
   "assets/t3c/t3c_room.webp": 23258,
-  "assets/t3c/t3c_samosa_1.webp": 15214,
-  "assets/t3c/t3c_samosa_2.webp": 11962,
+  "assets/t3c/t3c_samosa2_1.webp": 13500,
+  "assets/t3c/t3c_samosa2_2.webp": 10834,
   "assets/t3c/t3c_table.webp": 182590,
   "assets/t4/t4_egg_0.webp": 4944,
   "assets/t4/t4_egg_1.webp": 4786,
