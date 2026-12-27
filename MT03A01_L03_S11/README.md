@@ -88,6 +88,8 @@
 
 **Revision 2026-12-27 (page 5):** the five samosa plates are the new picture (no chutney bowl), in the same places and size, with the same landing, highlights and sounds. Details: `CHANGES.md` row 82. The previous files are in `_backup_2026-12-27_before_samosa_plate/`.
 
+**Revision 2026-12-27 (page 11):** the options open out from the middle once (no shuffle, no whoosh) and can be matched at once, also while the voice line is said; the rope is tight; a match can be made from the right to the left too, with the same sounds and hints. Details: `CHANGES.md` row 83. The previous files are in `_backup_2026-12-27_before_g2_open/`.
+
 ## Notation
 4 groups of 3 = 3 + 3 + 3 + 3 = 4 × 3 (“4 गुणा 3”): number of groups first, then the size of each group (NCERT Maths Mela Grade 3 ch. 7; the deck's group-first convention).
 

@@ -949,7 +949,6 @@
      }
     ],
     "sounds": [
-     "sfx_g2_shuffle",
      "sfx_g2_rope"
     ],
     "art": [
@@ -1781,7 +1780,6 @@
    "vo_g2_s04": "assets/Audio/vo_g2_s04.wav",
    "vo_g2_s05": "assets/Audio/vo_g2_s05.wav",
    "vo_g2_s06": "assets/Audio/vo_g2_s06.wav",
-   "sfx_g2_shuffle": "assets/g2/sfx_g2_shuffle.wav",
    "sfx_g2_rope": "assets/g2/sfx_g2_rope.wav",
    "vo_g3_s01": "assets/Audio/vo_g3_s01.wav",
    "vo_g3_s02": "assets/Audio/vo_g3_s02.wav",

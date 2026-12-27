@@ -5580,7 +5580,7 @@ body.g1q-page.g2m-leave .stage-bleed .b-b::before{animation-name:g2mTblOut;}
 .g2m-spk.busy,body.vo-busy .g2m-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .g2m-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .g2m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the cards: each its place (.g2m-l / .g2m-r - the shuffle moves these) and its card (.g2m-lc / .g2m-rc - its glow, its wiggle), hidden
+/* the cards: each its place (.g2m-l / .g2m-r - their opening moves these) and its card (.g2m-lc / .g2m-rc - its glow, its wiggle), hidden
    until they come up */
 .g2m-l{left:78px;width:397px;height:108px;opacity:0;z-index:1;transition:filter .3s ease;}
 .g2m-r{left:833px;width:428px;height:115px;opacity:0;z-index:1;transition:filter .3s ease;}
@@ -5598,12 +5598,12 @@ body.vo-busy .g2m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
 .g2m-tx span{display:inline-block;line-height:normal;transform-origin:50% 55%;}
 /* (Figma 219-2, 2026-12-20: the 30 px rings - their files 32 x 32, the ring's middle at 16, 15 - each placed by app.js where Figma has it) */
 .g2m-hole{position:absolute;width:32px;height:32px;display:block;max-width:none;transform-origin:50% 46.875%;pointer-events:none;}
-.g2m.q-open .g2m-l:not(.done):not(.off){cursor:grab;}
+.g2m.q-open .g2m-l:not(.done):not(.off),.g2m.q-open .g2m-r:not(.done):not(.off){cursor:grab;}
 /* the 3rd wrong: all but that addition and its answer off until it is matched (page 10's) - on a card's place, as its wiggle: its card
    has its glow's animations */
 .g2m .g2m-l.off,.g2m .g2m-r.off{pointer-events:none;filter:grayscale(1) opacity(.42);}
-/* a wrong form: the reference's wiggle (page 10's) */
-.g2m-r.wg{animation:t3xWgNo .4s ease-in-out both;}
+/* a wrong card - a form or, a rope drawn from the right, an addition: the reference's wiggle (page 10's) */
+.g2m-r.wg,.g2m-l.wg{animation:t3xWgNo .4s ease-in-out both;}
 /* lit: a card pops a little (to 3.5%, held at 2.5%) in page 3's warm white-gold glow; a hole a little more (to 22%, held at 14%) in the
    gold; a number as page 9's - orange as it pops (to 16%, held at 10%) in the soft gold - each let go after */
 .g2m-lc.ph,.g2m-rc.ph{animation:g2mCardPh .5s cubic-bezier(.2,.8,.3,1) both;}
