@@ -5645,228 +5645,168 @@ body.vo-busy .g2m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
   .g2m > .g2m-sky{transition:none;}
 }
 
-/* ===== [G3 rocket] PAGE 12 (G3) = the Figma frames 284-2829 to 277-1521 (FLN-by-MJ-G3, user 2026-12-19) - app.js [G3 rocket] =====
-   The page draws its frames on the whole stage (Figma px), as pages 3 - 11: no card, no header. The world (.g3r-world: the lilac
-   room - its two pictures, 504 and 508, one into the other as the camera looks up -, the window with its view and frame, the desk, the
-   bird) under one transform, the camera's; over it the spotlight's canvas, the tray, the options, the count and the hand. The bands
-   round the stage carry a copy of the world's back, moved by the same numbers (CSS variables on #stageBleed) - so on a screen that is
-   not 16:9 what lies round the stage zooms, pans and darkens with it. A highlight is a glow and a slight pop, nothing else: page 3's
-   warm white-gold glow (smaller on what the camera has zoomed, which zooms its glow too). */
-.stage.g3r-stage{--fig-s:1;background:#BEBEF7 url("assets/g3/g3_room_a.webp") 0 0/1334px 751px no-repeat;}
+/* ===== [G3 rocket] PAGES 12 - 18 (G3 ... G3_7) = the rocket game, Figma section 672-2 (FLN-by-MJ-G3, user 2026-12-28) - app.js [G3 rocket] =====
+   One scene on the whole stage (Figma px), as pages 3 - 11: no card, no header. Back to front: the world (.g3r-world: the room - 504, the
+   machine's, and 508, the window's, over the whole room's picture -, the window with its view and frame) under the camera's one
+   transform; the machine (.g3r-desk: the camera's, .g3r-dz: its little zoom, .g3r-mach: its landing) with its screen; the bird, the
+   spotlight, the hand. The stage does not cut it (overflow visible): what lies round the stage on a screen that is not 16:9 is the same
+   room, its mirror image on every side (.tx, .ty: only where there are bands). A highlight is a glow and a slight pop, nothing else. */
+.stage.g3r-stage{--fig-s:1;background:#BEBEF7 url("assets/g3/g3_room_a.webp") 0 0/1334px 751px no-repeat;overflow:visible;}
 .stage.g3r-stage.g3r-rb{background-image:url("assets/g3/g3_room_b.webp");}
 body.g3r-page{background:#BEBEF7;}
-body.g3r-page .stage-bleed i{overflow:hidden;}
 .stage.g3r-stage .header-row,.stage.g3r-stage .mascot-wrap{display:none;}
-.stage.g3r-stage .slide-stage{padding:0;}
+.stage.g3r-stage .slide-stage{padding:0;overflow:visible;}
 .stage.g3r-stage .slide-host{position:relative;gap:0;}
 .stage.g3r-stage .slide-host.slide-in,.stage.g3r-stage .slide-host.q-in{animation:none;}
-.g3r{position:absolute;left:0;top:0;width:1333px;height:750px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-.g3r img{-webkit-user-drag:none;}
+.g3r{position:absolute;left:0;top:0;width:1333px;height:750px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.g3r img{-webkit-user-drag:none;position:absolute;display:block;max-width:none;}
+.g3r canvas,.g3r i{position:absolute;display:block;}
 /* the world and the camera */
-.g3r-world{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;z-index:1;}
-.g3r-world.moving{will-change:transform;}
-.g3r-room{position:absolute;left:0;top:0;width:1334px;height:751px;display:block;max-width:none;}
-.g3r-room.rb{opacity:0;}
+.g3r-world{position:absolute;left:0;top:0;width:1334px;height:1135px;transform-origin:0 0;will-change:transform;z-index:1;}
+.g3r-room{position:absolute;left:0;top:0;width:0;height:0;}
+html:not(.bands-x) .g3r-world .tx,html:not(.bands-y) .g3r-world .ty{display:none;}
+.g3r-seam{position:absolute;overflow:hidden;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,0) 100%);}
+/* 508's lower edge runs out into the floor below it */
+.g3r-room.rb img{-webkit-mask-image:linear-gradient(180deg,#000 94%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 94%,rgba(0,0,0,0) 100%);}
 .g3r-win{position:absolute;width:936.35px;height:526.31px;}
-.g3r-view{position:absolute;overflow:hidden;border-radius:56px;isolation:isolate;}
-.g3r-vin{position:absolute;left:0;top:0;width:875.1px;height:492.05px;transform-origin:0 0;}
-.g3r-vimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.g3r-frame{position:absolute;display:block;max-width:none;pointer-events:none;}
+.g3r-view{position:absolute;overflow:hidden;border-radius:56px;isolation:isolate;background:#8FD3FC;}
+.g3r-skyb{left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgb(115,204,252) 0%,rgb(121,207,252) 27%,rgb(130,210,252) 53%,rgb(140,214,252) 80%,rgb(154,218,252) 100%);}
+.g3r-vin{position:absolute;left:0;top:0;width:875.1px;height:492.05px;}
+.g3r-vimg{left:0;top:0;width:100%;height:100%;}
+.g3r-haze{left:0;bottom:calc(100% - 1px);width:100%;height:330px;background:linear-gradient(0deg,rgb(98,198,251) 0%,rgba(100,199,251,.86) 24%,rgba(106,201,252,.44) 60%,rgba(115,204,252,0) 100%);}
 /* the view's two clouds drift, slowly, to and fro */
-.g3r-cloud{position:absolute;display:block;max-width:none;}
 .g3r-cloud.ca{animation:g3rDriftA 26s ease-in-out infinite alternate;}
 .g3r-cloud.cb{animation:g3rDriftB 31s ease-in-out infinite alternate;}
 @keyframes g3rDriftA{from{translate:0 0;}to{translate:34px 0;}}
 @keyframes g3rDriftB{from{translate:0 0;}to{translate:-30px 0;}}
 /* the tower: its arms (hinged at their right edge, on the tower - they swing away, app.js), its lights and its beacon */
-.g3r-arm{position:absolute;display:block;max-width:none;transform-origin:100% 50%;}
-.g3r-tl{position:absolute;width:3.4px;height:3.4px;margin:-1.7px 0 0 -1.7px;border-radius:50%;background:#FFE7A0;opacity:0;
+.g3r-arm{transform-origin:100% 50%;}
+.g3r-tl{width:3.4px;height:3.4px;margin:-1.7px 0 0 -1.7px;border-radius:50%;background:#FFE7A0;opacity:0;
   box-shadow:0 0 2px 1px rgba(255,196,60,.95),0 0 6px 2px rgba(255,150,30,.65);transition:opacity .12s ease-out;}
 .g3r-tl.on{opacity:1;}
 .g3r-tl.blink{animation:g3rTl .5s steps(1) 4;}
 .g3r-tl.bc{width:4.4px;height:4.4px;margin:-2.2px 0 0 -2.2px;background:#FFB0A4;box-shadow:0 0 2px 1px rgba(255,70,50,.95),0 0 7px 3px rgba(255,40,30,.6);}
 .g3r-tl.bc.blink{animation:g3rTl .8s steps(1) infinite;}
 @keyframes g3rTl{0%{opacity:1;}50%{opacity:.22;}}
-/* the rocket on the pad: its picture without its doors (g3_rk_base) and its parts over it, in its own 1024 x 1536 (app.js); the doors
-   and the panels turn in 3D about their hinges */
-.g3r-padsh{position:absolute;border-radius:50%;background:#E1B68D;}
-.g3r-gglow{position:absolute;left:350.345px;top:258px;width:122px;height:44px;border-radius:50%;opacity:0;pointer-events:none;
+.g3r-padsh{border-radius:50%;background:#E1B68D;opacity:0;}
+.g3r-gglow{left:354px;top:246px;width:122px;height:44px;border-radius:50%;opacity:0;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,170,60,.6) 45%,rgba(255,120,30,0));}
-.g3r-pad{position:absolute;perspective:320px;transform-origin:50% 100%;--g3r-pk:1.04;--g3r-ph:1.025;}
-.g3r-pad > img,.g3r-pad > i{position:absolute;display:block;max-width:none;}
-.g3r-pad .pp-base,.g3r-pad .pp-closed{left:0;top:0;width:100%;height:100%;}
-.g3r-pad .pp-closed{opacity:0;transition:opacity .15s linear;}
-.g3r-pad.whole > :not(.pp-closed):not(.pp-light){visibility:hidden;}
-.g3r-pad .pp-cav{transform-origin:50% 50%;--g3r-pk:1.12;--g3r-ph:1.08;}
-.g3r-pad .pp-cavm{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.g3r-pad .pp-fill{opacity:0;transform-origin:50% 50%;}
-.g3r-pad .pp-fill.in{opacity:1;animation:g3rFillIn .36s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes g3rFillIn{0%{transform:scale(1.22);opacity:.4;}55%{transform:scale(.95);opacity:1;}100%{transform:none;opacity:1;}}
-.g3r-pad .pp-door,.g3r-pad .pp-shut{-webkit-backface-visibility:hidden;backface-visibility:hidden;}
-.g3r-pad .pp-door.l{transform-origin:81% 50%;}
-.g3r-pad .pp-door.r{transform-origin:19% 50%;}
-.g3r-pad .pp-door.f{transform-origin:50% 6.7%;}
-.g3r-pad .pp-shut{opacity:0;}
-.g3r-pad .pp-shut.l{transform-origin:.5% 50%;}
-.g3r-pad .pp-shut.r{transform-origin:100% 50%;}
-.g3r-pad .pp-shut.c{transform-origin:50% 92.5%;}
-/* its light (the green dot on its hatch): on with "Rocket activated", beating softly till lift-off */
-.g3r-pad .pp-light{width:8.98%;height:5.99%;margin:-4.49% 0 0 -4.49%;border-radius:50%;opacity:0;pointer-events:none;
-  background:radial-gradient(circle,#F6FFF2 0 14%,#7CFF96 26%,rgba(60,235,110,.6) 45%,rgba(60,235,110,0) 70%);}
-.g3r-pad .pp-light.on{animation:g3rLightOn .35s ease-out both,g3rLight 1.2s ease-in-out .35s infinite;}
-@keyframes g3rLightOn{0%{opacity:0;transform:scale(.4);}60%{opacity:1;transform:scale(1.5);}100%{opacity:.9;transform:scale(1);}}
-@keyframes g3rLight{0%,100%{opacity:.9;transform:scale(1);}50%{opacity:1;transform:scale(1.25);}}
-/* the smoke at lift-off */
-.g3r-smoke{position:absolute;left:0;top:0;width:0;height:0;}
-.g3r-puff{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.98),rgba(236,236,240,.85) 45%,rgba(220,222,232,0) 70%);}
-/* the flight's layer (the screen's px once the view fills it - in the view, so the pull-back takes it): the sky darkening, the
-   clouds streaming past, space, the flying rocket (Figma 515: its body and its flame, which flickers about its top) */
-.g3r-fly{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;transform:translate(1.9605px,1.3067px) scale(.655015);pointer-events:none;}
-.g3r-dusk{position:absolute;left:-3px;top:-2px;width:1339px;height:754px;opacity:0;background:linear-gradient(180deg,#001A55 0%,#0B2E77 48%,#2C64B6 100%);}
-.g3r-sky{position:absolute;left:0;top:0;width:0;height:0;}
-.g3r-sky img{position:absolute;left:0;top:0;display:block;max-width:none;}
-.g3r-space{position:absolute;display:block;max-width:none;opacity:0;transform-origin:50% 50%;}
-.g3r-frk{position:absolute;left:0;top:0;width:948px;height:1659px;transform-origin:0 0;display:none;will-change:transform;}
-.g3r-frk.on{display:block;}
-.g3r-frk img{position:absolute;left:0;width:100%;display:block;max-width:none;}
-.g3r-frk .fr-body{top:0;height:1202px;}
-.g3r-frk .fr-flame{top:1186px;height:473px;transform-origin:50% 0;}
-.g3r-frk .fr-glow{position:absolute;left:224px;top:1090px;width:500px;height:520px;border-radius:50%;opacity:0;
-  background:radial-gradient(closest-side,rgba(255,226,140,.8),rgba(255,150,50,.38) 55%,rgba(255,120,30,0));}
-/* the desk: its shadow (Figma's soft rect under it) and itself - landing as page 3's trays (t3xTrayDrop, t1xShIn) */
-.g3r-mshw{position:absolute;left:0;top:0;width:0;height:0;}
-.g3r-msh{position:absolute;left:155px;top:402px;width:1023px;height:290px;opacity:0;transform-origin:50% 50%;}
-.g3r-msh.in{animation:t1xShIn .7s ease-out both;}
-.g3r-msh i{position:absolute;inset:0;border-radius:80px;background:rgba(139,155,215,.75);opacity:.35;filter:blur(4.5px);}
-.g3r-mpos{position:absolute;}
+/* the flight's layer (the screen's px once the view fills it): the sky darkening, space and its stars, the clouds, the rockets, the smoke */
+.g3r-fly{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;pointer-events:none;}
+.g3r-dusk{left:-4px;top:-3px;width:1341px;height:756px;opacity:0;background:linear-gradient(180deg,#010F37 0%,#0B2E77 52%,#2C64B6 100%);}
+.g3r .g3r-space{left:-4px;top:-3px;width:1341px;height:756px;opacity:0;}
+.g3r-fx{left:0;top:0;width:1333px;height:750px;}
+.g3r-star{width:20px;height:20px;margin:-10px 0 0 -10px;background:#8AB2DA;opacity:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:g3rStar 2.6s ease-in-out infinite;}
+.g3r-star.w{background:#F3DDC4;}
+@keyframes g3rStar{0%,100%{scale:1;rotate:0deg;}50%{scale:.62;rotate:22deg;}}
+.g3r-dustf{position:absolute;left:0;top:0;width:0;height:0;opacity:0;}
+.g3r-dustf canvas{left:0;top:-780px;width:1333px;height:1560px;}
+.g3r-sky,.g3r-ships{position:absolute;left:0;top:0;width:0;height:0;}
+.g3r .g3r-sky img{left:0;top:0;visibility:hidden;will-change:transform;}
+.g3r-fr{position:absolute;left:-120px;top:-180px;width:240px;height:360px;transform-origin:50% 50%;will-change:transform;}
+.fr-sway{position:absolute;inset:0;}
+.g3r .fr-body{left:0;top:0;width:100%;height:100%;}
+.g3r .fr-flame{transform-origin:50% 0;}
+.fr-glow{left:14%;width:72%;height:46%;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,226,140,.85),rgba(255,150,50,.36) 55%,rgba(255,120,30,0));}
+/* the machine: landing as page 3's trays (t3xTrayDrop); its loose parts turn and slide a little as it works (app.js: turn, slip) */
+.g3r-desk{position:absolute;left:0;top:0;width:0;height:0;z-index:2;will-change:transform;}
+.g3r-dz{position:absolute;}
 .g3r-mach{position:absolute;inset:0;opacity:0;transform-origin:50% 97%;}
+.g3r-mach.here{opacity:1;}
 .g3r-mach.drop{animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
-.g3r-mimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* its screen: the navy of its picture, its outline traced (clip-path, % of the screen's box); its pictures and the canvas over them */
-.g3r-scr{position:absolute;overflow:hidden;-webkit-clip-path:polygon(89.25% 0.29%,91.96% 2.00%,92.55% 3.71%,92.97% 5.43%,93.23% 7.14%,93.40% 8.86%,93.48% 10.57%,93.65% 12.29%,93.73% 14.00%,93.82% 15.71%,94.07% 17.43%,94.07% 19.14%,94.24% 20.86%,94.41% 22.57%,94.50% 24.29%,94.67% 26.00%,94.75% 27.71%,94.92% 29.43%,95.00% 31.14%,95.17% 32.86%,95.34% 34.57%,95.43% 36.29%,95.51% 38.00%,95.68% 39.71%,95.85% 41.43%,95.94% 43.14%,96.10% 44.86%,96.27% 46.57%,96.36% 48.29%,96.53% 50.00%,96.61% 51.71%,96.78% 53.43%,96.95% 55.14%,97.12% 56.86%,97.21% 58.57%,97.38% 60.29%,97.46% 62.00%,97.63% 63.71%,97.80% 65.43%,97.88% 67.14%,98.05% 68.86%,98.14% 70.57%,98.31% 72.29%,98.39% 74.00%,98.56% 75.71%,98.73% 77.43%,98.81% 79.14%,98.98% 80.86%,99.15% 82.57%,99.32% 84.29%,99.49% 86.00%,99.58% 87.71%,99.75% 89.43%,99.92% 91.14%,99.92% 92.86%,99.92% 94.57%,99.66% 96.29%,98.90% 98.00%,97.63% 99.43%,2.54% 99.43%,1.10% 98.00%,0.51% 96.29%,0.17% 94.57%,0.08% 92.86%,0.17% 91.14%,0.25% 89.43%,0.34% 87.71%,0.42% 86.00%,0.51% 84.29%,0.68% 82.57%,0.76% 80.86%,0.85% 79.14%,1.02% 77.43%,1.10% 75.71%,1.19% 74.00%,1.27% 72.29%,1.35% 70.57%,1.44% 68.86%,1.61% 67.14%,1.69% 65.43%,1.78% 63.71%,1.95% 62.00%,2.03% 60.29%,2.12% 58.57%,2.20% 56.86%,2.37% 55.14%,2.46% 53.43%,2.54% 51.71%,2.62% 50.00%,2.71% 48.29%,2.88% 46.57%,2.96% 44.86%,3.05% 43.14%,3.13% 41.43%,3.30% 39.71%,3.39% 38.00%,3.47% 36.29%,3.56% 34.57%,3.73% 32.86%,3.81% 31.14%,3.90% 29.43%,3.98% 27.71%,4.15% 26.00%,4.23% 24.29%,4.32% 22.57%,4.49% 20.86%,4.57% 19.14%,4.66% 17.43%,4.83% 15.71%,4.91% 14.00%,5.00% 12.29%,5.08% 10.57%,5.25% 8.86%,5.33% 7.14%,5.67% 5.43%,6.10% 3.71%,6.69% 2.00%,10.84% 0.29%);clip-path:polygon(89.25% 0.29%,91.96% 2.00%,92.55% 3.71%,92.97% 5.43%,93.23% 7.14%,93.40% 8.86%,93.48% 10.57%,93.65% 12.29%,93.73% 14.00%,93.82% 15.71%,94.07% 17.43%,94.07% 19.14%,94.24% 20.86%,94.41% 22.57%,94.50% 24.29%,94.67% 26.00%,94.75% 27.71%,94.92% 29.43%,95.00% 31.14%,95.17% 32.86%,95.34% 34.57%,95.43% 36.29%,95.51% 38.00%,95.68% 39.71%,95.85% 41.43%,95.94% 43.14%,96.10% 44.86%,96.27% 46.57%,96.36% 48.29%,96.53% 50.00%,96.61% 51.71%,96.78% 53.43%,96.95% 55.14%,97.12% 56.86%,97.21% 58.57%,97.38% 60.29%,97.46% 62.00%,97.63% 63.71%,97.80% 65.43%,97.88% 67.14%,98.05% 68.86%,98.14% 70.57%,98.31% 72.29%,98.39% 74.00%,98.56% 75.71%,98.73% 77.43%,98.81% 79.14%,98.98% 80.86%,99.15% 82.57%,99.32% 84.29%,99.49% 86.00%,99.58% 87.71%,99.75% 89.43%,99.92% 91.14%,99.92% 92.86%,99.92% 94.57%,99.66% 96.29%,98.90% 98.00%,97.63% 99.43%,2.54% 99.43%,1.10% 98.00%,0.51% 96.29%,0.17% 94.57%,0.08% 92.86%,0.17% 91.14%,0.25% 89.43%,0.34% 87.71%,0.42% 86.00%,0.51% 84.29%,0.68% 82.57%,0.76% 80.86%,0.85% 79.14%,1.02% 77.43%,1.10% 75.71%,1.19% 74.00%,1.27% 72.29%,1.35% 70.57%,1.44% 68.86%,1.61% 67.14%,1.69% 65.43%,1.78% 63.71%,1.95% 62.00%,2.03% 60.29%,2.12% 58.57%,2.20% 56.86%,2.37% 55.14%,2.46% 53.43%,2.54% 51.71%,2.62% 50.00%,2.71% 48.29%,2.88% 46.57%,2.96% 44.86%,3.05% 43.14%,3.13% 41.43%,3.30% 39.71%,3.39% 38.00%,3.47% 36.29%,3.56% 34.57%,3.73% 32.86%,3.81% 31.14%,3.90% 29.43%,3.98% 27.71%,4.15% 26.00%,4.23% 24.29%,4.32% 22.57%,4.49% 20.86%,4.57% 19.14%,4.66% 17.43%,4.83% 15.71%,4.91% 14.00%,5.00% 12.29%,5.08% 10.57%,5.25% 8.86%,5.33% 7.14%,5.67% 5.43%,6.10% 3.71%,6.69% 2.00%,10.84% 0.29%);}
-.g3r-sx{position:absolute;display:block;max-width:none;opacity:0;transform-origin:50% 60%;--g3r-pk:1.1;--g3r-ph:1.06;}
-.g3r-sx.on{opacity:1;}
-.g3r-cv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
-/* the green button: its cap over the desk's dark well; blinking, slowly, while it waits; lit once pressed */
+.g3r .g3r-mimg{left:0;top:0;width:100%;height:100%;}
+.g3r-part.st{transform-origin:50% 92%;}
+.g3r-part.pt{transform-origin:22.9% 84.5%;}
+/* its screen: its outline traced (clip-path, app.js POLY); its pictures, the question, the canvas of its own effects, the options */
+.g3r-scr{position:absolute;overflow:hidden;}
+.g3r .g3r-sx{opacity:0;transform-origin:50% 60%;--g3r-pk:1.1;--g3r-ph:1.06;}
+.g3r .g3r-sx.on{opacity:1;}
+.g3r-cv{left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.g3r-lay{position:absolute;left:0;top:0;width:0;height:0;}
+.g3r-rk{position:absolute;opacity:0;--g3r-pk:1.09;--g3r-ph:1.05;}
+.g3r-rk.on{opacity:1;}
+.g3r-rkh{position:absolute;inset:0;}
+.g3r-rk.hover .g3r-rkh{animation:g3rHover 1.9s ease-in-out infinite alternate;}
+@keyframes g3rHover{from{translate:0 0;}to{translate:0 -4px;}}
+.g3r .g3r-rk img{left:0;top:0;width:100%;height:100%;}
+.g3r-rk.live img{filter:brightness(1.1) drop-shadow(0 0 5px rgba(255,250,226,.95)) drop-shadow(0 0 16px rgba(255,206,84,.85));transition:filter .25s ease-out;}
+/* the question's set: the cables' canvas, their hub, the trays (each one piece with its batteries) */
+.g3r-set{position:absolute;}
+.g3r-cab{left:0;top:0;width:100%;height:100%;}
+.g3r-hub,.g3r-tr{opacity:0;}
+.g3r-hub.on,.g3r-tr.on{opacity:1;}
+.g3r-tr{position:absolute;--g3r-pk:1.09;--g3r-ph:1.05;}
+.g3r-tin{position:absolute;inset:0;}
+.g3r-tr .bt{opacity:0;}
+.g3r-tr .bt.on{opacity:1;}
+/* the green button: its cap over the machine's dark well; blinking, slowly, while it waits; lit once pressed */
 .g3r-cap{position:absolute;-webkit-tap-highlight-color:transparent;}
-.g3r-cap img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
+.g3r-cap::after{content:"";position:absolute;inset:-22px -26px;}
+.g3r .g3r-cap img{left:0;top:0;width:100%;height:100%;}
 .g3r-cap.armed{cursor:pointer;}
 .g3r-cap.blink img{animation:g3rBlink 1.9s ease-in-out infinite;}
 @keyframes g3rBlink{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(90,255,120,0));}
   50%{filter:brightness(1.14) drop-shadow(0 0 6px rgba(130,255,150,.95)) drop-shadow(0 0 15px rgba(60,230,100,.7));}}
-.g3r-cap.on img{filter:brightness(1.1) drop-shadow(0 0 5px rgba(130,255,150,.95)) drop-shadow(0 0 12px rgba(60,230,100,.65));transition:filter .2s ease-out;}
-/* the bird (hi02 page 16's: .g3r-bird = its feet; .g3r-bmove the glide, .g3r-btilt the lean and the blur about its feet; the clip
-   shows one cell of the sheet); its speed lines and the dust its feet kick up */
-.g3r-bird{position:absolute;width:0;height:0;pointer-events:none;}
-.g3r-bmove,.g3r-btilt{position:absolute;left:0;top:0;width:0;height:0;}
+.g3r-cap.on img{filter:brightness(1.06) drop-shadow(0 0 4px rgba(150,255,170,.8)) drop-shadow(0 0 10px rgba(60,230,100,.5));transition:filter .2s ease-out;}
+/* the bird (hi02 page 16's: .g3r-bird = its feet; .g3r-bmove the glide, .g3r-btilt the lean and the blur about its feet; the clip shows
+   one cell of the sheet); its speed lines and the dust its feet kick up */
+.g3r-birds{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;}
+.g3r-bird,.g3r-bmove,.g3r-btilt{position:absolute;left:0;top:0;width:0;height:0;}
 .g3r-btilt{will-change:rotate,filter;}
 .g3r-bmove{opacity:.005;will-change:translate,opacity;}
-.g3r-bshd{position:absolute;border-radius:50%;background:#AFB0E4;}
+.g3r-bshd{border-radius:50%;background:#AFB0E4;}
 .g3r-bclip{position:absolute;overflow:hidden;}
-.g3r-bsheet{position:absolute;left:0;top:0;display:block;max-width:none;}
-.g3r-blines{position:absolute;bottom:40px;right:60px;width:120px;height:150px;opacity:0;transform-origin:100% 50%;will-change:opacity,scale;}
+.g3r .g3r-bsheet{left:0;top:0;}
+.g3r-blines{bottom:40px;right:60px;width:120px;height:150px;opacity:0;transform-origin:100% 50%;will-change:opacity,scale;}
 .g3r-blines.out{right:auto;left:60px;transform-origin:0 50%;}
 .g3r-blines b{position:absolute;right:0;height:4px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));}
 .g3r-blines.out b{right:auto;left:0;background:linear-gradient(270deg,transparent,rgba(255,255,255,.95));}
 .g3r-blines b:nth-child(1){top:18px;width:100%;}
 .g3r-blines b:nth-child(2){top:70px;width:76%;}
 .g3r-blines b:nth-child(3){top:122px;width:88%;}
-.g3r-dust{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
+.g3r-dust{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(240,238,255,.95),rgba(206,202,244,.6) 60%,transparent 72%);}
-/* over the world: the spotlight (a canvas), the tray, the options, the count, the batteries in flight, the hand */
-.g3r-spot{position:absolute;left:0;top:0;width:1333px;height:750px;pointer-events:none;z-index:2;}
-.g3r-tray{position:absolute;opacity:0;transform-origin:234px -104px;z-index:3;pointer-events:none;}
-.g3r-tray.on{opacity:1;}
-.g3r-timg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.g3r-tb{position:absolute;transform-origin:50% 55%;--g3r-pk:1.12;--g3r-ph:1.08;}
-.g3r-tb img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.g3r-flyb{position:absolute;display:block;max-width:none;z-index:6;pointer-events:none;transform-origin:50% 50%;will-change:transform;}
-/* the options (275-201, resized by the user 2026-12-20, twice): the peach pill 315 x 128 in its white 7px edge, its shadow; the words
-   Baloo 2 Bold #012F76, each piece its own size at its own normal line height (as Figma sets them), the line centred at the pill's y 64;
-   in on page 3's pop (t3xOptPop) and its sound; wrong: its wiggle (t3xWgNo); right: pressed in green (t3xOptTap); the 3rd wrong: the
-   others off; 12 s of stillness: they pulse (t3xOptPulse) */
-.g3r-opt{position:absolute;width:315px;height:117px;opacity:0;transform:scale(.3);pointer-events:none;z-index:4;}
+.g3r-spot{pointer-events:none;z-index:4;}
+/* the options (672-396): the pill's picture (the right one's in green over it), the words Baloo 2 Bold #012F76, each piece its own size at its own
+   normal line height (as Figma sets them); in on page 3's pop (t3xOptPop) and its sound; wrong: its wiggle (t3xWgNo); right: pressed in
+   green (t3xOptTap); the 3rd wrong: the others off; 12 s of stillness: they pulse (t3xOptPulse) */
+.g3r-opt{position:absolute;width:280.858px;height:117px;opacity:0;transform:scale(.3);pointer-events:none;}
 .g3r-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .g3r.q-open .g3r-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .g3r .g3r-opt{pointer-events:none !important;}
 .g3r-opt.in.wg{animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both,t3xWgNo .4s ease-in-out both;}
 .g3r-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
 .g3r .g3r-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
-.g3r-oph,.g3r-oin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%;}
+.g3r-oph,.g3r-oin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 49%;}
 .g3r-oph{--g3r-pk:1.07;--g3r-ph:1.045;}
 .g3r-oin.pulse{animation:t3xOptPulse 1.1s ease-in-out infinite;}
-.g3r-ofc{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:78.5px;background:#FDE0BB;border:7px solid #FFFFFF;
-  box-shadow:0 6px 4px rgba(0,0,0,.35);transition:background-color .2s,border-color .2s;}
-.g3r-opt.tap .g3r-ofc{background:#CCF8D8;border-color:#00B132;}
-.g3r-otx{position:absolute;left:38px;top:59px;width:240px;transform:translateY(-50%);text-align:center;white-space:nowrap;
+.g3r .g3r-pl.ok{opacity:0;transition:opacity .16s ease-out;}
+.g3r-opt.tap .g3r-pl.ok{opacity:1;}
+.g3r-otx{position:absolute;width:240px;transform:translateY(-50%);text-align:center;white-space:nowrap;
   font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:0;line-height:0;color:#012F76;}
 .g3r-otx span{line-height:normal;}
-/* the count (the "मछली पकड़ो!" lettering of mt02: Baloo 2 ExtraBold, yellow in a navy edge and drop), top middle */
-.g3r-count{position:absolute;left:0;top:6px;width:1333px;height:150px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;}
-/* (user 2026-12-20: a little smaller - 84px, its edge and drop with it, its middle where it was: clear of the top and the rocket) */
-.g3r-count b{position:absolute;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:84px;line-height:1.2;color:#FFD21E;
-  -webkit-text-stroke:7px #10307E;paint-order:stroke fill;text-shadow:0 5px 0 #10307E;white-space:nowrap;opacity:0;}
-.g3r-count b.in{animation:g3rCountIn .2s ease-out both;}
-.g3r-count b.out{animation:g3rCountOut .16s ease-in both;}
-@keyframes g3rCountIn{0%{opacity:0;transform:scale(2.2);}100%{opacity:1;transform:scale(1);}}
-@keyframes g3rCountOut{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.7);}}
-/* the hand: page 3's tapping nudge hand (nudge_hand_new.svg, 86 x 108, its finger pressing on a 1.3 s beat, the ripples and sparks
-   round the fingertip); it fades in and out */
+/* the hand: page 3's tapping nudge hand (nudge_hand_new.svg, 86 x 108, its finger pressing on a 1.3 s beat, the ripples and sparks round the
+   fingertip); it fades in and out */
 .g3r-hand{position:absolute;left:0;top:0;visibility:hidden;opacity:0;pointer-events:none;z-index:7;transition:opacity .25s ease,visibility 0s linear .25s;}
 .g3r-hand.show{visibility:visible;opacity:1;transition:opacity .25s ease;}
 .g3r-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));overflow:visible;}
-.g3r-hand .nh-img{display:block;width:100%;height:100%;object-fit:contain;animation:t3xTap 1.3s ease-in-out infinite;}
+.g3r-hand .nh-img{position:static;width:100%;height:100%;object-fit:contain;animation:t3xTap 1.3s ease-in-out infinite;}
 .g3r-hand .nh-tapfx{position:absolute;width:94.6px;height:94.6px;left:-13.08px;top:-31.48px;pointer-events:none;z-index:-1;}
-.g3r-hand .nh-tapfx i{position:absolute;inset:0;display:block;border-radius:50%;transform-origin:50% 50%;opacity:0;}
+.g3r-hand .nh-tapfx i{inset:0;border-radius:50%;transform-origin:50% 50%;opacity:0;}
 .g3r-hand .nh-tapfx .fx-ro{border:5px solid rgba(193,239,254,.78);animation:t3xRippleOuter 1.3s ease-out infinite;}
 .g3r-hand .nh-tapfx .fx-ri{inset:13px;border:5px solid rgba(193,239,254,.95);animation:t3xRippleInner 1.3s ease-out infinite;}
 .g3r-hand .nh-tapfx .fx-sp{inset:-4px;background:repeating-conic-gradient(from 8deg,transparent 0 10deg,#FFD359 10deg 14deg,transparent 14deg 45deg);
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
-/* a highlight: a glow and a slight pop - up to --g3r-pk, held at --g3r-ph (the scale property: it adds to the pieces' own moves);
-   inside the world (which the camera zooms) a smaller glow */
+/* a highlight: a glow and a slight pop - up to --g3r-pk, held at --g3r-ph (the scale property: it adds to the pieces' own moves) */
 .g3r .ph{animation:g3rPh .45s cubic-bezier(.2,.8,.3,1) both;}
 .g3r .ph.rel{animation:g3rRel .4s ease-in-out both;}
-@keyframes g3rPh{0%{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{scale:var(--g3r-pk,1.08);filter:drop-shadow(0 0 5px rgba(255,250,226,1)) drop-shadow(0 0 14px rgba(255,196,46,.9));}
-  100%{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 4px rgba(255,250,226,.95)) drop-shadow(0 0 11px rgba(255,196,46,.8));}}
-@keyframes g3rRel{from{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 4px rgba(255,250,226,.95)) drop-shadow(0 0 11px rgba(255,196,46,.8));}
-  to{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-.g3r-world .ph{animation-name:g3rSPh;}
-.g3r-world .ph.rel{animation-name:g3rSRel;}
-@keyframes g3rSPh{0%{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{scale:var(--g3r-pk,1.08);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
-  100%{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 2.5px rgba(255,250,226,.95)) drop-shadow(0 0 6.5px rgba(255,196,46,.8));}}
-@keyframes g3rSRel{from{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 2.5px rgba(255,250,226,.95)) drop-shadow(0 0 6.5px rgba(255,196,46,.8));}
-  to{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* a slot on the red rocket: a tight white-gold rim (the gold glow spread over the red body read as an orange wash) */
-.g3r-world .pp-cav.ph{animation-name:g3rCPh;}
-.g3r-world .pp-cav.ph.rel{animation-name:g3rCRel;}
-@keyframes g3rCPh{0%{scale:1;filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,236,150,0));}
-  55%{scale:var(--g3r-pk,1.08);filter:drop-shadow(0 0 1.6px rgba(255,255,255,1)) drop-shadow(0 0 4px rgba(255,236,150,.95));}
-  100%{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 1.3px rgba(255,255,255,.95)) drop-shadow(0 0 3.2px rgba(255,236,150,.85));}}
-@keyframes g3rCRel{from{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 1.3px rgba(255,255,255,.95)) drop-shadow(0 0 3.2px rgba(255,236,150,.85));}
-  to{scale:1;filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,236,150,0));}}
-/* the bands: a copy of the world's back (app.js), moved by the variables the page sets on #stageBleed; the dimming over it */
-.g3r-bw{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;transform:var(--g3r-wt,none);pointer-events:none;}
-.g3r-bw img,.g3r-bw span{position:absolute;display:block;max-width:none;}
-.g3r-bw .b-ra,.g3r-bw .b-rb{left:0;top:0;width:1334px;height:751px;}
-.g3r-bw .b-rb{opacity:var(--g3r-rb,0);}
-.g3r-bw .b-win{left:198px;top:-448.65px;width:936.35px;height:526.31px;transform:translateY(var(--g3r-wy,0px));}
-.g3r-bw .b-view{left:30.104px;top:17.643px;width:875.1px;height:492.05px;overflow:hidden;border-radius:var(--g3r-vr,56px);}
-.g3r-bw .b-vin{left:0;top:0;width:875.1px;height:492.05px;transform-origin:0 0;transform:var(--g3r-vt,none);}
-.g3r-bw .b-vimg{left:0;top:0;width:100%;height:100%;}
-.g3r-bw .b-fly{left:0;top:0;width:1333px;height:750px;transform-origin:0 0;transform:translate(1.9605px,1.3067px) scale(.655015);}
-.g3r-bw .b-sp{left:-2.993px;top:-1.995px;width:1336px;height:751.2px;transform-origin:50% 50%;transform:var(--g3r-st,none);opacity:var(--g3r-sp,0);}
-.g3r-bw .b-frame{left:10.08px;top:11.745px;width:915.63px;height:502.82px;opacity:var(--g3r-fo,1);}
-.g3r-bw .b-dusk{position:absolute;left:-3px;top:-2px;width:1339px;height:754px;opacity:var(--g3r-dk,0);background:linear-gradient(180deg,#001A55 0%,#0B2E77 48%,#2C64B6 100%);}
-.g3r-bdim{position:absolute;left:0;top:0;width:1333px;height:750px;background:rgb(10,14,46);opacity:var(--g3r-dim,0);pointer-events:none;}
-/* (in space, below the stage: from the seam - the stage's bottom edge, the band's own bottom before its mirroring - to space's navy) */
-.g3r-bfade{position:absolute;left:0;top:0;width:1333px;height:750px;opacity:var(--g3r-bf,0);pointer-events:none;
-  background:linear-gradient(to top,rgba(0,27,86,0) 0,rgba(0,27,86,.82) 56px,#001B56 104px,#001B56 100%);}
-.stage-bleed i:not(.b-b):not(.b-bl):not(.b-br) > .g3r-bfade{display:none;}
+@keyframes g3rPh{0%{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,206,84,0));}
+  55%{scale:var(--g3r-pk,1.08);filter:drop-shadow(0 0 4px rgba(255,250,226,.95)) drop-shadow(0 0 12px rgba(255,206,84,.8));}
+  100%{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,206,84,.68));}}
+@keyframes g3rRel{from{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,206,84,.68));}
+  to{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,206,84,0));}}
 @media (prefers-reduced-motion: reduce){
-  .g3r-cloud.ca,.g3r-cloud.cb{animation:none;}
-  .g3r-mach.drop,.g3r-msh.in,.g3r-opt.in,.g3r-pad .pp-fill.in{animation-duration:.01s;}
+  .g3r-cloud.ca,.g3r-cloud.cb,.g3r-star,.g3r-rk.hover .g3r-rkh{animation:none;}
+  .g3r-mach.drop,.g3r-opt.in{animation-duration:.01s;}
 }

@@ -22,7 +22,7 @@
  "dt_fallback": null,
  "phase_distribution": {
   "tutorial": 8,
-  "guided": 8,
+  "guided": 14,
   "practice": 7
  },
  "scaffold_rules": {
@@ -991,13 +991,15 @@
    },
    "data": {
     "signal_name": "story_question_first_try",
+    "rocket": "red",
+    "intro": true,
     "options": [
      {
       "label": "3 + 2 = 5",
       "spans": [
        [
         "3",
-        60
+        50
        ],
        [
         " ",
@@ -1005,7 +1007,7 @@
        ],
        [
         "+",
-        60
+        45
        ],
        [
         " ",
@@ -1013,15 +1015,23 @@
        ],
        [
         "2",
-        60
+        50
        ],
        [
         " ",
         75
        ],
        [
-        "= 5",
+        "=",
+        45
+       ],
+       [
+        " ",
         60
+       ],
+       [
+        "5",
+        50
        ]
       ]
      },
@@ -1031,7 +1041,7 @@
       "spans": [
        [
         "3",
-        60
+        50
        ],
        [
         " ",
@@ -1039,7 +1049,7 @@
        ],
        [
         "x",
-        60
+        45
        ],
        [
         " ",
@@ -1047,15 +1057,23 @@
        ],
        [
         "2",
-        60
+        50
        ],
        [
         " ",
         75
        ],
        [
-        "= 6",
+        "=",
+        45
+       ],
+       [
+        " ",
         60
+       ],
+       [
+        "6",
+        50
        ]
       ]
      },
@@ -1064,7 +1082,7 @@
       "spans": [
        [
         "3",
-        60
+        50
        ],
        [
         " ",
@@ -1072,7 +1090,7 @@
        ],
        [
         "x",
-        60
+        45
        ],
        [
         " ",
@@ -1080,15 +1098,23 @@
        ],
        [
         "3",
-        60
+        50
        ],
        [
         " ",
         75
        ],
        [
-        "= 9",
+        "=",
+        45
+       ],
+       [
+        " ",
         60
+       ],
+       [
+        "9",
+        50
        ]
       ]
      }
@@ -1098,7 +1124,6 @@
      "sfx_g3_camera",
      "sfx_g3_charge",
      "sfx_g3_click",
-     "sfx_g3_count",
      "sfx_g3_hum",
      "sfx_g3_land",
      "sfx_g3_launch",
@@ -1110,46 +1135,36 @@
      "sfx_g3_scan",
      "sfx_g3_slots",
      "sfx_g3_tower",
-     "sfx_g3_tray",
      "sfx_g3_whoosh",
      "sfx_t3a_options"
     ],
     "art": [
      "assets/g3/g3_arm1.webp",
      "assets/g3/g3_arm2.webp",
-     "assets/g3/g3_battery.webp",
      "assets/g3/g3_bird.webp",
-     "assets/g3/g3_btn.webp",
+     "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_red.webp",
      "assets/g3/g3_frame.webp",
-     "assets/g3/g3_machine.webp",
-     "assets/g3/g3_rk_base.webp",
-     "assets/g3/g3_rk_battc.webp",
-     "assets/g3/g3_rk_battl.webp",
-     "assets/g3/g3_rk_battr.webp",
-     "assets/g3/g3_rk_blue.webp",
-     "assets/g3/g3_rk_cavc.webp",
-     "assets/g3/g3_rk_cavl.webp",
-     "assets/g3/g3_rk_cavr.webp",
-     "assets/g3/g3_rk_closed.webp",
-     "assets/g3/g3_rk_copper.webp",
-     "assets/g3/g3_rk_doorl.webp",
-     "assets/g3/g3_rk_doorr.webp",
-     "assets/g3/g3_rk_fire.webp",
-     "assets/g3/g3_rk_flame.webp",
-     "assets/g3/g3_rk_flap.webp",
-     "assets/g3/g3_rk_green.webp",
-     "assets/g3/g3_rk_purple.webp",
-     "assets/g3/g3_rk_shutc.webp",
-     "assets/g3/g3_rk_shutl.webp",
-     "assets/g3/g3_rk_shutr.webp",
-     "assets/g3/g3_rk_yellow.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_blue.webp",
+     "assets/g3/g3_r_copper.webp",
+     "assets/g3/g3_r_green.webp",
+     "assets/g3/g3_r_purple.webp",
+     "assets/g3/g3_r_red.webp",
+     "assets/g3/g3_r_yellow.webp",
      "assets/g3/g3_room_a.webp",
      "assets/g3/g3_room_b.webp",
-     "assets/g3/g3_space.webp",
-     "assets/g3/g3_text.webp",
-     "assets/g3/g3_tray.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_red.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
      "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
@@ -1163,6 +1178,1051 @@
     "on_complete": [
      "story_question_first_try"
     ]
+   }
+  },
+  {
+   "id": "G3_2",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "G3_ROCKET",
+   "prompt_hi": "सही गुणा चुनिए।",
+   "audio": {
+    "ask": "vo_g3_s06",
+    "ask_again": "vo_g3_s06",
+    "praise": "vo_g3_s07",
+    "retry": "vo_g2_s02",
+    "glow_hint": "vo_g3_s08",
+    "show_right": "vo_g3_s09"
+   },
+   "data": {
+    "signal_name": "story_question_first_try",
+    "rocket": "blue",
+    "options": [
+     {
+      "label": "2 x 4 = 8",
+      "correct": true,
+      "spans": [
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "8",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "2 x 3 = 6",
+      "spans": [
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "6",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "2 + 4 = 6",
+      "spans": [
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "+",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "6",
+        50
+       ]
+      ]
+     }
+    ],
+    "sounds": [
+     "sfx_g3_active",
+     "sfx_g3_camera",
+     "sfx_g3_charge",
+     "sfx_g3_click",
+     "sfx_g3_hum",
+     "sfx_g3_land",
+     "sfx_g3_launch",
+     "sfx_g3_launched",
+     "sfx_g3_pixel",
+     "sfx_g3_power",
+     "sfx_g3_process",
+     "sfx_g3_rockets",
+     "sfx_g3_scan",
+     "sfx_g3_slots",
+     "sfx_g3_tower",
+     "sfx_g3_whoosh",
+     "sfx_t3a_options"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_blue.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_blue.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_blue.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp",
+     "assets/nudge_hand_new.svg"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_wrong_new.ogg",
+     "assets/sfx/sfx_correct_feedback.ogg",
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": [
+     "story_question_first_try"
+    ]
+   }
+  },
+  {
+   "id": "G3_3",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "G3_ROCKET",
+   "prompt_hi": "सही गुणा चुनिए।",
+   "audio": {
+    "ask": "vo_g3_s10",
+    "ask_again": "vo_g3_s10",
+    "praise": "vo_g3_s11",
+    "retry": "vo_g2_s02",
+    "glow_hint": "vo_g3_s12",
+    "show_right": "vo_g3_s13"
+   },
+   "data": {
+    "signal_name": "story_question_first_try",
+    "rocket": "green",
+    "options": [
+     {
+      "label": "5 + 2 = 7",
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "+",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "7",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "5 x 3 = 15",
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "15",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "5 x 2 = 10",
+      "correct": true,
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "10",
+        50
+       ]
+      ]
+     }
+    ],
+    "sounds": [
+     "sfx_g3_active",
+     "sfx_g3_camera",
+     "sfx_g3_charge",
+     "sfx_g3_click",
+     "sfx_g3_hum",
+     "sfx_g3_land",
+     "sfx_g3_launch",
+     "sfx_g3_launched",
+     "sfx_g3_pixel",
+     "sfx_g3_power",
+     "sfx_g3_process",
+     "sfx_g3_rockets",
+     "sfx_g3_scan",
+     "sfx_g3_slots",
+     "sfx_g3_tower",
+     "sfx_g3_whoosh",
+     "sfx_t3a_options"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_green.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_green.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_green.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp",
+     "assets/nudge_hand_new.svg"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_wrong_new.ogg",
+     "assets/sfx/sfx_correct_feedback.ogg",
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": [
+     "story_question_first_try"
+    ]
+   }
+  },
+  {
+   "id": "G3_4",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "G3_ROCKET",
+   "prompt_hi": "सही गुणा चुनिए।",
+   "audio": {
+    "ask": "vo_g3_s14",
+    "ask_again": "vo_g3_s14",
+    "praise": "vo_g3_s15",
+    "retry": "vo_g2_s02",
+    "glow_hint": "vo_g3_s16",
+    "show_right": "vo_g3_s17"
+   },
+   "data": {
+    "signal_name": "story_question_first_try",
+    "rocket": "yellow",
+    "options": [
+     {
+      "label": "4 + 3 = 7",
+      "spans": [
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "+",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "7",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "4 x 2 = 8",
+      "spans": [
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "2",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "8",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "4 x 3 = 12",
+      "correct": true,
+      "spans": [
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "12",
+        50
+       ]
+      ]
+     }
+    ],
+    "sounds": [
+     "sfx_g3_active",
+     "sfx_g3_camera",
+     "sfx_g3_charge",
+     "sfx_g3_click",
+     "sfx_g3_hum",
+     "sfx_g3_land",
+     "sfx_g3_launch",
+     "sfx_g3_launched",
+     "sfx_g3_pixel",
+     "sfx_g3_power",
+     "sfx_g3_process",
+     "sfx_g3_rockets",
+     "sfx_g3_scan",
+     "sfx_g3_slots",
+     "sfx_g3_tower",
+     "sfx_g3_whoosh",
+     "sfx_t3a_options"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_yellow.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_yellow.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_yellow.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp",
+     "assets/nudge_hand_new.svg"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_wrong_new.ogg",
+     "assets/sfx/sfx_correct_feedback.ogg",
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": [
+     "story_question_first_try"
+    ]
+   }
+  },
+  {
+   "id": "G3_5",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "G3_ROCKET",
+   "prompt_hi": "सही गुणा चुनिए।",
+   "audio": {
+    "ask": "vo_g3_s18",
+    "ask_again": "vo_g3_s18",
+    "praise": "vo_g3_s19",
+    "retry": "vo_g2_s02",
+    "glow_hint": "vo_g3_s20",
+    "show_right": "vo_g3_s21"
+   },
+   "data": {
+    "signal_name": "story_question_first_try",
+    "rocket": "purple",
+    "options": [
+     {
+      "label": "3 + 5 = 8",
+      "spans": [
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "+",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "8",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "3 x 5 = 15",
+      "correct": true,
+      "spans": [
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "15",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "3 x 4 = 12",
+      "spans": [
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "12",
+        50
+       ]
+      ]
+     }
+    ],
+    "sounds": [
+     "sfx_g3_active",
+     "sfx_g3_camera",
+     "sfx_g3_charge",
+     "sfx_g3_click",
+     "sfx_g3_hum",
+     "sfx_g3_land",
+     "sfx_g3_launch",
+     "sfx_g3_launched",
+     "sfx_g3_pixel",
+     "sfx_g3_power",
+     "sfx_g3_process",
+     "sfx_g3_rockets",
+     "sfx_g3_scan",
+     "sfx_g3_slots",
+     "sfx_g3_tower",
+     "sfx_g3_whoosh",
+     "sfx_t3a_options"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_purple.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_purple.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_purple.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp",
+     "assets/nudge_hand_new.svg"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_wrong_new.ogg",
+     "assets/sfx/sfx_correct_feedback.ogg",
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": [
+     "story_question_first_try"
+    ]
+   }
+  },
+  {
+   "id": "G3_6",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "G3_ROCKET",
+   "prompt_hi": "सही गुणा चुनिए।",
+   "audio": {
+    "ask": "vo_g3_s22",
+    "ask_again": "vo_g3_s22",
+    "praise": "vo_g3_s23",
+    "retry": "vo_g2_s02",
+    "glow_hint": "vo_g3_s24",
+    "show_right": "vo_g3_s25"
+   },
+   "data": {
+    "signal_name": "story_question_first_try",
+    "rocket": "copper",
+    "options": [
+     {
+      "label": "5 x 4 = 20",
+      "correct": true,
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "20",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "5 x 3 = 15",
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "x",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "3",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "15",
+        50
+       ]
+      ]
+     },
+     {
+      "label": "5 + 4 = 9",
+      "spans": [
+       [
+        "5",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "+",
+        45
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        " ",
+        75
+       ],
+       [
+        "=",
+        45
+       ],
+       [
+        " ",
+        60
+       ],
+       [
+        "9",
+        50
+       ]
+      ]
+     }
+    ],
+    "sounds": [
+     "sfx_g3_active",
+     "sfx_g3_camera",
+     "sfx_g3_charge",
+     "sfx_g3_click",
+     "sfx_g3_hum",
+     "sfx_g3_land",
+     "sfx_g3_launch",
+     "sfx_g3_launched",
+     "sfx_g3_pixel",
+     "sfx_g3_power",
+     "sfx_g3_process",
+     "sfx_g3_rockets",
+     "sfx_g3_scan",
+     "sfx_g3_slots",
+     "sfx_g3_tower",
+     "sfx_g3_whoosh",
+     "sfx_t3a_options"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_copper.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_copper.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_set_copper.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp",
+     "assets/nudge_hand_new.svg"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_wrong_new.ogg",
+     "assets/sfx/sfx_correct_feedback.ogg",
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": [
+     "story_question_first_try"
+    ]
+   }
+  },
+  {
+   "id": "G3_7",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "G3_FINALE",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "sounds": [
+     "sfx_g3_camera",
+     "sfx_g3_launched",
+     "sfx_g3_whoosh",
+     "sfx_g3_win"
+    ],
+    "art": [
+     "assets/g3/g3_arm1.webp",
+     "assets/g3/g3_arm2.webp",
+     "assets/g3/g3_cap.webp",
+     "assets/g3/g3_cloud_a.webp",
+     "assets/g3/g3_cloud_b.webp",
+     "assets/g3/g3_dance.webp",
+     "assets/g3/g3_desk.webp",
+     "assets/g3/g3_fl_blue.webp",
+     "assets/g3/g3_fl_copper.webp",
+     "assets/g3/g3_fl_green.webp",
+     "assets/g3/g3_fl_purple.webp",
+     "assets/g3/g3_fl_red.webp",
+     "assets/g3/g3_fl_yellow.webp",
+     "assets/g3/g3_frame.webp",
+     "assets/g3/g3_pill.webp",
+     "assets/g3/g3_pill_ok.webp",
+     "assets/g3/g3_point.webp",
+     "assets/g3/g3_r_blue.webp",
+     "assets/g3/g3_r_copper.webp",
+     "assets/g3/g3_r_green.webp",
+     "assets/g3/g3_r_purple.webp",
+     "assets/g3/g3_r_red.webp",
+     "assets/g3/g3_r_yellow.webp",
+     "assets/g3/g3_room_a.webp",
+     "assets/g3/g3_room_b.webp",
+     "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_slide.webp",
+     "assets/g3/g3_space2.webp",
+     "assets/g3/g3_stick.webp",
+     "assets/g3/g3_title.webp",
+     "assets/g3/g3_view.webp"
+    ],
+    "sfx_files": [
+     "assets/sfx/sfx_confetti_std.ogg"
+    ]
+   },
+   "signals": {
+    "on_complete": []
    }
   },
   {
@@ -1786,11 +2846,30 @@
    "vo_g3_s03": "assets/Audio/vo_g3_s03.wav",
    "vo_g3_s04": "assets/Audio/vo_g3_s04.wav",
    "vo_g3_s05": "assets/Audio/vo_g3_s05.wav",
+   "vo_g3_s06": "assets/Audio/vo_g3_s06.wav",
+   "vo_g3_s07": "assets/Audio/vo_g3_s07.wav",
+   "vo_g3_s08": "assets/Audio/vo_g3_s08.wav",
+   "vo_g3_s09": "assets/Audio/vo_g3_s09.wav",
+   "vo_g3_s10": "assets/Audio/vo_g3_s10.wav",
+   "vo_g3_s11": "assets/Audio/vo_g3_s11.wav",
+   "vo_g3_s12": "assets/Audio/vo_g3_s12.wav",
+   "vo_g3_s13": "assets/Audio/vo_g3_s13.wav",
+   "vo_g3_s14": "assets/Audio/vo_g3_s14.wav",
+   "vo_g3_s15": "assets/Audio/vo_g3_s15.wav",
+   "vo_g3_s16": "assets/Audio/vo_g3_s16.wav",
+   "vo_g3_s17": "assets/Audio/vo_g3_s17.wav",
+   "vo_g3_s18": "assets/Audio/vo_g3_s18.wav",
+   "vo_g3_s19": "assets/Audio/vo_g3_s19.wav",
+   "vo_g3_s20": "assets/Audio/vo_g3_s20.wav",
+   "vo_g3_s21": "assets/Audio/vo_g3_s21.wav",
+   "vo_g3_s22": "assets/Audio/vo_g3_s22.wav",
+   "vo_g3_s23": "assets/Audio/vo_g3_s23.wav",
+   "vo_g3_s24": "assets/Audio/vo_g3_s24.wav",
+   "vo_g3_s25": "assets/Audio/vo_g3_s25.wav",
    "sfx_g3_active": "assets/g3/sfx_g3_active.wav",
    "sfx_g3_camera": "assets/g3/sfx_g3_camera.wav",
    "sfx_g3_charge": "assets/g3/sfx_g3_charge.wav",
    "sfx_g3_click": "assets/g3/sfx_g3_click.wav",
-   "sfx_g3_count": "assets/g3/sfx_g3_count.wav",
    "sfx_g3_hum": "assets/g3/sfx_g3_hum.wav",
    "sfx_g3_land": "assets/g3/sfx_g3_land.wav",
    "sfx_g3_launch": "assets/g3/sfx_g3_launch.mp3",
@@ -1802,8 +2881,8 @@
    "sfx_g3_scan": "assets/g3/sfx_g3_scan.wav",
    "sfx_g3_slots": "assets/g3/sfx_g3_slots.wav",
    "sfx_g3_tower": "assets/g3/sfx_g3_tower.wav",
-   "sfx_g3_tray": "assets/g3/sfx_g3_tray.ogg",
-   "sfx_g3_whoosh": "assets/g3/sfx_g3_whoosh.ogg"
+   "sfx_g3_whoosh": "assets/g3/sfx_g3_whoosh.ogg",
+   "sfx_g3_win": "assets/g3/sfx_g3_win.wav"
   },
   "audio_text": {
    "vo_cr_g5a": "सही! 3 टोकरियों में 4-4 टमाटर, यानी 3 गुणा 4।",
@@ -1962,7 +3041,27 @@
    "vo_g3_s02": "इस रॉकेट में तीन खाने हैं, हर खाने में दो बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
    "vo_g3_s03": "शाबाश! हमें छह बैटरियाँ चाहिए।",
    "vo_g3_s04": "हर खाने में दो बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
-   "vo_g3_s05": "हमें 2 के 3 बराबर समूह चाहिए, इसलिए हम 2 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 2 लिखेंगे, यानी कुल 6 बैटरियाँ चाहिए।"
+   "vo_g3_s05": "हमें 2 के 3 बराबर समूह चाहिए, इसलिए हम 2 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 2 लिखेंगे, यानी कुल 6 बैटरियाँ चाहिए।",
+   "vo_g3_s06": "इस रॉकेट में दो खाने हैं, हर खाने में चार बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
+   "vo_g3_s07": "शाबाश! हमें आठ बैटरियाँ चाहिए।",
+   "vo_g3_s08": "हर खाने में चार बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
+   "vo_g3_s09": "हमें 4 के 2 बराबर समूह चाहिए, इसलिए हम 4 को 2 बार जोड़ेंगे। इसे गुणा में 2 गुणा 4 लिखेंगे, यानी कुल 8 बैटरियाँ चाहिए।",
+   "vo_g3_s10": "इस रॉकेट में पाँच खाने हैं, हर खाने में दो बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
+   "vo_g3_s11": "शाबाश! हमें दस बैटरियाँ चाहिए।",
+   "vo_g3_s12": "हर खाने में दो बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
+   "vo_g3_s13": "हमें 2 के 5 बराबर समूह चाहिए, इसलिए हम 2 को 5 बार जोड़ेंगे। इसे गुणा में 5 गुणा 2 लिखेंगे, यानी कुल 10 बैटरियाँ चाहिए।",
+   "vo_g3_s14": "इस रॉकेट में चार खाने हैं, हर खाने में तीन बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
+   "vo_g3_s15": "शाबाश! हमें बारह बैटरियाँ चाहिए।",
+   "vo_g3_s16": "हर खाने में तीन बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
+   "vo_g3_s17": "हमें तीन के चार बराबर समूह चाहिए, इसलिए हम तीन को चार बार जोड़ेंगे। इसे गुणा में चार गुणा तीन लिखेंगे, यानी कुल बारह बैटरियाँ चाहिए।",
+   "vo_g3_s18": "इस रॉकेट में तीन खाने हैं, हर खाने में पाँच बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
+   "vo_g3_s19": "शाबाश! हमें पंद्रह बैटरियाँ चाहिए।",
+   "vo_g3_s20": "हर खाने में पाँच बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
+   "vo_g3_s21": "हमें 5 के 3 बराबर समूह चाहिए, इसलिए हम 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे, यानी कुल 15 बैटरियाँ चाहिए।",
+   "vo_g3_s22": "इस रॉकेट में पाँच खाने हैं, हर खाने में चार बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
+   "vo_g3_s23": "शाबाश! हमें बीस बैटरियाँ चाहिए।",
+   "vo_g3_s24": "हर खाने में चार बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
+   "vo_g3_s25": "हमें 4 के 5 बराबर समूह चाहिए, इसलिए हम 4 को 5 बार जोड़ेंगे। इसे गुणा में 5 गुणा 4 लिखेंगे, यानी कुल 20 बैटरियाँ चाहिए।"
   },
   "image": {
    "hero_pots": "assets/Images/hero_pots.png",
