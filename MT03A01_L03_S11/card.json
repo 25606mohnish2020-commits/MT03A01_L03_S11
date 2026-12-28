@@ -22,8 +22,8 @@
  "dt_fallback": null,
  "phase_distribution": {
   "tutorial": 8,
-  "guided": 14,
-  "practice": 7
+  "guided": 10,
+  "practice": 1
  },
  "scaffold_rules": {
   "nudge_timeout_ms": {
@@ -37,10 +37,7 @@
   "slide_entered",
   "slide_completed",
   "phase_transition",
-  "story_question_first_try",
-  "sequence_complete_correct",
-  "gender_sort_item",
-  "gender_sort_correct"
+  "story_question_first_try"
  ],
  "_emoji_fallback": {
   "hero_pots": "🪴",
@@ -55,31 +52,9 @@
   "sc_t5": "🪔",
   "th_t5": "🪔",
   "obj_mala": "📿",
-  "srt_4_4_4": "🔵",
   "srt_3_5": "🔵",
   "srt_2_2": "🔵",
-  "srt_5_3_5": "🔵",
-  "sc_g3": "✖️",
-  "th_g5": "🍅",
-  "th_g5b": "🍅",
-  "opt_3p4": "❓",
-  "opt_3x4": "❓",
-  "opt_3x3": "❓",
-  "th_p1": "➕",
-  "opt_4x7": "❓",
-  "opt_4p7": "❓",
-  "opt_3x7": "❓",
-  "th_p2": "✖️",
-  "opt_5p3": "❓",
-  "opt_33333": "❓",
-  "opt_3333": "❓",
-  "opt_g4x2": "❓",
-  "opt_g2x4": "❓",
-  "opt_g3x2": "❓",
-  "srt_8_8": "🔵",
-  "srt_6_6_6_6": "🔵",
-  "th_p5": "🌱",
-  "th_p6": "✏️"
+  "srt_5_3_5": "🔵"
  },
  "slides": [
   {
@@ -553,8 +528,7 @@
     "options": [
      {
       "label_hi": "3 × 3",
-      "correct": false,
-      "x_plain": true
+      "correct": false
      },
      {
       "label_hi": "5 × 5",
@@ -566,16 +540,8 @@
      }
     ],
     "art": [
-     "assets/t5b/t5b_ground.webp",
-     "assets/t5b/t5b_boy.webp",
-     "assets/t5b/t5b_girl.webp",
-     "assets/t5b/t5b_shadow_e3804.svg",
-     "assets/t5b/t5b_shadow_e3815.svg",
-     "assets/t5b/t5b_shadow_e3816.svg",
-     "assets/t5b/t5b_shadow_e3817.svg",
-     "assets/t5b/t5b_shadow_e3819.svg",
-     "assets/t5b/t5b_shadow_e3805.svg",
-     "assets/t5b/t5b_shadow_e3807.svg",
+     "assets/t5b/t5b_school.webp",
+     "assets/t5b/t5b_row.webp",
      "assets/t3a/ref_sw_head_talking.webp",
      "assets/t3a/ref_sw_head_tryagain_anim.webp",
      "assets/t3a/ref_sw_head_hint_anim.webp",
@@ -1139,8 +1105,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_bird.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
@@ -1161,11 +1125,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_red.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -1343,8 +1309,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -1359,11 +1323,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_blue.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -1541,8 +1507,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -1557,11 +1521,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_green.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -1739,8 +1705,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -1755,11 +1719,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_yellow.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -1937,8 +1903,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -1953,11 +1917,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_purple.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -2135,8 +2101,6 @@
      "sfx_t3a_options"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -2151,11 +2115,13 @@
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
      "assets/g3/g3_set_copper.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
      "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp",
      "assets/nudge_hand_new.svg"
     ],
     "sfx_files": [
@@ -2176,7 +2142,9 @@
    "eis": "iconic",
    "type": "G3_FINALE",
    "prompt_hi": "",
-   "audio": {},
+   "audio": {
+    "praise": "vo_g3_s26"
+   },
    "data": {
     "sounds": [
      "sfx_g3_camera",
@@ -2185,8 +2153,6 @@
      "sfx_g3_win"
     ],
     "art": [
-     "assets/g3/g3_arm1.webp",
-     "assets/g3/g3_arm2.webp",
      "assets/g3/g3_cap.webp",
      "assets/g3/g3_cloud_a.webp",
      "assets/g3/g3_cloud_b.webp",
@@ -2211,11 +2177,13 @@
      "assets/g3/g3_room_a.webp",
      "assets/g3/g3_room_b.webp",
      "assets/g3/g3_room_tall.webp",
+     "assets/g3/g3_site.webp",
+     "assets/g3/g3_site_arm1.webp",
+     "assets/g3/g3_site_arm2.webp",
      "assets/g3/g3_slide.webp",
      "assets/g3/g3_space2.webp",
      "assets/g3/g3_stick.webp",
-     "assets/g3/g3_title.webp",
-     "assets/g3/g3_view.webp"
+     "assets/g3/g3_title.webp"
     ],
     "sfx_files": [
      "assets/sfx/sfx_confetti_std.ogg"
@@ -2226,467 +2194,24 @@
    }
   },
   {
-   "id": "G3b",
-   "phase": "guided",
-   "eis": "iconic",
-   "type": "STORY_SCENE",
-   "prompt_hi": "बराबर समूह वाले जोड़ को गुणा में लिख सकते हैं।",
-   "audio": {
-    "narration": "vo_g3b"
-   },
-   "data": {
-    "image_id": "sc_g3",
-    "alt_hi": "4 + 4 + 4 = 3 × 4 और 2 + 2 = 2 × 2",
-    "emoji": "✖️",
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": []
-   }
-  },
-  {
-   "id": "G4",
-   "phase": "guided",
-   "eis": "symbolic",
-   "type": "SEQUENCE_COMPLETE",
-   "prompt_hi": "खाली जगहों के लिए सही संख्याएँ चुनिए।",
-   "audio": {
-    "prompt": "vo_q_g4",
-    "try_again": "vo_try_g4",
-    "hint": "vo_try_g4",
-    "reveal": "vo_reveal_dekhiye",
-    "correct": "vo_ok_shabash"
-   },
-   "data": {
-    "path": [
-     "6",
-     "+",
-     "6",
-     "+",
-     "6",
-     "+",
-     "6",
-     "+",
-     "6",
-     "=",
-     "5",
-     "×",
-     "6"
-    ],
-    "blanks": [
-     10,
-     12
-    ],
-    "tray": [
-     "6",
-     "30",
-     "4",
-     "5"
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "sequence_complete_correct"
-    ]
-   }
-  },
-  {
-   "id": "G5a",
-   "phase": "guided",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "3 टोकरियों में 4-4 टमाटर हैं। पहले सही गुणा चुनिए।",
-   "audio": {
-    "prompt": "vo_q_g5a",
-    "hint": "vo_hint_g5a",
-    "reveal": "vo_reveal_g5a"
-   },
-   "data": {
-    "recall_image_id": "th_g5",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_3p4",
-      "emoji": "❓"
-     },
-     {
-      "label_hi": "",
-      "correct": true,
-      "img": "opt_3x4",
-      "emoji": "❓",
-      "audio": "vo_cr_g5a"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_3x3",
-      "emoji": "❓"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "G5b",
-   "phase": "guided",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "कुल कितने टमाटर हैं?",
-   "audio": {
-    "prompt": "vo_q_g5b",
-    "hint": "vo_hint_g5b",
-    "reveal": "vo_reveal_g5b"
-   },
-   "data": {
-    "recall_image_id": "th_g5b",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": false,
-      "emoji": "7"
-     },
-     {
-      "label_hi": "",
-      "correct": true,
-      "emoji": "12",
-      "audio": "vo_cr_g5b"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "emoji": "16"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "P1",
-   "phase": "practice",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "दिए गए जोड़ को गुणा में लिखिए।",
-   "audio": {
-    "prompt": "vo_q_p1",
-    "hint": "vo_hint_p1",
-    "reveal": "vo_reveal_p1"
-   },
-   "data": {
-    "recall_image_id": "th_p1",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": true,
-      "img": "opt_4x7",
-      "emoji": "❓",
-      "audio": "vo_cr_p1"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_4p7",
-      "emoji": "❓"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_3x7",
-      "emoji": "❓"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "P2",
-   "phase": "practice",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "5 × 3 को जोड़ के रूप में लिखिए।",
-   "audio": {
-    "prompt": "vo_q_p2",
-    "hint": "vo_hint_p2",
-    "reveal": "vo_reveal_p2"
-   },
-   "data": {
-    "recall_image_id": "th_p2",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_5p3",
-      "emoji": "❓"
-     },
-     {
-      "label_hi": "",
-      "correct": true,
-      "img": "opt_33333",
-      "emoji": "❓",
-      "audio": "vo_cr_p2"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_3333",
-      "emoji": "❓"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "P3",
-   "phase": "practice",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "4 × 2 के लिए सही चित्र चुनिए।",
-   "audio": {
-    "prompt": "vo_q_p3",
-    "hint": "vo_hint_p3",
-    "reveal": "vo_reveal_p3"
-   },
-   "data": {
-    "recall_image_id": null,
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": true,
-      "img": "opt_g4x2",
-      "emoji": "❓",
-      "audio": "vo_cr_p3"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_g2x4",
-      "emoji": "❓"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "img": "opt_g3x2",
-      "emoji": "❓"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "P4",
-   "phase": "practice",
-   "eis": "enactive",
-   "type": "SORT_VACHAN",
-   "prompt_hi": "हर जोड़ को उसके सही गुणा से मिलाइए।",
-   "audio": {
-    "prompt": "vo_q_p4",
-    "try_again": "vo_try_p4",
-    "correct": "vo_ok_shabash"
-   },
-   "data": {
-    "bins": [
-     {
-      "gender": "A",
-      "label": "4 × 6"
-     },
-     {
-      "gender": "B",
-      "label": "2 × 8"
-     },
-     {
-      "gender": "C",
-      "label": "3 × 4"
-     }
-    ],
-    "items": [
-     {
-      "img": "srt_8_8",
-      "emoji": "🔵",
-      "word_hi": "8 + 8",
-      "gender": "B"
-     },
-     {
-      "img": "srt_4_4_4",
-      "emoji": "🔵",
-      "word_hi": "4 + 4 + 4",
-      "gender": "C"
-     },
-     {
-      "img": "srt_6_6_6_6",
-      "emoji": "🔵",
-      "word_hi": "6 + 6 + 6 + 6",
-      "gender": "A"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "gender_sort_correct"
-    ]
-   }
-  },
-  {
-   "id": "P5",
-   "phase": "practice",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "कुल कितने पौधे हैं?",
-   "audio": {
-    "prompt": "vo_q_p5",
-    "hint": "vo_hint_p5",
-    "reveal": "vo_reveal_p5"
-   },
-   "data": {
-    "recall_image_id": "th_p5",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "",
-      "correct": false,
-      "emoji": "9"
-     },
-     {
-      "label_hi": "",
-      "correct": true,
-      "emoji": "20",
-      "audio": "vo_cr_p5"
-     },
-     {
-      "label_hi": "",
-      "correct": false,
-      "emoji": "16"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
-   "id": "P6",
-   "phase": "practice",
-   "eis": "iconic",
-   "type": "STORY_QUESTION",
-   "prompt_hi": "1 पेंसिल = 5 रुपये। 6 पेंसिलों की कीमत कितनी होगी?",
-   "audio": {
-    "prompt": "vo_q_p6",
-    "hint": "vo_hint_p6",
-    "reveal": "vo_reveal_p6"
-   },
-   "data": {
-    "recall_image_id": "th_p6",
-    "stim_hi": "फिर से सुनिए",
-    "hide_recall": false,
-    "signal_name": "story_question_first_try",
-    "options": [
-     {
-      "label_hi": "रुपये",
-      "correct": false,
-      "emoji": "11"
-     },
-     {
-      "label_hi": "रुपये",
-      "correct": false,
-      "emoji": "25"
-     },
-     {
-      "label_hi": "रुपये",
-      "correct": true,
-      "emoji": "30",
-      "audio": "vo_cr_p6"
-     }
-    ],
-    "bg": "workshop"
-   },
-   "signals": {
-    "on_complete": [
-     "story_question_first_try"
-    ]
-   }
-  },
-  {
    "id": "CEL",
    "phase": "practice",
    "eis": "enactive",
    "type": "CELEBRATION",
-   "prompt_hi": "शाबाश! आपने गुणा करना सीखा।",
+   "prompt_hi": "शाबाश! आपने कर दिखाया।",
    "audio": {
-    "prompt": "vo_well_done",
+    "prompt": "vo_cel_shabash",
     "sfx": "sfx_celebrate"
    },
-   "data": {
-    "end_subtitle": "3 + 3 + 3 + 3 = 4 × 3"
-   }
+   "data": {}
   }
  ],
  "assets": {
   "audio": {
-   "vo_cr_g5a": "assets/Audio/vo_cr_g5a.mp3",
-   "vo_cr_g5b": "assets/Audio/vo_cr_g5b.mp3",
-   "vo_cr_p1": "assets/Audio/vo_cr_p1.mp3",
-   "vo_cr_p2": "assets/Audio/vo_cr_p2.mp3",
-   "vo_cr_p3": "assets/Audio/vo_cr_p3.mp3",
-   "vo_cr_p5": "assets/Audio/vo_cr_p5.mp3",
-   "vo_cr_p6": "assets/Audio/vo_cr_p6.mp3",
    "vo_cr_t3a": "assets/Audio/vo_cr_t3a.mp3",
    "vo_cr_t3b": "assets/Audio/vo_cr_t3b.mp3",
    "vo_cr_t4": "assets/Audio/vo_cr_t4.mp3",
    "vo_cr_t5b": "assets/Audio/vo_cr_t5b.mp3",
-   "vo_g3b": "assets/Audio/vo_g3b.mp3",
-   "vo_hint_g5a": "assets/Audio/vo_hint_g5a.mp3",
-   "vo_hint_g5b": "assets/Audio/vo_hint_g5b.mp3",
-   "vo_hint_p1": "assets/Audio/vo_hint_p1.mp3",
-   "vo_hint_p2": "assets/Audio/vo_hint_p2.mp3",
-   "vo_hint_p3": "assets/Audio/vo_hint_p3.mp3",
-   "vo_hint_p5": "assets/Audio/vo_hint_p5.mp3",
-   "vo_hint_p6": "assets/Audio/vo_hint_p6.mp3",
    "vo_hint_t3a": "assets/Audio/vo_hint_t3a.mp3",
    "vo_hint_t3b": "assets/Audio/vo_hint_t3b.mp3",
    "vo_hint_t5b": "assets/Audio/vo_hint_t5b.mp3",
@@ -2697,35 +2222,16 @@
    "vo_num_4": "assets/Audio/vo_num_4.mp3",
    "vo_num_5": "assets/Audio/vo_num_5.mp3",
    "vo_ok_bahut": "assets/Audio/vo_ok_bahut.mp3",
-   "vo_ok_shabash": "assets/Audio/vo_ok_shabash.mp3",
    "vo_pt_guided": "assets/Audio/vo_pt_guided.mp3",
-   "vo_pt_practice": "assets/Audio/vo_pt_practice.mp3",
    "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.wav",
    "vo_q_g1a": "assets/Audio/vo_q_g1a.mp3",
    "vo_q_g1b": "assets/Audio/vo_q_g1b.mp3",
    "vo_q_g2": "assets/Audio/vo_q_g2.mp3",
    "vo_q_g3": "assets/Audio/vo_q_g3.mp3",
-   "vo_q_g4": "assets/Audio/vo_q_g4.mp3",
-   "vo_q_g5a": "assets/Audio/vo_q_g5a.mp3",
-   "vo_q_g5b": "assets/Audio/vo_q_g5b.mp3",
-   "vo_q_p1": "assets/Audio/vo_q_p1.mp3",
-   "vo_q_p2": "assets/Audio/vo_q_p2.mp3",
-   "vo_q_p3": "assets/Audio/vo_q_p3.mp3",
-   "vo_q_p4": "assets/Audio/vo_q_p4.mp3",
-   "vo_q_p5": "assets/Audio/vo_q_p5.mp3",
-   "vo_q_p6": "assets/Audio/vo_q_p6.mp3",
    "vo_q_t3a": "assets/Audio/vo_q_t3a.mp3",
    "vo_q_t3b": "assets/Audio/vo_q_t3b.mp3",
    "vo_q_t4": "assets/Audio/vo_q_t4.mp3",
    "vo_q_t5b": "assets/Audio/vo_q_t5b.mp3",
-   "vo_reveal_dekhiye": "assets/Audio/vo_reveal_dekhiye.mp3",
-   "vo_reveal_g5a": "assets/Audio/vo_reveal_g5a.mp3",
-   "vo_reveal_g5b": "assets/Audio/vo_reveal_g5b.mp3",
-   "vo_reveal_p1": "assets/Audio/vo_reveal_p1.mp3",
-   "vo_reveal_p2": "assets/Audio/vo_reveal_p2.mp3",
-   "vo_reveal_p3": "assets/Audio/vo_reveal_p3.mp3",
-   "vo_reveal_p5": "assets/Audio/vo_reveal_p5.mp3",
-   "vo_reveal_p6": "assets/Audio/vo_reveal_p6.mp3",
    "vo_reveal_t3a": "assets/Audio/vo_reveal_t3a.mp3",
    "vo_reveal_t3b": "assets/Audio/vo_reveal_t3b.mp3",
    "vo_reveal_t5b": "assets/Audio/vo_reveal_t5b.mp3",
@@ -2737,12 +2243,10 @@
    "vo_try_g1b": "assets/Audio/vo_try_g1b.mp3",
    "vo_try_g2": "assets/Audio/vo_try_g2.mp3",
    "vo_try_g3": "assets/Audio/vo_try_g3.mp3",
-   "vo_try_g4": "assets/Audio/vo_try_g4.mp3",
-   "vo_try_p4": "assets/Audio/vo_try_p4.mp3",
    "vo_try_t1": "assets/Audio/vo_try_t1.mp3",
    "vo_try_t4": "assets/Audio/vo_try_t4.mp3",
-   "vo_well_done": "assets/Audio/vo_well_done.mp3",
-   "sfx_celebrate": "assets/Audio/sfx_celebrate.mp3",
+   "vo_cel_shabash": "assets/Audio/vo_cel_shabash.wav",
+   "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
    "vo_t1_s01": "assets/Audio/vo_t1_s01.wav",
    "vo_t1_s02": "assets/Audio/vo_t1_s02.wav",
    "vo_t1_s03": "assets/Audio/vo_t1_s03.wav",
@@ -2866,6 +2370,7 @@
    "vo_g3_s23": "assets/Audio/vo_g3_s23.wav",
    "vo_g3_s24": "assets/Audio/vo_g3_s24.wav",
    "vo_g3_s25": "assets/Audio/vo_g3_s25.wav",
+   "vo_g3_s26": "assets/Audio/vo_g3_s26.wav",
    "sfx_g3_active": "assets/g3/sfx_g3_active.wav",
    "sfx_g3_camera": "assets/g3/sfx_g3_camera.wav",
    "sfx_g3_charge": "assets/g3/sfx_g3_charge.wav",
@@ -2885,25 +2390,10 @@
    "sfx_g3_win": "assets/g3/sfx_g3_win.wav"
   },
   "audio_text": {
-   "vo_cr_g5a": "सही! 3 टोकरियों में 4-4 टमाटर, यानी 3 गुणा 4।",
-   "vo_cr_g5b": "शाबाश! 3 गुणा 4 बराबर 12। कुल 12 टमाटर हैं।",
-   "vo_cr_p1": "शाबाश! 7 जोड़ 7 जोड़ 7 जोड़ 7 बराबर 4 गुणा 7।",
-   "vo_cr_p2": "शाबाश! 5 गुणा 3 बराबर 3 जोड़ 3 जोड़ 3 जोड़ 3 जोड़ 3।",
-   "vo_cr_p3": "शाबाश! 4 समूह, हर समूह में 2 बीज, 4 गुणा 2।",
-   "vo_cr_p5": "शाबाश! 5 गुणा 4 बराबर 20। कुल 20 पौधे हैं।",
-   "vo_cr_p6": "शाबाश! 6 गुणा 5 बराबर 30। 6 पेंसिलों की कीमत 30 रुपये होगी।",
    "vo_cr_t3a": "सही! हमने 3 को बार-बार जोड़ा है।",
    "vo_cr_t3b": "सही! 3 को 4 बार जोड़ा है।",
    "vo_cr_t4": "सही पहचाना! यहाँ हर गमले में 3 बीज हैं। इसलिए इसे 4 गुणा 3 लिख सकते हैं। दूसरे चित्र में बीजों की संख्या अलग-अलग है।",
    "vo_cr_t5b": "सही! दोनों तरीकों में 12 दीये हैं। दीये सजाने का तरीका बदला, लेकिन कुल दीये उतने ही रहे।",
-   "vo_g3b": "बराबर समूह वाले जोड़ को गुणा में लिख सकते हैं। 4 जोड़ 4 जोड़ 4 बराबर 3 गुणा 4। और 2 जोड़ 2 बराबर 2 गुणा 2।",
-   "vo_hint_g5a": "हर टोकरी में 4 टमाटर हैं। 4 को 3 बार जोड़कर देखिए।",
-   "vo_hint_g5b": "4 जोड़ 4 जोड़ 4 जोड़कर देखिए।",
-   "vo_hint_p1": "गिनिए, 7 कितनी बार जुड़ा है।",
-   "vo_hint_p2": "3 को 5 बार जोड़ना है।",
-   "vo_hint_p3": "4 समूह ढूँढ़िए, जिनमें 2-2 बीज हों।",
-   "vo_hint_p5": "हर पंक्ति में 4 पौधे हैं। 4 को 5 बार जोड़कर देखिए।",
-   "vo_hint_p6": "5 रुपये को 6 बार जोड़िए।",
    "vo_hint_t3a": "देखिए, जोड़ में कौन-सी संख्या बार-बार लिखी है।",
    "vo_hint_t3b": "गिनिए, 3 कितनी बार लिखा है।",
    "vo_hint_t5b": "हर पंक्ति के दीये जोड़कर देखिए, 3 जोड़ 3 जोड़ 3 जोड़ 3।",
@@ -2914,35 +2404,16 @@
    "vo_num_4": "चार",
    "vo_num_5": "पाँच",
    "vo_ok_bahut": "बहुत अच्छे!",
-   "vo_ok_shabash": "शाबाश!",
    "vo_pt_guided": "बहुत बढ़िया! अब हम साथ मिलकर शुरू करते हैं। चलिए, साथ में करें!",
-   "vo_pt_practice": "वाह! अब आपकी बारी।",
    "vo_pt_tutorial": "ध्यान से देखिए और मेरे साथ जानिए। चलिए, शुरू करें!",
    "vo_q_g1a": "हर माला में 5 मोती हैं। मालाओं पर टैप करके गिनिए।",
    "vo_q_g1b": "5 जोड़ 5 जोड़ 5 बराबर 15। अब कुल मोतियों की संख्या को गुणा में लिखिए।",
    "vo_q_g2": "4 गुणा 2 को जोड़ के रूप में लिखिए। खाली जगहों के लिए सही संख्या चुनिए।",
    "vo_q_g3": "देखिए, किन जोड़ में एक ही संख्या बार-बार जुड़ी है। हर कार्ड को सही डिब्बे में रखिए।",
-   "vo_q_g4": "दिए गए जोड़ को गुणा में लिखिए।",
-   "vo_q_g5a": "सब्ज़ीवाले के पास 3 टोकरियाँ हैं। हर टोकरी में 4 टमाटर हैं। कुल कितने टमाटर हैं? पहले सही गुणा चुनिए।",
-   "vo_q_g5b": "3 गुणा 4 बराबर कितने? कुल कितने टमाटर हैं? सही संख्या चुनिए।",
-   "vo_q_p1": "7 जोड़ 7 जोड़ 7 जोड़ 7 को गुणा में लिखिए। सही विकल्प चुनिए।",
-   "vo_q_p2": "5 गुणा 3 को जोड़ के रूप में लिखिए। सही विकल्प चुनिए।",
-   "vo_q_p3": "4 गुणा 2 के लिए सही चित्र चुनिए।",
-   "vo_q_p4": "हर जोड़ को उसके सही गुणा से मिलाइए।",
-   "vo_q_p5": "5 पंक्तियों में 4-4 पौधे लगे हैं। कुल कितने पौधे हैं? सही विकल्प चुनिए।",
-   "vo_q_p6": "एक पेंसिल की कीमत 5 रुपये है। 6 पेंसिलों की कीमत कितनी होगी? सही विकल्प चुनिए।",
    "vo_q_t3a": "हमने कौन-सी संख्या बार-बार जोड़ी है?",
    "vo_q_t3b": "3 कितनी बार जोड़ा है?",
    "vo_q_t4": "इन दोनों चित्रों को ध्यान से देखिए। किस चित्र में सभी गमलों में बराबर बीज हैं?",
    "vo_q_t5b": "दोनों तरीकों में कुल कितने दीये हैं?",
-   "vo_reveal_dekhiye": "यह देखिए।",
-   "vo_reveal_g5a": "3 टोकरियाँ, हर टोकरी में 4 टमाटर, 3 गुणा 4।",
-   "vo_reveal_g5b": "3 गुणा 4 बराबर 12। कुल 12 टमाटर।",
-   "vo_reveal_p1": "देखिए, 7 को 4 बार जोड़ा है, 4 गुणा 7।",
-   "vo_reveal_p2": "देखिए, 5 गुणा 3 में 3 को 5 बार जोड़ते हैं।",
-   "vo_reveal_p3": "देखिए, यहाँ 4 समूह हैं और हर समूह में 2 बीज।",
-   "vo_reveal_p5": "5 पंक्तियों में 4-4 पौधे, 5 गुणा 4 बराबर 20।",
-   "vo_reveal_p6": "5 को 6 बार जोड़ने पर 30 होता है, 30 रुपये।",
    "vo_reveal_t3a": "हमने 3 को बार-बार जोड़ा है।",
    "vo_reveal_t3b": "देखिए, 3 को 4 बार जोड़ा है।",
    "vo_reveal_t5b": "दोनों तरीकों में 12 दीये हैं।",
@@ -2954,11 +2425,9 @@
    "vo_try_g1b": "मालाएँ गिनिए और देखिए कि हर माला में कितने मोती हैं।",
    "vo_try_g2": "2 को 4 बार जोड़ना है।",
    "vo_try_g3": "क्या हर समूह में बराबर चीज़ें हैं?",
-   "vo_try_g4": "गिनिए, 6 कितनी बार जुड़ा है। कौन-सी संख्या बार-बार जुड़ी है?",
-   "vo_try_p4": "गिनिए, कौन-सी संख्या कितनी बार जुड़ी है।",
    "vo_try_t1": "गिनिए, कितने बीज डाले हैं।",
    "vo_try_t4": "दोनों गमलों में बीज गिनिए। क्या उनकी संख्या बराबर है?",
-   "vo_well_done": "शाबाश, दोस्त! अब आप एक ही संख्या को बार-बार जोड़ने के बजाय गुणा की मदद से कुल संख्या पता कर सकते हैं!",
+   "vo_cel_shabash": "शाबाश! आपने कर दिखाया।",
    "vo_t1_s01": "परी के पास 4 गमले हैं।",
    "vo_t1_s02": "उसने हर गमले में 3 बीज बोए।",
    "vo_t1_s03": "हर गमले में 3 बीजों का एक समूह है।",
@@ -3061,7 +2530,8 @@
    "vo_g3_s22": "इस रॉकेट में पाँच खाने हैं, हर खाने में चार बैटरियाँ लगानी हैं। कुल कितनी बैटरियाँ चाहिए? सही गुणा चुनिए।",
    "vo_g3_s23": "शाबाश! हमें बीस बैटरियाँ चाहिए।",
    "vo_g3_s24": "हर खाने में चार बैटरियाँ लगानी हैं। देखिए, ऐसे कितने खाने हैं?",
-   "vo_g3_s25": "हमें 4 के 5 बराबर समूह चाहिए, इसलिए हम 4 को 5 बार जोड़ेंगे। इसे गुणा में 5 गुणा 4 लिखेंगे, यानी कुल 20 बैटरियाँ चाहिए।"
+   "vo_g3_s25": "हमें 4 के 5 बराबर समूह चाहिए, इसलिए हम 4 को 5 बार जोड़ेंगे। इसे गुणा में 5 गुणा 4 लिखेंगे, यानी कुल 20 बैटरियाँ चाहिए।",
+   "vo_g3_s26": "वाह दोस्त, आपने सभी रॉकेट अंतरिक्ष में पहुँचा दिए।"
   },
   "image": {
    "hero_pots": "assets/Images/hero_pots.png",
@@ -3076,36 +2546,14 @@
    "sc_t5": "assets/Images/sc_t5.png",
    "th_t5": "assets/Images/th_t5.png",
    "obj_mala": "assets/Images/obj_mala.png",
-   "srt_4_4_4": "assets/Images/srt_4_4_4.png",
    "srt_3_5": "assets/Images/srt_3_5.png",
    "srt_2_2": "assets/Images/srt_2_2.png",
-   "srt_5_3_5": "assets/Images/srt_5_3_5.png",
-   "sc_g3": "assets/Images/sc_g3.png",
-   "th_g5": "assets/Images/th_g5.png",
-   "th_g5b": "assets/Images/th_g5b.png",
-   "opt_3p4": "assets/Images/opt_3p4.png",
-   "opt_3x4": "assets/Images/opt_3x4.png",
-   "opt_3x3": "assets/Images/opt_3x3.png",
-   "th_p1": "assets/Images/th_p1.png",
-   "opt_4x7": "assets/Images/opt_4x7.png",
-   "opt_4p7": "assets/Images/opt_4p7.png",
-   "opt_3x7": "assets/Images/opt_3x7.png",
-   "th_p2": "assets/Images/th_p2.png",
-   "opt_5p3": "assets/Images/opt_5p3.png",
-   "opt_33333": "assets/Images/opt_33333.png",
-   "opt_3333": "assets/Images/opt_3333.png",
-   "opt_g4x2": "assets/Images/opt_g4x2.png",
-   "opt_g2x4": "assets/Images/opt_g2x4.png",
-   "opt_g3x2": "assets/Images/opt_g3x2.png",
-   "srt_8_8": "assets/Images/srt_8_8.png",
-   "srt_6_6_6_6": "assets/Images/srt_6_6_6_6.png",
-   "th_p5": "assets/Images/th_p5.png",
-   "th_p6": "assets/Images/th_p6.png"
+   "srt_5_3_5": "assets/Images/srt_5_3_5.png"
   }
  },
  "end_anim": {
   "base": "assets/swifty/",
-  "vo": "vo_well_done",
+  "vo": "vo_cel_shabash",
   "meta": {
    "cols": 6,
    "frames": 36,
@@ -3209,9 +2657,9 @@
    }
   },
   "track": {
-   "bits": "00000011111111111111111111111111000000000001110111111100000000000000000000000000000000000000000000000111111000111111110000001111111000000011111110000111111000011111100011111111111111111101111111111100111111111111111110001111111011111011111111110111111111111100011111111111110111110000001111110000011111100000111111100011111110001111001111110001111110000111000000111111111111100000000000000000000000000000000000000000",
+   "bits": "00011111111111111111100111111111111111111111111100000000000001111110001111111000000000111111111111001111111111111100000",
    "step_ms": 25,
-   "ms": 10389
+   "ms": 2960
   }
  }
 }

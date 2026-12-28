@@ -296,7 +296,6 @@ function setPlaying(on){
   clearTimeout(setPlaying._spkT);
   if(on){ document.body.classList.add("spk-busy"); navHold(true); }
   else setPlaying._spkT = setTimeout(()=>{ if(!isPlaying){ document.body.classList.remove("spk-busy"); navHold(false); } }, 700);
-  bgmDuck();
   /* [QA 05] only the chip the audio is actually coming FROM animates, and only one at a time.
      It used to pulse every chip for every sound - option words, feedback, the count-aloud. */
   const src = on && currentAudio ? srcOf(currentAudio) : null;
@@ -385,7 +384,6 @@ function play(src, onEnd, owner){
    currentAudio / the play() chain). Two pooled elements, reused - never one per call.
    Silently no-ops if the file is missing or playback is blocked. */
 const _sfxPool = [new Audio(), new Audio(), new Audio(), new Audio(), new Audio(), new Audio()]; let _sfxNext = 0;
-const _swiftyLaughSfx = new Audio(); _swiftyLaughSfx.preload = "auto";
 /* (user 2026-11-30: "many sfx is not playing") a player that is not sounding first - a new sound never cuts one that is */
 const _sfxFree = ()=>{ for(let k = 0; k < _sfxPool.length; k++){ const a = _sfxPool[(_sfxNext + k) % _sfxPool.length];
     if(a.paused || a.ended){ _sfxNext += k + 1; return a; } }
@@ -432,8 +430,7 @@ function optPulser(list, inner){
 }
 /* ===== QA checklist 2026-10-05: the STANDARD SFX + background music, as files in assets/sfx/ =====
    sfx_correct / sfx_wrong (correct + incorrect feedback), sfx_confetti (with every confetti burst), sfx_play (the play
-   button), sfx_nudge (a soft, encouraging chime with each nudge hand), bgm (the lesson's background track, from the play
-   tap on) and bgm_game (the practice game's track - the lesson track carries on if it is not shipped). A file that
+   button), sfx_nudge (a soft, encouraging chime with each nudge hand). A file that
    is missing or blocked is silent; correct / wrong fall back to the old procedural tones so feedback is never mute. */
 const SFX_DIR = "assets/sfx/";
 function playSfxFile(name, vol, fallback){
@@ -456,42 +453,91 @@ const sfxPlay      = ()=> playSfxFile("sfx_play", 0.9);
 const sfxNext      = ()=> playSfxFile("sfx_next", 0.9);   // the आगे tap (a disabled आगे fires no click, so no sound)
 let _nudgeAt = 0;   // (one chime for a pulse of many blocks - it was one per block, all at once)
 const sfxNudge     = ()=>{ const t = performance.now(); if(t - _nudgeAt < 400) return; _nudgeAt = t; playSfxFile("sfx_nudge", 0.45); };
-/* background music: one looping element, started by the play tap (never before it), ducked under every VO clip,
-   paused while the app is in the background. bgmFor(phase) picks the track: the practice game has its own. */
-/* 2026-10-07: bgm.ogg is the team's "Standard Background Music 2" (bouncy, seamless 4-min loop; "1" is an 18s lo-fi loop
-   that would repeat ~30x a lesson). Its quietness is BAKED INTO THE FILE (-33 LUFS, ~14.5dB under the VO's -18.5): iOS
-   Safari ignores media .volume, so a loud file would play at full VO level there. VOL/DUCK only add the dip under VO
-   (0.35 = -9dB, ~24dB under the voice); the dip is a short fade, not a jump, so the bed never pumps. */
-var BGM = { el: null, track: "", VOL: 0.3, DUCK: 0.1, raf: 0 };   // user 2026-10-23: the music at 30 % (was 100 %); under the voice 0.1 (was .35 of 1 - the same dip)   // (var: setPlaying, above, may reach it)
-function bgmDuck(){
-  if(!BGM || !BGM.el) return;
-  const el = BGM.el, from = el.volume, to = isPlaying ? BGM.DUCK : BGM.VOL, ms = to < from ? 180 : 600, t0 = performance.now();
-  cancelAnimationFrame(BGM.raf);
-  const step = now =>{ if(BGM.el !== el) return; const k = Math.max(0, Math.min(1, (now - t0) / ms));   // (a frame's timestamp can be a little BEFORE t0: k < 0 set volume > 1 and threw - BGM duck clamp
-    el.volume = from + (to - from) * k; if(k < 1) BGM.raf = requestAnimationFrame(step); };
-  BGM.raf = requestAnimationFrame(step);
-}
-function bgmFor(phase){
-  const want = phase === "practice" ? "bgm_game" : "bgm";
-  if(!BGM.el || BGM.track === want) return;
-  bgmPlay(want, ()=>{ if(want !== "bgm" && BGM.track !== "bgm") bgmPlay("bgm"); });          // no game track shipped: keep the lesson one
-}
-function bgmPlay(track, onMissing){
-  /* only a track that ships (ASSET_SIZES = the files on disk): bgm.ogg / bgm_game.ogg are not in this lesson yet, and
-     asking for them was a 404 on every play tap. Drop a file into assets/sfx/ and run tools/gen_asset_sizes.js. */
-  if(!Object.prototype.hasOwnProperty.call(ASSET_SIZES, SFX_DIR + track + "." + AUDIO_EXT)){ if(onMissing) onMissing(); return; }
-  try{
-    const old = BGM.el; if(old){ old.pause(); old.onerror = null; }
-    const a = new Audio(); a.loop = true; a.preload = "auto";
-    a.onerror = ()=>{ a.onerror = null; if(BGM.el === a && onMissing) onMissing(); };
-    a.src = Assets.url(SFX_DIR + track + "." + AUDIO_EXT);
-    a.volume = isPlaying ? BGM.DUCK : BGM.VOL;   // start at the right level - a new track never fades in from 1
-    BGM.el = a; BGM.track = track; bgmDuck();
-    a.play().catch(()=>{});
-  }catch(e){}
-}
-function bgmStart(){ if(!BGM.el) bgmPlay("bgm"); }
-/* (the music pauses / resumes with the rest of the game while the page is hidden: GamePause, at the top) */
+/* ---------- the background music (user 2026-12-28: "add the exact same background music as of this reference file which will start after the
+   play button is tapped on the title page and when there will be any vo or the sound effect or any visual then it will automatically reduce
+   its volume") - HI02H12_L01_S01's: its track (assets/Audio/standard_background_music_2.ogg, looped), its levels and its times. FULL while a
+   page waits for the child; LOW, a whisper, under every voice and sound effect - down in DOWN_MS, up again in UP_MS from AFTER_MS after the
+   last of them; SHOW between the two, while a page shows something by itself and nothing sounds (a flight, a page change, a gap between two
+   lines). It starts on the play tap and goes out in OUT_MS as the celebration comes (that has none).
+   What sounds is noticed where sound is made, so no page has to say it: a media element (the voice, the effects) from its play() until it is
+   over, a WebAudio sound from its start() for as long as its buffer lasts, or until its stop().
+   On an iPhone / iPad an element's volume cannot be set: there the music goes through a WebAudio gain. ---------- */
+var BGM = (function(){                       // (var: GamePause, at the top, stops and resumes BGM.el with the rest of the game)
+  const SRC = "assets/Audio/standard_background_music_2.ogg";
+  const FULL = 0.13, SHOW = 0.08, LOW = 0.03, DOWN_MS = 180, UP_MS = 600, OUT_MS = 600, AFTER_MS = 150;
+  const B = { el: null, vol: 0 };
+  let on = false, gain = null, asked = false;
+  /* its volume: a straight ramp from where it is to `goal` */
+  let goal = 0, from = 0, t0 = 0, len = 0, ramp = 0, look = 0;
+  const put = v =>{ B.vol = v; if(gain) gain.gain.value = v; else if(B.el) B.el.volume = v; };
+  function step(){
+    ramp = 0; const k = Math.min(1, (Date.now() - t0) / len);
+    put(from + (goal - from) * k);
+    if(k < 1) ramp = setTimeout(step, 16); else if(!on && B.el) B.el.pause();
+  }
+  function to(v, ms){ if(v === goal) return; goal = v; from = B.vol; t0 = Date.now(); len = ms; if(!ramp) step(); }
+  /* what sounds now: media elements; WebAudio sounds -> when each is over */
+  const media = new Set(), met = new WeakSet(), nodes = new Map();
+  const soon = ms =>{ clearTimeout(look); look = setTimeout(level, ms); };
+  /* the page waits for the child: its options, its ropes, its green button, the next button */
+  const waits = ()=> !state.seqTalk && !document.querySelector("#slideHost .busy")
+    && !!document.querySelector("#slideHost .q-tapping, #slideHost .q-open, #slideHost .armed, #navBtn.active");
+  function level(){
+    const now = Date.now(); let end = 0;
+    media.forEach(m =>{ if(m.paused || m.ended || m.error) media.delete(m); });
+    nodes.forEach((t, n)=>{ if(t <= now) nodes.delete(n); else if(t > end) end = t; });
+    if(!on) return;
+    clearTimeout(look);
+    const sound = media.size > 0 || end > 0, rest = !sound && waits();
+    to(sound ? LOW : rest ? FULL : SHOW, sound ? DOWN_MS : UP_MS);
+    if(end) soon(end - now + AFTER_MS);
+    else if(!sound && !rest) soon(200);      // (until the page waits; an element's own end calls back)
+  }
+  const play0 = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){
+    const m = this, r = play0.apply(m, arguments);
+    if(m === B.el) return r;
+    media.add(m);
+    if(!met.has(m)){ met.add(m); ["ended", "pause", "error"].forEach(e => m.addEventListener(e, ()=> soon(AFTER_MS))); }
+    if(r && r.then) r.then(null, ()=> soon(AFTER_MS));      // (refused: nothing sounds)
+    level();
+    return r;
+  };
+  [window.AudioScheduledSourceNode, window.AudioBufferSourceNode, window.OscillatorNode].forEach(C =>{
+    const P = C && C.prototype, own = k => !!P && Object.prototype.hasOwnProperty.call(P, k);
+    const start0 = own("start") && P.start, stop0 = own("stop") && P.stop;
+    const at = (n, when)=> Date.now() + Math.max(0, (+when || 0) - n.context.currentTime) * 1000;
+    if(start0) P.start = function(when, skip, dur){
+      const r = start0.apply(this, arguments);
+      try{ const b = this.buffer, s = !b ? 0.8 : this.loop ? 3600 : Math.min(dur == null ? Infinity : dur, b.duration - (+skip || 0)) / (this.playbackRate.value || 1);
+        nodes.set(this, at(this, when) + s * 1000); level(); }catch(e){}
+      return r; };
+    if(stop0) P.stop = function(when){
+      const r = stop0.apply(this, arguments);
+      try{ if(nodes.has(this)){ const t = at(this, when); nodes.set(this, this.buffer ? Math.min(t, nodes.get(this)) : t); level(); } }catch(e){}
+      return r; };
+  });
+  /* while the page is hidden the game stands still (GamePause): what was sounding ends that much later */
+  let hid = 0;
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) hid = Date.now(); else if(hid){ const d = Date.now() - hid; hid = 0; nodes.forEach((t, n)=> nodes.set(n, t + d)); } });
+  /* refused before a first tap (a page opened by ?slide=N): on that tap */
+  const run = ()=>{ if(!B.el || !B.el.paused) return;
+    const p = B.el.play(); if(p && p.then) p.then(null, ()=>{ if(asked) return; asked = true;
+      const go = ()=>{ ["pointerup", "keydown"].forEach(e => document.removeEventListener(e, go, true)); asked = false; if(on) run(); };
+      ["pointerup", "keydown"].forEach(e => document.addEventListener(e, go, true)); }); };
+  function start(){
+    if(!B.el){
+      const a = new Audio(); a.loop = true; a.preload = "auto"; a.src = Assets.url(SRC); a.volume = 0.5;
+      if(Math.abs(a.volume - 0.5) > 0.01){
+        try{ const c = _ac(), g = c.createGain(); c.createMediaElementSource(a).connect(g); g.connect(c.destination); gain = g; }catch(e){ return; } }   // (at full it would cover the voice: none then)
+      a.onerror = ()=>{ a.onerror = null; if(/^blob:/.test(a.src)){ a.src = SRC; if(on) run(); } };   // its blob: copy failed: the file, once
+      B.el = a; put(0);
+    }
+    on = true; run(); level();
+  }
+  function stop(){ on = false; clearTimeout(look); to(0, OUT_MS); }
+  return Object.assign(B, { start, stop, page: s => s.type === "CELEBRATION" ? stop() : start() });
+})();
 /* dynamic Swiftie buddy: swap pose + a little pop on every reaction (correct/wrong/explain/celebrate) */
 // [20a mascot-01] moods -> production EXPRESSIONS (head webp), not idle-gif basenames.
 //   Ported verbatim from HI01H01_L02_S04_dist (its app lines 2474-2493) together with the
@@ -3929,7 +3975,9 @@ const PVModules = {
     /* the end screen of File4 (MTG2A04_L01_S01, user 2026-11-02 "use the same end screen swifty animation, buttons"):
        no text, the sunburst and the star burst, the celebration sound, the arrow there from the start (one hintPop);
        Swiftee is the celebration kit's (below - the stock gif/sw_lg_celebrating_anim.webp it replaces, as there): she
-       jumps and cheers first, then says the line, lip-synced, then idles. Our line and the arrow's hand-off stay. */
+       jumps and cheers first, then says the line, lip-synced, then idles. The arrow's hand-off is ours. The line, the celebration
+       sound, the star burst and her idling to the end: MT03A03_L03_S03's (user 2026-12-28: "the celebration screen should be the
+       exact same as of this reference file ... with the exact same vos also"). */
     mount(host, slide){
       playSfx(slide.audio && slide.audio.sfx ? slide.audio.sfx : "sfx_celebrate");
       const et = $("endTitle"); if(et) et.textContent = "";
@@ -5737,10 +5785,10 @@ const T3X = (function(){
     { c: "green",  x: 820,   y: 223.5, w: 292.5, h: 184.1, s: [2.5, 97.4, 87.4], hs: [[257, 129, 420, 402], [731, 8, 390, 374], [461, 391, 436, 388], [947, 235, 422, 402]] }];
   const PAINT = [1, 0, 3, 2];      // the horses drawn back to front (a popping horse never covers one in front of it)
   const COUNT = [0, 2, 1, 3];      // ... and counted left to right
-  /* the options (Figma 139-3185 as the user resized them 2026-12-20: 299 x 117 navy plates under 299 x 111 cream faces at x 106 / 517 /
-     928, y 587 - drawn at 1333 x 750, this page's own 1280 x 720 frame scaled 1333 / 1280, so each value is divided by that) */
-  const FS3 = 1333 / 1280;
-  const OPT_X = [106, 517, 928].map(v => v / FS3), OPT_Y = 587 / FS3, OPT_W = 299 / FS3, OPT_H = 117 / FS3;
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), in stage px on a layer that undoes this frame's scale (.t3x-opts), so they are exactly that size: by their
+     middles, each under its tray; y 608, midway between the table's feet and the stage's foot */
+  const OPT_CX = [329, 667, 1005], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G1 2 says them
      (कुल 2.45, खिलौनों 2.68, की 3.11, संख्या 3.19, पता 3.62, करने 3.88, के 4.18, लिए 4.27, सही 4.79, जोड़ 5.21, चुनिए 5.53) */
   const DUR = { intro: 3.12, ask: 6.20, praise: 7.72, retry: 2.84, glow_hint: 6.80, show_right: 6.24 };
@@ -5809,29 +5857,31 @@ const T3X = (function(){
     const circle = el(bar, "div", "t3x-mascot"), bird = pic(circle, BIRD.talk, "t3x-bird"); bird.alt = "Swiftee";
     const chip = el(bar, "span", "t3x-chip busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = CHIP_SVG;
     /* the options, in the Figma's order; each sum's parts are spans (the right one's 4s light up with their trays) */
+    const optLay = el(fr, "div", "t3x-opts");
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t3x-opt p" + i, "left:" + OPT_X[i] + "px");
+      const b = el(optLay, "div", "t3x-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t3x-oin");
-      el(inn, "div", "lip"); el(inn, "div", "face");
+      el(inn, "div", "obf");
       const t = el(el(inn, "div", "txt"), "span", "sum");     // (a line of its own: a flex box would drop the spaces between the parts)
       b._toks = String(o.label_hi || "").split(/\s+/).filter(Boolean).map((p, j, a)=>{ const s = el(t, "span", "t3x-tok" + (p === "+" ? " plus" : "")); s.textContent = p;
         if(j < a.length - 1) t.appendChild(document.createTextNode(" ")); return s; });
-      b._right = o.correct === true; b._inn = inn;
+      b._right = o.correct === true; b._k = i; b._inn = inn;
       return b;
     });
     const rightOpt = opts.find(o => o._right) || opts[0];
     const fours = rightOpt ? rightOpt._toks.filter(s => !s.classList.contains("plus")) : [];
     /* the reference's tapping hand (its #nudgeHand: nudge_hand_new.svg in an 86 x 108 stage-px box, its finger pressing on a 1.3 s beat
-       with its ripples and sparks), placed as the reference places it: the option's middle less 48 stage px, its top 56 stage px above
-       the option's bottom - raised only as far as the whole hand needs to stay inside the frame (its cuff, at the bottom of its press,
-       2 stage px above the frame's foot): the Figma's options sit low, and the stage cuts off whatever runs past it, which would show
+       with its ripples and sparks). (2026-12-28, the smaller buttons) its fingertip is on the sum's second + (the option's middle + 36
+       stage px; its box from + 1), so that no 4 is hidden; its top as the reference has it, 56 stage px above the option's face's
+       bottom - raised only as far as the whole hand needs to stay inside the frame (its cuff, at the bottom of its
+       press, 2 stage px above the frame's foot): the options sit low, and the stage cuts off whatever runs past it, which would show
        as a hard line across the hand wherever the screen is not 16:9 */
     const hand = el(fr, "div", "t3x-hand"); hand.setAttribute("aria-hidden", "true");
     if(rightOpt){ const s = parseFloat(getComputedStyle($("stage")).getPropertyValue("--fig-s")) || 1333 / 1280;
       const FRAME_H = 720, HAND_H = 108, PRESS = 2.2, EDGE = 2;     // PRESS: t3xTap's translateY(6px) scale(.93) lowers the cuff 2.2 px
-      hand.style.left = (parseFloat(rightOpt.style.left) + OPT_W / 2 - 48 / s).toFixed(2) + "px";
-      hand.style.top = Math.min(OPT_Y + OPT_H - 56 / s, FRAME_H - (HAND_H + PRESS + EDGE) / s).toFixed(2) + "px"; }
+      hand.style.left = ((OPT_CX[rightOpt._k] + 1) / s).toFixed(2) + "px";
+      hand.style.top = Math.min((OPT_Y + FACE_H - 56) / s, FRAME_H - (HAND_H + PRESS + EDGE) / s).toFixed(2) + "px"; }
     hand.innerHTML = '<div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
       '<img class="nh-img" src="' + artSrc("assets/nudge_hand_new.svg") + '" alt="" draggable="false"></div>';
 
@@ -6152,8 +6202,10 @@ const T3Y = (function(){
      of each box, on the table's front edge as the boxes stand (the middle one further back), a + in each gap between them - clear of
      the boxes and of the label bar (Figma px: the side boxes' feet end at y 341, the middle one's at 301, the label bar starts at 375) */
   const FIVES = [[381.5, 372], [667, 334], [953.5, 372]];
-  const OPT_CX = [246.5, 666.5, 1086.5], OPT_Y = 598, OPT_W = 263, OPT_H = 115;   // the options (Figma 156-3453, 2026-12-20: 263 x 115, by their middles)
-  const TXT_Y = 656;                                                                 // ... their numbers' line, by its middle
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), by their middles, each under its box of bangles; y 608, midway between the table's feet and the stage's foot */
+  const OPT_CX = [381.5, 667, 953.5], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
+  const TXT_Y = OPT_Y + 54.5;      // ... their numbers' line, by its middle (CSS .obt .txt on this page)
   const LAB = { x: 488, y: 375 }, BLANK = { x: 504, y: 392, w: 82, h: 86 };          // the label bar and its blank (Figma px)
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_ G2 2 says them
      (कुल 2.81, चूड़ियाँ 3.05, पता 3.48, करने 3.75, के 4.07, लिए 4.25, 5 4.58, को 4.94, कितनी 5.17, बार 5.50, जोड़ेंगे 5.70) */
@@ -6244,10 +6296,10 @@ const T3Y = (function(){
     const chip = el(bar, "span", "t3y-spk busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = SPK_SVG;
     /* the options, in the Figma's order (3 / 5 / 4) */
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t3y-opt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
+      const b = el(fr, "div", "t3y-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t3y-oin");
-      el(inn, "div", "ring"); el(inn, "div", "face");
+      el(inn, "div", "obf");
       const t = el(inn, "div", "txt"); t.textContent = o.label_hi || "";
       b._right = o.correct === true; b._inn = inn; b._txt = t;
       return b;
@@ -6258,8 +6310,8 @@ const T3Y = (function(){
       el(o._i, "span", "t3y-tagt").textContent = t; return o; };
     const fives = FIVES.map(p => tag(p, "five", String(EQ.n)));
     /* the reference's tapping hand (page 3's: nudge_hand_new.svg in an 86 x 108 box, its finger pressing on a 1.3 s beat with its
-       ripples and sparks). On an option it is placed as the reference places it - the option's middle less 48 px, its top 56 px above
-       the option's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
+       ripples and sparks). On an option (2026-12-28, the smaller buttons) it taps just right of the number, its box from the option's
+       middle + 14 px, so that the number is not hidden; its top as the reference has it, 56 px above the option's face's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
        press, 2 px above the stage's foot); on the blank (narrower than an option) its fingertip - the ripples' middle, 34.2 / 15.8 px
        into its box - taps the blank's middle */
     const hand = el(fr, "div", "t3y-hand"); hand.setAttribute("aria-hidden", "true");
@@ -6271,8 +6323,8 @@ const T3Y = (function(){
       const FRAME_H = 750, HAND_H = 108, PRESS = 2.2, EDGE = 2, TIP_X = 34.2, TIP_Y = 15.8;
       if(where === "blank"){ hand.style.left = (BLANK.x + BLANK.w / 2 - TIP_X).toFixed(2) + "px"; hand.style.top = (BLANK.y + BLANK.h / 2 - TIP_Y).toFixed(2) + "px"; }
       else if(rightOpt){ const cx = parseFloat(rightOpt.style.left) + OPT_W / 2;
-        hand.style.left = (cx - 48).toFixed(2) + "px";
-        hand.style.top = Math.min(OPT_Y + OPT_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px"; }
+        hand.style.left = (cx + 14).toFixed(2) + "px";
+        hand.style.top = Math.min(OPT_Y + FACE_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px"; }
       handOn = where; hand.classList.add("show");
     };
     const handOff = ()=>{ handOn = null; hand.classList.remove("show"); };
@@ -6316,12 +6368,12 @@ const T3Y = (function(){
     };
     /* the chosen number flies from its option into the blank (the deck: "move the selected number 3 into the blank"); once it is in,
        "3 बार 5 = 15" lights up (held - the page's answer) */
-    /* (Figma px: from the option's number - its line's middle, Figma's (cx + .5, 656) - to the blank's middle, where the label bar's
-       line sits too: the 3 lands on the line of "बार 5 = 15", 80px to its 60px) */
+    /* (from the option's number - its line's middle - to the blank's middle, where the label bar's line sits too: the 3
+       lands on the line of "बार 5 = 15", 66px to its 60px) */
     let flown = false;
     const flyIn = ()=>{
       if(flown || !alive() || !rightOpt) return; flown = true;
-      const ax = parseFloat(rightOpt.style.left) + OPT_W / 2 + 0.5, ay = TXT_Y;
+      const ax = parseFloat(rightOpt.style.left) + OPT_W / 2, ay = TXT_Y;
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
       blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3y-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
@@ -6624,8 +6676,11 @@ const T3Z = (function(){
      order - the back row's third + at its end, before the front row (2 + 2 + 2 + / 2 + 2) - clear of the samosas, the other plates and
      the label bar (Figma px: the front row's samosas reach up to y 307, the label bar starts at 419) */
   const TWOS = [[445.75, 294], [663.75, 294], [881.75, 294], [541.75, 392], [776.75, 392]];
-  const OPT_CX = [246.5, 666.5, 1086.5], OPT_Y = 591, OPT_W = 263, OPT_H = 115;   // the options (Figma 167-3750, 2026-12-20: 263 x 115, by their middles)
-  const TXT_Y = 649;                                                                 // ... their numbers' line, by its middle
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), by their middles, the middle one under the label bar and the middle plate; y 608, midway between the
+     table's feet and the stage's foot */
+  const OPT_CX = [378.5, 664.5, 950.5], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
+  const TXT_Y = OPT_Y + 54.5;      // ... their numbers' line, by its middle (CSS .obt .txt on this page)
   const LAB = { x: 483, y: 419 }, BLANK = { x: 636, y: 436, w: 82, h: 86 };          // the label bar and its blank (Figma px)
   const EQ_L = 557, EQ_R = 775, EQ_Y = 479;                                          // its two texts (" 5 बार " / " = 10"), by their middles
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G3 2 says them
@@ -6722,10 +6777,10 @@ const T3Z = (function(){
     const chip = el(bar, "span", "t3z-spk busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = SPK_SVG;
     /* the options, in the Figma's order (5 / 3 / 2) */
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t3z-opt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
+      const b = el(fr, "div", "t3z-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t3z-oin");
-      el(inn, "div", "ring"); el(inn, "div", "face");
+      el(inn, "div", "obf");
       const t = el(inn, "div", "txt"); t.textContent = o.label_hi || "";
       b._right = o.correct === true; b._inn = inn; b._txt = t;
       return b;
@@ -6737,8 +6792,8 @@ const T3Z = (function(){
       el(o._i, "span", "t3z-tagt").textContent = t; return o; };
     const twos = TWOS.map(p => tag(p, "two", rightOpt ? rightOpt._txt.textContent : ""));
     /* the reference's tapping hand (page 3's: nudge_hand_new.svg in an 86 x 108 box, its finger pressing on a 1.3 s beat with its
-       ripples and sparks). On an option it is placed as the reference places it - the option's middle less 48 px, its top 56 px above
-       the option's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
+       ripples and sparks). On an option (2026-12-28, the smaller buttons) it taps just right of the number, its box from the option's
+       middle + 14 px, so that the number is not hidden; its top as the reference has it, 56 px above the option's face's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
        press, 2 px above the stage's foot); on the blank (narrower than an option) its fingertip - the ripples' middle, 34.2 / 15.8 px
        into its box - taps the blank's middle (page 4's) */
     const hand = el(fr, "div", "t3z-hand"); hand.setAttribute("aria-hidden", "true");
@@ -6750,8 +6805,8 @@ const T3Z = (function(){
       const FRAME_H = 750, HAND_H = 108, PRESS = 2.2, EDGE = 2, TIP_X = 34.2, TIP_Y = 15.8;
       if(where === "blank"){ hand.style.left = (BLANK.x + BLANK.w / 2 - TIP_X).toFixed(2) + "px"; hand.style.top = (BLANK.y + BLANK.h / 2 - TIP_Y).toFixed(2) + "px"; }
       else if(rightOpt){ const cx = parseFloat(rightOpt.style.left) + OPT_W / 2;
-        hand.style.left = (cx - 48).toFixed(2) + "px";
-        hand.style.top = Math.min(OPT_Y + OPT_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px"; }
+        hand.style.left = (cx + 14).toFixed(2) + "px";
+        hand.style.top = Math.min(OPT_Y + FACE_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px"; }
       handOn = where; hand.classList.add("show");
     };
     const handOff = ()=>{ handOn = null; hand.classList.remove("show"); };
@@ -6795,12 +6850,12 @@ const T3Z = (function(){
     };
     /* the chosen number flies from its option into the blank (the deck: "move the selected number 2 into the blank"); once it is in,
        "5 बार 2 = 10" lights up (held - the page's answer) */
-    /* (Figma px: from the option's number - its line's middle, Figma's (cx + .5, 649) - to the blank's middle, where the label bar's
-       line sits too: the 2 lands on the line of "5 बार" and "= 10", 80px to its 60px) */
+    /* (from the option's number - its line's middle - to the blank's middle, where the label bar's line sits too: the 2
+       lands on the line of "5 बार" and "= 10", 66px to its 60px) */
     let flown = false;
     const flyIn = ()=>{
       if(flown || !alive() || !rightOpt) return; flown = true;
-      const ax = parseFloat(rightOpt.style.left) + OPT_W / 2 + 0.5, ay = TXT_Y;
+      const ax = parseFloat(rightOpt.style.left) + OPT_W / 2, ay = TXT_Y;
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
       blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3z-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
@@ -7077,7 +7132,7 @@ const T3Z_SFX = {
       "2 बार 8" - and the lesson moves on by itself (no आगे, as page 3);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the question's instruction (vo_t4_s02_ask)
       is said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a violet glow that suits
-      their lavender plates on the pink floor (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
+      their violet edges on the pink floor (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
       line again. After the 3rd wrong tap the hand stays on 2 × 8 and nothing more is said.
    While a line plays no option takes a tap. The speaker says the title's line again with its highlights, every time
    (user 2026-12-20). A highlight is page 3's: a glow and a slight pop, nothing else (no ring, no outline) - a warm white-gold glow.
@@ -7104,8 +7159,11 @@ const T4E = (function(){
      the trays (where it was before 8 + 8 went above them); as wide as its words with a margin round them ("2 बार 8" 168px, "2 × 8"
      119px, in the options' Baloo 2 Bold 60px) - its outer size */
   const RES = { cx: 666.5, y: 418, h: 75 }, RES_W = { times: 213, x: 165 };
-  const OPT_CX = [255.5, 666.5, 1077.5], OPT_Y = 587, OPT_W = 299, FACE_H = 111.429;   // the options (Figma 172-3978, 2026-12-20: 299 x 111.43 faces on 299 x 117 plates, by their middles)
-  const TXT_Y = 646;                                                                // ... their words' line, by its middle (Figma: at cx + .5)
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), by their middles: the row about as wide as the table, its middle one under the + of 8 + 8; y 608, midway
+     between the table's feet and the stage's foot */
+  const OPT_CX = [380.5, 666.5, 952.5], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
+  const TXT_Y = OPT_Y + 53;        // ... their words' line, by its middle (CSS .obt .txt)
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G4 2 (1) says
      them (कुल 2.81, अंडों 2.95, की 3.32, संख्या 3.43, पता 3.86, करने 4.11, के 4.42, लिए 4.52, सही 4.92, गुणा 5.39, चुनिए 5.64) */
   const DUR = { intro: 2.72, ask: 6.36, ask_again: 3.70, praise: 9.92, retry: 2.48, glow_hint: 7.72, show_right: 10.20 };
@@ -7215,18 +7273,18 @@ const T4E = (function(){
     const chip = el(bar, "span", "t4e-spk busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = SPK_SVG;
     /* the options, in the Figma's order (2 + 8 / 8 × 8 / 2 × 8) */
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t4e-opt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
+      const b = el(fr, "div", "t4e-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t4e-oin");
-      el(inn, "div", "back"); el(inn, "div", "face");
+      el(inn, "div", "obf");
       label(el(inn, "div", "txt"), o.label_hi);
       b._right = o.correct === true; b._label = o.label_hi || ""; b._k = i; b._inn = inn;
       return b;
     });
     const rightOpt = opts.find(o => o._right) || opts[0];
     /* the reference's tapping hand (page 3's: nudge_hand_new.svg in an 86 x 108 box, its finger pressing on a 1.3 s beat with its
-       ripples and sparks), on an option placed as the reference places it - the option's middle less 48 px, its top 56 px above the
-       option's face's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
+       ripples and sparks). On an option (2026-12-28, the smaller buttons) its fingertip is on the sum's sign (its box from the option's
+       middle less 36 px), so that no number is hidden; its top as the reference has it, 56 px above the option's face's bottom - raised only as far as the whole hand needs to stay on the stage (page 3's: its cuff, at the bottom of its
        press, 2 px above the stage's foot). Nudging towards the options it taps on each in turn: once on one, then (its finger up, at
        its beat's turn) it glides to the next - left to right and back */
     const hand = el(fr, "div", "t4e-hand"); hand.setAttribute("aria-hidden", "true");
@@ -7235,7 +7293,7 @@ const T4E = (function(){
     let handOn = null, roamK = 0, roamDir = 1;
     const handTo = k =>{
       const FRAME_H = 750, HAND_H = 108, PRESS = 2.2, EDGE = 2;
-      hand.style.left = (OPT_CX[k] - 48).toFixed(2) + "px";
+      hand.style.left = (OPT_CX[k] - 36).toFixed(2) + "px";
       hand.style.top = Math.min(OPT_Y + FACE_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px";
     };
     const handAt = where =>{
@@ -7301,11 +7359,11 @@ const T4E = (function(){
     /* 2 × 8 moves from its option to below the trays (the deck: "move the correct option 2 × 8 below the addition expression"): the box
        comes in (if it is not in yet) as wide as 2 × 8, or narrows to it as "2 बार 8" fades; 2 × 8 lands in it and it lights up (held -
        the page's answer) */
-    /* (Figma px: from the option's words - their line's middle, Figma's (cx + .5, 650) - to the box's middle) */
+    /* (from the option's words - their line's middle - to the box's middle) */
     let flown = false;
     const flyIn = ()=>{
       if(flown || !alive() || !rightOpt) return; flown = true;
-      const ax = OPT_CX[rightOpt._k] + 0.5, ay = TXT_Y, bx = RES.cx, by = RES.y + RES.h / 2;
+      const ax = OPT_CX[rightOpt._k], ay = TXT_Y, bx = RES.cx, by = RES.y + RES.h / 2;
       if(!res.classList.contains("in")) resIn(RES_W.x); else{ resi.style.width = RES_W.x + "px"; rt.classList.add("out"); }
       const f = el(fr, "div", "t4e-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
       label(el(f, "div", "t4e-flyi"), rightOpt._label);
@@ -7417,7 +7475,7 @@ const T4E = (function(){
     state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) sayTitle(); };
 
     /* ---- 12 s of complete stillness while the page waits (user 2026-12-20): the instruction is said again (the deck) and all the
-       options pulse with it - page 3's pulse, in a violet glow that suits their lavender plates on the pink floor - from its first
+       options pulse with it - page 3's pulse, in a violet glow that suits their violet edges on the pink floor - from its first
        word to its end, each then ending its beat (no hand). Once the hand is on the right answer (the 3rd wrong tap) nothing more is
        said ---- */
     const optPulse = optPulser(opts, o => o._inn);
@@ -7569,7 +7627,7 @@ SlideModules.T4_EGGS = T4E;
       tap it moves at once (no line, as the reference), taking the place of "3 बार 8" - and the lesson moves on by itself (no आगे);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the question's instruction (vo_t5a_s02_ask)
       is said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a sky-blue glow that suits
-      their navy plates on the orange floor (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
+      their blue edges on the orange floor (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
       line again. After the 3rd wrong tap the hand stays on 3 × 8 and nothing more is said.
    (The deck puts each 8 "below each mala" and 3 बार 8 / 3 × 8 "below the addition expression"; below the garlands there is room for
    one row only - 109 px down to the options - so each 8 sits in its garland's loop, the +s between the garlands, and the answer's box
@@ -7598,8 +7656,10 @@ const T5M = (function(){
      outer size), its middle under the middle 8's, halfway between the garlands and the options */
   const SUM_Y = 361, BOX8_CX = [338.5, 666.5, 994.5], PLUS_CX = [502.5, 830.5], BOX8 = [65, 63], PLUS = [46, 44];
   const RES = { cx: 666.5, y: 494.5, h: 75 }, RES_W = { times: 213, x: 165 };
-  const OPT_CX = [255.5, 666.5, 1077.5], OPT_Y = 587, OPT_W = 299, FACE_H = 111.429;   // the options (Figma 180-5, 2026-12-20: 299 x 111.43 faces on 299 x 117 plates, by their middles)
-  const TXT_Y = 643;                                                                // ... their words' line, by its middle (Figma: at cx + .5)
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), by their middles, each under its garland; y 608, in the middle of the wooden floor */
+  const OPT_CX = [338.5, 666.5, 994.5], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
+  const TXT_Y = OPT_Y + 53;        // ... their words' line, by its middle (CSS .obt .txt)
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G5 2 says them
      (कुल 3.07, फूलों 3.38, की 3.75, संख्या 3.85, पता 4.35, करने 4.63, के 4.95, लिए 5.15, सही 5.53, गुणा 6.08, चुनिए 6.42) */
   const DUR = { intro: 2.44, ask: 7.12, ask_again: 4.32, praise: 10.88, retry: 2.76, glow_hint: 6.76, show_right: 10.12 };
@@ -7671,10 +7731,10 @@ const T5M = (function(){
     const chip = el(bar, "span", "t5m-spk busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = SPK_SVG;
     /* the options, in the Figma's order (3 + 8 / 8 × 8 / 3 × 8) */
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t5m-opt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
+      const b = el(fr, "div", "t5m-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t5m-oin");
-      el(inn, "div", "back"); el(inn, "div", "face");
+      el(inn, "div", "obf");
       label(el(inn, "div", "txt"), o.label_hi);
       b._right = o.correct === true; b._label = o.label_hi || ""; b._k = i; b._inn = inn;
       return b;
@@ -7725,8 +7785,8 @@ const T5M = (function(){
     const rTimes = rPart(EQ.times_hi); rt.appendChild(document.createTextNode(" "));
     const rN = rPart(String(EQ.n));
     /* the reference's tapping hand (page 3's: nudge_hand_new.svg in an 86 x 108 box, its finger pressing on a 1.3 s beat with its
-       ripples and sparks), on an option placed as the reference places it - the option's middle less 48 px, its top 56 px above the
-       option's face's bottom - raised only as far as the whole hand needs to stay on the stage. Nudging towards the options it taps on
+       ripples and sparks). On an option (2026-12-28, the smaller buttons) its fingertip is on the sum's sign (its box from the option's
+       middle less 36 px), so that no number is hidden; its top as the reference has it, 56 px above the option's face's bottom - raised only as far as the whole hand needs to stay on the stage. Nudging towards the options it taps on
        each in turn: once on one, then (its finger up, at its beat's turn) it glides to the next - left to right and back (page 6's) */
     const hand = el(fr, "div", "t5m-hand"); hand.setAttribute("aria-hidden", "true");
     hand.innerHTML = '<div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
@@ -7734,7 +7794,7 @@ const T5M = (function(){
     let handOn = null, roamK = 0, roamDir = 1;
     const handTo = k =>{
       const FRAME_H = 750, HAND_H = 108, PRESS = 2.2, EDGE = 2;
-      hand.style.left = (OPT_CX[k] - 48).toFixed(2) + "px";
+      hand.style.left = (OPT_CX[k] - 36).toFixed(2) + "px";
       hand.style.top = Math.min(OPT_Y + FACE_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px";
     };
     const handAt = where =>{
@@ -7793,7 +7853,7 @@ const T5M = (function(){
     let flown = false;
     const flyIn = ()=>{
       if(flown || !alive() || !rightOpt) return; flown = true;
-      const ax = OPT_CX[rightOpt._k] + 0.5, ay = TXT_Y, bx = RES.cx, by = RES.y + RES.h / 2;
+      const ax = OPT_CX[rightOpt._k], ay = TXT_Y, bx = RES.cx, by = RES.y + RES.h / 2;
       if(!res.classList.contains("in")) resIn(RES_W.x); else{ resi.style.width = RES_W.x + "px"; rt.classList.add("out"); }
       const f = el(fr, "div", "t5m-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
       label(el(f, "div", "t5m-flyi"), rightOpt._label);
@@ -7907,7 +7967,7 @@ const T5M = (function(){
     state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) sayTitle(); };
 
     /* ---- 12 s of complete stillness while the page waits (user 2026-12-20): the instruction is said again (the deck) and all the
-       options pulse with it - page 3's pulse, in a sky-blue glow that suits their navy plates on the orange floor - from its first
+       options pulse with it - page 3's pulse, in a sky-blue glow that suits their blue edges on the orange floor - from its first
        word to its end, each then ending its beat (no hand). Once the hand is on the right answer (the 3rd wrong tap) nothing more is
        said ---- */
     const optPulse = optPulser(opts, o => o._inn);
@@ -8033,76 +8093,56 @@ const T5M = (function(){
 })();
 SlideModules.T5A_MALAS = T5M;
 /* ---------- [T5b students] page 8 (T5b): "कुल बच्चों की संख्या पता करने के लिए सही गुणा चुनिए।" - the question as the Figma frame
-   (user 2026-12-17: FLN-by-MJ-G3 189-2, read through the Figma connector - its own layers, pictures and numbers). No card: the frame
-   is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t5s, no scaling): the school ground
-   (t5b_ground.webp, Figma's "image 470" - the stage's backdrop, so the bands round the stage carry it on), the title bar (page 3's:
-   the reference's bird in the circle and its speaker, on Figma's band), the options 3 × 3 / 5 × 5 / 3 × 5, the children's shadows
-   (Figma's blurred ellipses, its own SVGs) and the fifteen children in three rows of five ("image 471" - "image 485": one boy picture
-   and one girl picture, each child its own box of it) - Figma's order.
-   The flow (the user's steps; the SME deck's page 9, Guided Practice G6, its Recommendations):
-   0. the ground, the children and the title bar without its words (it rises in as page 3's does); no options;
+   (user 2026-12-28: FLN-by-MJ-G3 602-593, in place of 189-2 of 2026-12-17; read through the Figma connector - its own layers, pictures
+   and numbers). No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t5s, no
+   scaling): the school and its ground with the two white lines (t5b_school.webp: Figma's "image 538" and its two "Object" lines at
+   their places, carried on past the frame - the stage's backdrop, and that of the bands round it), the title bar (page 3's: the
+   reference's bird in the circle and its speaker, on Figma's band), the rows' soft shadows, the three rows of five children, one
+   behind the other ("image 546" / "544" / "545", one picture) - Figma's order - and below them the options 3 × 3 / 5 × 5 / 3 × 5.
+   The flow (the user's steps; the SME deck's page 9, Guided Practice G6, its Recommendations). A row is one piece: it comes in whole
+   and lights up whole, never a child by himself (user 2026-12-28):
+   0. the ground and the title bar without its words (it rises in as page 3's does); the three rows step up to their places one after
+      another; no options;
    1. "यहाँ स्कूल में प्रार्थना के लिए बच्चे खड़े हैं।" (audio_G6): the three rows light up one by one on "बच्चे खड़े" (the deck:
       "three clearly distinguishable vertical rows");
-   2. "कुल बच्चों की संख्या पता करने के लिए सही गुणा चुनिए।" (audio_G6 2): the title comes in whole on its first word, and all the
-      children light up on "कुल बच्चों";
+   2. "कुल बच्चों की संख्या पता करने के लिए सही गुणा चुनिए।" (audio_G6 2): the title comes in whole on its first word, and the three
+      rows light up together on "कुल बच्चों";
    3. the options pop in one by one on the pops of the user's "options appear" sound (page 3's file: its first three, 120 ms apart);
    4. the answer, as page 3 answers (the reference's): a wrong tap - its wrong sound, one wiggle, the bird's try-again clip; 1st:
-      "हर पंक्ति में कितने बच्चे हैं?" (audio_G6 4); 2nd: "हर पंक्ति में बराबर बच्चे हैं। किसी एक पंक्ति में बच्चे गिनिए और देखिए,
-      ऐसे कितने समूह हैं।" (audio_G6 5) - the first row's five children one by one, front to back, on "बच्चे गिनिए", then the three rows
-      one by one on "ऐसे कितने समूह"; 3rd: "यहाँ 5 के 3 बराबर समूह हैं। यानी, 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।"
-      (audio_G6 6) - the rows one by one on "3 बराबर समूह" (user 2026-12-20: nothing is written out - no 5s, no +s, no "3 बार 5"); on
-      "3 गुणा 5" 3 × 3 and 5 × 5 switch off and the reference's hand taps on 3 × 5 (the bird's hint clip, kept). The right tap: it
-      goes green, the bird's celebrate clip, the reference's correct sound, confetti and its sound; before a 3rd wrong tap "शाबाश!
-      यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।" (audio_G6 3) - the rows one by one on
-      "3 बराबर समूह" (user 2026-12-20: nothing is written out and nothing moves - no 5s, no +s, no 3 × 5 moving in); after a 3rd wrong
-      tap no line (as the reference) - and the lesson moves on by itself (no आगे);
+      "हर पंक्ति में कितने बच्चे हैं?" (audio_G6 4) - the rows one by one on "हर पंक्ति में"; 2nd: "हर पंक्ति में बराबर बच्चे हैं। किसी
+      एक पंक्ति में बच्चे गिनिए और देखिए, ऐसे कितने समूह हैं।" (audio_G6 5) - the rows one by one on "हर पंक्ति में", then the first
+      row, held, on "एक पंक्ति में बच्चे गिनिए", then the rows one by one on "ऐसे कितने समूह"; 3rd: "यहाँ 5 के 3 बराबर समूह हैं। यानी,
+      5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।" (audio_G6 6) - the rows one by one on "3 बराबर समूह" (user 2026-12-20:
+      nothing is written out); on "3 गुणा 5" 3 × 3 and 5 × 5 switch off and the reference's hand taps on 3 × 5 (the bird's hint clip,
+      kept). The right tap: it goes green, the bird's celebrate clip, the reference's correct sound, confetti and its sound; before a
+      3rd wrong tap "शाबाश! यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।" (audio_G6 3) -
+      the rows one by one on "3 बराबर समूह" (nothing is written out and nothing moves); after a 3rd wrong tap no line (as the
+      reference) - and the lesson moves on by itself (no आगे);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the question's instruction (audio_G6 2) is
-      said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a sky-blue glow that suits
-      their navy plates on the sandy ground (user 2026-12-20: in place of the hand nudging the options); 12 s more of stillness, the
-      line again. After the 3rd wrong tap the hand stays on 3 × 5 and nothing more is said.
-   (Still in the page but out of sight since 2026-12-20 - the user's: the deck puts each 5 "below each row" and 3 बार 5 / 3 × 5 "below
-   the addition expression"; below the rows there is no room - the front children stand 7 - 29 px above the options - so 5 + 5 + 5
-   sits over the rows, in the sky, each 5 over its row's middle child, the +s halfway between, and the answer's box below it, over the
-   back children's heads.) While a line plays no option takes a tap. The speaker says the title's line again with its highlights,
-   every time (user 2026-12-20). A highlight is page 3's: a glow and a slight pop, nothing else (no ring, no outline) - a child pops
-   from its feet, which stay on the ground, in a warm white-gold glow. CSS [T5b students]. ---------- */
+      said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a glow of their own colour;
+      12 s more of stillness, the line again. After the 3rd wrong tap the hand stays on 3 × 5 and nothing more is said.
+   While a line plays no option takes a tap. The speaker says the title's line again with its highlights, every time (user
+   2026-12-20). A highlight is page 3's: a glow and a slight pop, nothing else (no ring, no outline) - a row pops from the soles of
+   the child in front, which stay on the ground, in a warm white-gold glow. CSS [T5b students]. ---------- */
 const T5S = (function(){
   const DIR = "assets/t5b/", REF = "assets/t3a/";
   const BIRD = { talk: REF + "ref_sw_head_talking.webp", tryagain: REF + "ref_sw_head_tryagain_anim.webp",
                  hint: REF + "ref_sw_head_hint_anim.webp", celebrate: REF + "ref_sw_head_celebrate_anim.webp" };
-  /* the children (Figma px - each its picture's box, the picture fitted as cover: Figma's "image" layer, its x, y, w, h), back to
-     front in Figma's order; the two pictures are the art's 887 x 1774 (t5b_boy.webp / t5b_girl.webp: exactly half, the same 1:2), and
-     in the art's px the middle of each one's soles - where a child pops from (its feet stay on the ground) */
-  const AW = 887, AH = 1774, FEET = { boy: [479, 1626], girl: [473, 1624] };
-  const KIDS = [[476, 928, 293, 53, 105, "boy"], [481, 1186, 280, 47, 95, "boy"], [477, 871, 301, 68, 137, "girl"],
-                [482, 1144, 290, 61, 123, "girl"], [478, 802, 305, 90, 179, "girl"], [483, 1084, 303, 88, 175, "girl"],
-                [475, 663, 297, 55, 109, "boy"], [474, 601, 301, 69, 137, "girl"], [471, 518, 301, 90, 179, "girl"],
-                [473, 426, 306, 110, 221, "boy"], [479, 720, 320, 110, 221, "boy"], [484, 1018, 325, 110, 221, "boy"],
-                [472, 320, 317, 132, 263, "boy"], [480, 614, 331, 132, 263, "boy"], [485, 934, 339, 132, 263, "boy"]];
-  /* the three rows (the deck's "vertical rows" - left, middle, right), each front to back */
-  const ROWS = [[472, 473, 471, 474, 475], [480, 479, 478, 477, 476], [485, 484, 483, 482, 481]];
-  /* their shadows (Figma's ellipses, before the children: each the ellipse's box; its SVG - the ellipse blurred, with 8 px round it
-     for the blur - drawn 8 px up and left of it at its own size) */
-  const SHADOWS = [["e3804", 352, 542], ["e3804", 646, 556], ["e3804", 965, 564], ["e3815", 1041, 514], ["e3816", 1103, 455],
-                   ["e3817", 1158, 395], ["e3817", 1193, 360], ["e3819", 1198, 361], ["e3805", 453, 494], ["e3805", 747, 508],
-                   ["e3805", 536, 453], ["e3805", 818, 455], ["e3807", 616, 416], ["e3807", 892, 416], ["e3807", 671, 388],
-                   ["e3807", 928, 380]];
-  /* 5 + 5 + 5 (the deck: "Reveal 5 below each row, followed by the addition symbols"): each 5 over its row's middle child, the +s
-     halfway between them, by their middles, in the sky under the title bar (page 7's boxes - white, 12px corners, a 2px edge outside
-     them - in this page's navy: 5s 65 x 63, +s 46 x 44); the box below them for "3 बार 5", then 3 × 5 (75px high with its edge; "3 बार
-     5" 213px, "3 × 5" 165px - its outer size), its middle under the middle 5's, clear of the back children's heads */
-  const SUM_Y = 175, BOX5_CX = [563, 847, 1128], PLUS_CX = [705, 987.5], BOX5 = [65, 63], PLUS = [46, 44];
-  const RES = { cx: 847, y: 217, h: 75 }, RES_W = { times: 213, x: 165 };
-  const OPT_CX = [255.5, 666.5, 1077.5], OPT_Y = 591, OPT_W = 299, FACE_H = 111.429;   // the options (Figma 189-2, 2026-12-20: 299 x 111.43 faces on 299 x 117 plates, by their middles)
-  const TXT_Y = 650;                                                                // ... their words' line, by its middle (Figma: at cx + .5)
+  /* the three rows (Figma px): one picture of five children, one behind the other, 257 x 416 at y 177 and x 250 / 536 / 826;
+     t5b_row.webp is that picture cut to the children - ROW its place in the 257 x 416 box; FEET the middle of the front child's soles,
+     where a row comes in and pops from. Behind each its soft shadow on the ground (Figma's bars, 20px blurred: x and width) */
+  const ROW_X = [250, 536, 826], ROW_Y = 177, ROW = { x: 88.048, y: 3.132, w: 80.903, h: 404.517 }, FEET = { x: 127.9, y: 402.5 };
+  const SHADES = [[354, 45], [642, 44], [929, 45]];
+  /* the options (user 2026-12-28: the answer buttons of page 12, G5, of mt03a03l03s03.vercel.app - a 216 x 104 face on its 8px lip,
+     CSS [option buttons]), by their middles, each under its row; y 608, midway between the children's shoes and the stage's foot */
+  const OPT_CX = [378.5, 666.5, 954.5], OPT_Y = 608, OPT_W = 216, FACE_H = 104;
   /* the lines (s): their lengths (a clip that cannot play keeps its cues on the clock), and the title's words as audio_G6 2 says them
      (कुल 0.26, बच्चों 0.49, की 0.90, संख्या 1.01, पता 1.51, करने 1.79, के 2.14, लिए 2.25, सही 2.83, गुणा 3.25, चुनिए 3.62) */
   const DUR = { intro: 3.48, ask: 4.36, ask_again: 4.36, praise: 10.28, retry: 2.60, glow_hint: 7.20, show_right: 9.24 };
   const WORDS = [0.26, 0.49, 0.90, 1.01, 1.51, 1.79, 2.14, 2.25, 2.83, 3.25, 3.62];
   const POPS = [8, 128, 248];      // the options sound: its first three pops (ms into it) - one option on each (page 3's)
-  const BAR_IN_MS = 0, INTRO_AT_MS = 900, GAP_MS = 450, OPTS_AFTER_MS = 400, OPEN_AFTER_MS = 300;
+  const BAR_IN_MS = 0, ROWS_AT_MS = 380, ROW_GAP_MS = 150, INTRO_AT_MS = 900, GAP_MS = 450, OPTS_AFTER_MS = 400, OPEN_AFTER_MS = 300;
   const WRONG_LOCK_MS = 750, WG_MS = 640, WG_REL_MS = 260, PRAISE_MS = 900, DONE_MS = 1200;   // the reference's own (page 3's)
-  const FLY_MS = 640;              // 3 × 5's way from its option to below 5 + 5 + 5
   const artSrc = p => (Assets.blob(p) && Assets.url(p)) || p;
   /* the speaker (the reference's chip - page 3's, its ids its own) */
   const SPK_SVG = '<svg viewBox="0 0 62 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g filter="url(#t5sChipShadow)"><rect x="8" y="4" width="46" height="44" rx="22" fill="url(#t5sChipGrad)"/><rect x="6" y="2" width="50" height="48" rx="24" stroke="white" stroke-width="4"/><path d="M29.8466 19.0574C29.8804 19.0524 29.9145 19.0496 29.9487 19.0488C30.6094 19.0317 31.0021 19.5124 31.0015 20.1414C31.0008 20.9661 31.0003 21.7911 31.0005 22.6158L31.001 27.7212L31.0009 30.5591C31.0009 31.0364 31.0122 31.5472 30.9863 32.0228C30.9662 32.2709 30.902 32.4608 30.7251 32.643C30.3831 32.9952 29.8337 33.0842 29.4386 32.7671C29.0784 32.4781 28.7473 32.1159 28.4181 31.7862L26.4414 29.8087C26.1771 29.5426 25.9071 29.2636 25.6339 29.0081C25.0227 28.9649 24.3645 29.017 23.7487 28.9979C23.445 28.9885 23.1625 29.0211 22.8589 28.9606C22.3751 28.8616 22.0618 28.4823 22.0642 27.9824C22.0706 26.5937 22.0287 25.1949 22.0828 23.8081C22.0884 23.6626 22.2302 23.4334 22.3309 23.3252C22.454 23.1907 22.6146 23.0963 22.792 23.0543C23.0567 22.9904 23.5328 23.016 23.8224 23.0128C24.4143 23.0063 25.0171 23.0277 25.609 23.0073C25.6794 22.9529 25.8505 22.7743 25.919 22.706L26.5305 22.0945L28.5396 20.0838C28.9157 19.7059 29.3217 19.1749 29.8466 19.0574Z" fill="white"/><path class="wv wv2" d="M36.2367 18.6905C36.8783 18.6449 37.3041 19.231 37.6725 19.6829C38.7675 21.0046 39.4982 22.5894 39.7923 24.2804C40.2503 26.8763 39.6548 29.5478 38.1378 31.7035C37.8393 32.1274 37.508 32.5324 37.149 32.9063C36.9404 33.1236 36.7646 33.2558 36.4622 33.3081C36.2013 33.3412 35.9378 33.2717 35.7272 33.1144C35.5185 32.9615 35.3816 32.7298 35.3483 32.4733C35.2786 31.9235 35.5696 31.6821 35.8914 31.3297C36.0448 31.1639 36.1901 30.9908 36.3269 30.811C38.3669 28.136 38.4986 24.4654 36.6555 21.6511C36.4826 21.3899 36.2966 21.1376 36.0984 20.8951C35.8252 20.5652 35.3947 20.2691 35.3472 19.8184C35.2845 19.2225 35.6439 18.768 36.2367 18.6905Z" fill="white"/><path class="wv wv1" d="M33.3868 21.5044C33.9769 21.4549 34.2563 21.7845 34.5981 22.1981C35.1982 22.924 35.6149 23.7691 35.8211 24.6886C36.171 26.2384 35.8867 27.8637 35.0314 29.2026C34.7421 29.6568 34.2333 30.3745 33.6937 30.4946C33.1633 30.5437 32.6759 30.2927 32.5495 29.7376C32.3921 29.0462 32.9849 28.6956 33.3274 28.1763C34.2088 26.833 34.1932 25.0908 33.288 23.7635C33.0747 23.4522 32.6159 23.0564 32.5518 22.7133C32.4377 22.1027 32.7745 21.619 33.3868 21.5044Z" fill="white"/></g><defs><filter id="t5sChipShadow" x="0" y="0" width="62" height="60" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="4"/><feGaussianBlur stdDeviation="2"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><linearGradient id="t5sChipGrad" x1="8" y1="26" x2="54" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#1987FC"/><stop offset="1" stop-color="#1565F4"/></linearGradient></defs></svg>';
@@ -8121,13 +8161,12 @@ const T5S = (function(){
     return (BUFP[id] = (location.protocol === "file:" ? Promise.reject() : fetch(Assets.url(voPath(id))).then(r =>{ if(!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); }).then(dec))
       .catch(own).then(b =>{ BUF[id] = b; }, ()=>{ BUF[id] = false; }));
   }
-  /* an option's words as Figma sets them: the numbers at 60px, a × as Figma's X at 50px (as its 5 X 5 and 3 X 5 - its 3 X 3 has its
-     X at 60px, the one odd one out: all three alike here) */
-  function label(p, t, plainX){
+  /* an option's words: a × as Figma's X, a little smaller than the numbers */
+  function label(p, t){
     String(t || "").split(" ").filter(Boolean).forEach((w, i)=>{
       if(i) p.appendChild(document.createTextNode(" "));
       const s = document.createElement("span");
-      if(w === "×" || w === "x" || w === "X"){ if(plainX) s.textContent = "x"; else { s.className = "op"; s.textContent = "X"; } } else s.textContent = w;
+      if(w === "×" || w === "x" || w === "X"){ s.className = "op"; s.textContent = "X"; } else s.textContent = w;
       p.appendChild(s);
     });
   }
@@ -8147,8 +8186,7 @@ const T5S = (function(){
     const px = v => v.toFixed(3) + "px";
     const restart = (e, c)=>{ if(!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
 
-    /* ---- the scene, back to front (Figma's order): the title bar, the options, the children's shadows, the children; then
-       5 + 5 + 5 and the box below them ---- */
+    /* ---- the scene, back to front (Figma's order): the title bar, the rows' shadows, the rows; then the options ---- */
     /* the title bar: the band, its words (each its own span, all in together), the bird in the circle and the speaker */
     const bar = el(fr, "div", "t5s-bar");
     el(bar, "div", "t5s-msh");                                 // (Figma's one shadow under the band and the circle together: the circle's under the band)
@@ -8163,52 +8201,30 @@ const T5S = (function(){
     const titleIn = ()=>{ if(titled || !alive()) return; titled = true; words.forEach(w => w.classList.add("in")); sfxTextIn(); };
     const circle = el(bar, "div", "t5s-mascot"), bird = pic(circle, BIRD.talk, "t5s-bird"); bird.alt = "Swiftee";
     const chip = el(bar, "span", "t5s-spk busy"); chip.setAttribute("role", "button"); chip.setAttribute("aria-label", "फिर से सुनिए"); chip.innerHTML = SPK_SVG;
+    /* the rows: each its shadow and its one picture - in it what comes in (.t5s-rin), and in that what lights up (.t5s-rlift), both
+       from the front child's soles. They take no taps */
+    const shades = SHADES.map(s => el(fr, "i", "t5s-sh", "left:" + s[0] + "px;width:" + s[1] + "px"));
+    const rows = ROW_X.map((x, i)=>{
+      const r = el(fr, "div", "t5s-row r" + i, "left:" + px(x + ROW.x) + ";top:" + px(ROW_Y + ROW.y) + ";width:" + px(ROW.w) + ";height:" + px(ROW.h) +
+        ";--feet:" + px(FEET.x - ROW.x) + " " + px(FEET.y - ROW.y));
+      r._lift = el(el(r, "div", "t5s-rin"), "div", "t5s-rlift");
+      pic(r._lift, DIR + "t5b_row.webp", "t5s-rimg");
+      return r;
+    });
     /* the options, in the Figma's order (3 × 3 / 5 × 5 / 3 × 5) */
     const opts = (d.options || []).slice(0, 3).map((o, i)=>{
-      const b = el(fr, "div", "t5s-opt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
+      const b = el(fr, "div", "t5s-opt obt p" + i, "left:" + (OPT_CX[i] - OPT_W / 2) + "px");
       b.setAttribute("role", "button"); b.setAttribute("aria-label", o.label_hi || ""); b.dataset.k = String(i);
       const inn = el(b, "div", "t5s-oin");
-      el(inn, "div", "back"); el(inn, "div", "face");
-      label(el(inn, "div", "txt"), o.label_hi, o.x_plain === true);   // (Figma 189-2, 2026-12-20: its "3 x 3" - a lower-case x at 60px)
+      el(inn, "div", "obf");
+      label(el(inn, "div", "txt"), o.label_hi);
       b._right = o.correct === true; b._label = o.label_hi || ""; b._k = i; b._inn = inn;
       return b;
     });
     const rightOpt = opts.find(o => o._right) || opts[0];
-    /* the shadows: each SVG at its own size (its width and height), 8 px up and left of its ellipse */
-    SHADOWS.forEach(s => pic(fr, DIR + "t5b_shadow_" + s[0] + ".svg", "t5s-sh", "left:" + (s[1] - 8) + "px;top:" + (s[2] - 8) + "px"));
-    /* the children: each its box, its picture fitted as cover (as Figma fits it); in it what lights up (.t5s-klift), from the middle
-       of its soles. They take no taps (the front ones' boxes reach over the options' tops) */
-    const kid = {};
-    KIDS.forEach(K =>{
-      const [id, x, y, w, h, who] = K;
-      const k = Math.max(w / AW, h / AH), ox = (w - AW * k) / 2, oy = (h - AH * k) / 2, F = FEET[who];
-      const b = el(fr, "div", "t5s-kid k" + id + " " + who, "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px");
-      const lift = el(b, "div", "t5s-klift"); lift.style.transformOrigin = px(ox + F[0] * k) + " " + px(oy + F[1] * k);
-      pic(lift, DIR + "t5b_" + who + ".webp", "t5s-kimg");
-      kid[id] = lift;
-    });
-    /* 5 + 5 + 5 (hidden until their words): each box pops in by itself, its face (._i) lights up (user 2026-12-20: no longer
-       shown - nothing is written out on this page; these, "3 बार 5" below them and 3 × 5 moving in stay out of sight) */
-    const EQ = d.equation || { groups: 3, times_hi: "बार", n: 5 };
-    const sum = (cx, wh, cls, t)=>{
-      const o = el(fr, "div", "t5s-box " + cls, "left:" + (cx - wh[0] / 2) + "px;top:" + (SUM_Y - wh[1] / 2) + "px;width:" + wh[0] + "px;height:" + wh[1] + "px");
-      o._i = el(o, "div", "t5s-boxi");
-      const s = el(o._i, "span", "t5s-bt", "left:" + (wh[0] / 2) + "px;top:" + (wh[1] / 2) + "px"); s.textContent = t;   // (its edge is outside the box, as page 7's)
-      return o;
-    };
-    const box5 = BOX5_CX.map((cx, i)=> sum(cx, BOX5, "n n" + i, String(EQ.n)));
-    const plus = PLUS_CX.map((cx, i)=> sum(cx, PLUS, "plus s" + i, "+"));
-    /* the box below 5 + 5 + 5: "3 बार 5" (after the 3rd wrong tap, its parts with their words), then 3 × 5 (the right answer moved into it) */
-    const res = el(fr, "div", "t5s-res", "left:" + RES.cx + "px;top:" + RES.y + "px");   // (by its middle: the box is centred on it)
-    res.setAttribute("aria-label", EQ.groups + " " + EQ.times_hi + " " + EQ.n);
-    const resi = el(res, "div", "t5s-resi", "width:" + RES_W.times + "px"), rt = el(resi, "div", "t5s-rt");
-    const rPart = t =>{ const s = el(rt, "span", "t5s-rw"); s.textContent = t; return s; };
-    const rThree = rPart(String(EQ.groups)); rt.appendChild(document.createTextNode(" "));
-    const rTimes = rPart(EQ.times_hi); rt.appendChild(document.createTextNode(" "));
-    const rN = rPart(String(EQ.n));
     /* the reference's tapping hand (page 3's: nudge_hand_new.svg in an 86 x 108 box, its finger pressing on a 1.3 s beat with its
-       ripples and sparks), on an option placed as the reference places it - the option's middle less 48 px, its top 56 px above the
-       option's face's bottom - raised only as far as the whole hand needs to stay on the stage. Nudging towards the options it taps on
+       ripples and sparks). On an option (2026-12-28, the smaller buttons) its fingertip is on the sum's sign (its box from the option's
+       middle less 36 px), so that no number is hidden; its top as the reference has it, 56 px above the option's face's bottom - raised only as far as the whole hand needs to stay on the stage. Nudging towards the options it taps on
        each in turn: once on one, then (its finger up, at its beat's turn) it glides to the next - left to right and back (page 6's) */
     const hand = el(fr, "div", "t5s-hand"); hand.setAttribute("aria-hidden", "true");
     hand.innerHTML = '<div class="qh"><span class="nh-tapfx"><i class="fx-ro"></i><i class="fx-ri"></i><i class="fx-sp"></i></span>' +
@@ -8216,7 +8232,7 @@ const T5S = (function(){
     let handOn = null, roamK = 0, roamDir = 1;
     const handTo = k =>{
       const FRAME_H = 750, HAND_H = 108, PRESS = 2.2, EDGE = 2;
-      hand.style.left = (OPT_CX[k] - 48).toFixed(2) + "px";
+      hand.style.left = (OPT_CX[k] - 36).toFixed(2) + "px";
       hand.style.top = Math.min(OPT_Y + FACE_H - 56, FRAME_H - (HAND_H + PRESS + EDGE)).toFixed(2) + "px";
     };
     const handAt = where =>{
@@ -8253,36 +8269,9 @@ const T5S = (function(){
     /* ---- the highlights: a glow and a slight pop (.ph), let go (.rel) - page 3's ---- */
     const lit = (e, on)=>{ if(!e) return; if(on === false){ if(e.classList.contains("ph") && !e.classList.contains("rel")) e.classList.add("rel"); return; }
       e.classList.remove("rel"); restart(e, "ph"); };
-    const kidLit = (id, on)=> lit(kid[id], on);
-    const rowLit = (r, on)=> ROWS[r].forEach(id => kidLit(id, on));
-    const allKids = on => KIDS.forEach(K => kidLit(K[0], on));
-    const sums = ()=> [box5[0], plus[0], box5[1], plus[1], box5[2]];
-    const sumLit = (o, on)=> lit(o && o._i, on);
-    const letGo = ()=>{ allKids(false); sums().forEach(o => sumLit(o, false)); };
-    /* 5 + 5 + 5 and "3 बार 5": in once (a line said again never makes them pop again - it lights a 5 that is in already) */
-    const showIn = list => list.forEach(e =>{ if(e && !e.classList.contains("in")) e.classList.add("in"); });
-    const sumOn = o =>{ if(!o) return; if(o.classList.contains("in")) sumLit(o); else o.classList.add("in"); };
-    const groupOn = i =>{ rowLit(i); sumOn(box5[i]); };    // a row lit, its 5 in (or lit)
-    // (the box takes its width before it comes in - never a narrowing as it pops)
-    const resIn = w =>{ if(res.classList.contains("in")) return; resi.style.width = w + "px"; void resi.offsetWidth; res.classList.add("in"); };
-    const resPart = s =>{ if(flown) return; resIn(RES_W.times); showIn([s]); };
-    /* 3 × 5 moves from its option to below 5 + 5 + 5 (the deck: "move the correct option 3 × 5 below the addition expression"): the
-       box comes in (if it is not in yet) as wide as 3 × 5, or narrows to it as "3 बार 5" fades; 3 × 5 lands in it and it lights up
-       (held - the page's answer). (Figma px: from the option's words - their line's middle, Figma's (cx + .5, 650) - to the box's middle) */
-    let flown = false;
-    const flyIn = ()=>{
-      if(flown || !alive() || !rightOpt) return; flown = true;
-      const ax = OPT_CX[rightOpt._k] + 0.5, ay = TXT_Y, bx = RES.cx, by = RES.y + RES.h / 2;
-      if(!res.classList.contains("in")) resIn(RES_W.x); else{ resi.style.width = RES_W.x + "px"; rt.classList.add("out"); }
-      const f = el(fr, "div", "t5s-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
-      label(el(f, "div", "t5s-flyi"), rightOpt._label);
-      restart(f, "go");
-      later(FLY_MS, ()=>{
-        rt.textContent = ""; rt.classList.remove("out"); label(rt, rightOpt._label); restart(rt, "filled"); f.remove();
-        res.setAttribute("aria-label", rightOpt._label);
-        later(120, ()=> lit(resi));
-      });
-    };
+    const rowLit = (i, on)=> lit(rows[i]._lift, on);
+    const allRows = on => rows.forEach((r, i)=> rowLit(i, on));
+    const letGo = ()=> allRows(false);
 
     /* ---- the short sound (the options' pops): a hit hitAt ms into its clip, heard inMs from now - on the WebAudio clock when it can (on
        the frame), else an element (page 3's) ---- */
@@ -8341,24 +8330,27 @@ const T5S = (function(){
     // audio_G6: "यहाँ स्कूल में प्रार्थना के लिए बच्चे खड़े हैं।" - बच्चे 2.27, (ब)च्चे 2.51, खड़े 2.75: the rows one by one (to the
     // line's end, 3.48)
     const CUE_INTRO = [[2.27, ()=> rowLit(0)], [2.51, ()=> rowLit(1)], [2.75, ()=> rowLit(2)]];
-    // audio_G6 2: "कुल बच्चों की संख्या ..." - बच्चों 0.49 ("कुल बच्चों"): all the children (let go on "पता", 1.51)
-    const CUE_ASK = [[0.49, ()=> allKids()], [1.51, ()=> allKids(false)]];
+    // audio_G6 2: "कुल बच्चों की संख्या ..." - बच्चों 0.49 ("कुल बच्चों"): the three rows together (let go on "पता", 1.51)
+    const CUE_ASK = [[0.49, ()=> allRows()], [1.51, letGo]];
     const CUE_WORDS = [[WORDS[0], titleIn]];   // (user 2026-12-20: the whole title at once, on its first word)
-    // audio_G6 5: "हर पंक्ति में बराबर बच्चे हैं। किसी एक पंक्ति में बच्चे गिनिए और देखिए, ऐसे कितने समूह हैं।" - बच्चे 3.85 ("बच्चे
-    // गिनिए"): the first row's five children one by one, front to back, 0.2 s apart (let go 5.15, after "और"); ऐसे 5.64, कितने 5.99,
-    // समूह 6.35: the three rows one by one (to the line's end)
-    const CUE_HINT = ROWS[0].map((id, k)=> [3.85 + k * 0.2, ()=> kidLit(id)]).concat([[5.15, ()=> rowLit(0, false)],
-                      [5.64, ()=> rowLit(0)], [5.99, ()=> rowLit(1)], [6.35, ()=> rowLit(2)]]);
+    // audio_G6 4: "हर पंक्ति में कितने बच्चे हैं?" - हर 0.31, पंक्ति 0.67, में 1.00: the rows one by one (let go 2.25, after "हैं")
+    const CUE_RETRY = [[0.31, ()=> rowLit(0)], [0.67, ()=> rowLit(1)], [1.00, ()=> rowLit(2)], [2.25, letGo]];
+    // audio_G6 5: "हर पंक्ति में बराबर बच्चे हैं। किसी एक पंक्ति में बच्चे गिनिए और देखिए, ऐसे कितने समूह हैं।" - हर 0.40, पंक्ति 0.75, में
+    // 1.05: the rows one by one (let go 2.20, after "हैं"); एक 3.06 ("एक पंक्ति में बच्चे गिनिए"): the first row, whole, held (let go
+    // 4.79, on "और"); ऐसे 5.64, कितने 5.99, समूह 6.35: the rows one by one (to the line's end)
+    const CUE_HINT = [[0.40, ()=> rowLit(0)], [0.75, ()=> rowLit(1)], [1.05, ()=> rowLit(2)], [2.20, letGo],
+                      [3.06, ()=> rowLit(0)], [4.79, ()=> rowLit(0, false)],
+                      [5.64, ()=> rowLit(0)], [5.99, ()=> rowLit(1)], [6.35, ()=> rowLit(2)]];
     // audio_G6 6: "यहाँ 5 के 3 बराबर समूह हैं। यानी, 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।" - तीन 1.61, बराबर 1.89 / 2.14:
     // the rows one by one (let go 3.00) - nothing is written out (user 2026-12-20: no 5 + 5 + 5, no "3 बार 5"); "3 गुणा 5" from
     // 7.36: 3 × 3 and 5 × 5 switch off, the hand on 3 × 5 (7.49)
-    const CUE_SHOW = [[1.61, ()=> rowLit(0)], [1.89, ()=> rowLit(1)], [2.14, ()=> rowLit(2)], [3.00, ()=> allKids(false)],
+    const CUE_SHOW = [[1.61, ()=> rowLit(0)], [1.89, ()=> rowLit(1)], [2.14, ()=> rowLit(2)], [3.00, ()=> letGo()],
                       [7.36, ()=>{ opts.forEach(o =>{ if(!o._right) o.classList.add("off"); }); }],
                       [7.49, ()=>{ if(!solved) handAt("right"); }]];
     // audio_G6 3: "शाबाश! यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे। इसे गुणा में 3 गुणा 5 लिखेंगे।" - तीन 2.71, बराबर
     // 3.01 / 3.24: the rows one by one (let go 4.10) - nothing is written out and nothing moves (user 2026-12-20: no 5 + 5 + 5, no
     // 3 × 5 moving in)
-    const CUE_PRAISE = [[2.71, ()=> rowLit(0)], [3.01, ()=> rowLit(1)], [3.24, ()=> rowLit(2)], [4.10, ()=> allKids(false)]];
+    const CUE_PRAISE = [[2.71, ()=> rowLit(0)], [3.01, ()=> rowLit(1)], [3.24, ()=> rowLit(2)], [4.10, ()=> letGo()]];
     /* the title's line - audio_G6 2, the line the title comes in with - with its highlights */
     const sayTitle = ()=>{ letGo(); return line("ask", CUE_ASK).then(done =>{
       if(done) later(300, ()=>{ if(!solved) letGo(); }); return done; }); };
@@ -8375,7 +8367,7 @@ const T5S = (function(){
     state.replayAudio = ()=>{ if(!busy && !solved && qOpen && !qLock && !isPlaying) sayTitle(); };
 
     /* ---- 12 s of complete stillness while the page waits (user 2026-12-20): the instruction is said again (the deck) and all the
-       options pulse with it - page 3's pulse, in a sky-blue glow that suits their navy plates on the sandy ground - from its first
+       options pulse with it - page 3's pulse, in a glow of their own colour - from its first
        word to its end, each then ending its beat (no hand). Once the hand is on the right answer (the 3rd wrong tap) nothing more is
        said ---- */
     const optPulse = optPulser(opts, o => o._inn);
@@ -8397,9 +8389,11 @@ const T5S = (function(){
       later(200, tick);
     })();
 
-    /* ---- 0. the scene comes in: the title bar rises in (no words yet); the ground and the children are there already ---- */
+    /* ---- 0. the scene comes in: the title bar rises in (no words yet), and the rows step up to their places on the ground, one after
+       another (each whole, its shadow with it) ---- */
     const enter = ()=>{
       later(BAR_IN_MS, ()=> fr.classList.add("bar-in"));
+      rows.forEach((r, i)=> later(ROWS_AT_MS + i * ROW_GAP_MS, ()=>{ r.classList.add("in"); shades[i].classList.add("in"); }));
       later(INTRO_AT_MS, intro);
     };
     /* 1. + 2. the two lines (the second brings the title's words); then the options */
@@ -8446,7 +8440,7 @@ const T5S = (function(){
       later(WRONG_LOCK_MS, ()=>{
         if(solved) return;
         qLock = false; chip.classList.toggle("busy", busy);
-        if(w === 1){ level = 1; state.scaffoldLevel = Math.max(state.scaffoldLevel, 1); line("retry", []).then(done =>{ if(done) setBird("talk"); }); }
+        if(w === 1){ level = 1; state.scaffoldLevel = Math.max(state.scaffoldLevel, 1); line("retry", CUE_RETRY).then(done =>{ if(done) setBird("talk"); }); }
         else if(w === 2){ level = 2; state.scaffoldLevel = Math.max(state.scaffoldLevel, 2);
           GameBus.emit("hint_shown", { slide_id: slide.id, manual: false });
           line("glow_hint", CUE_HINT).then(done =>{ if(!done) return; setBird("talk"); later(500, ()=>{ if(!solved) letGo(); }); }); }
@@ -10019,8 +10013,8 @@ const G2M = (function(){
 SlideModules.G2_MATCH = G2M;
 
 /* ---------- [G3 rocket] PAGES 12 - 18 (G3, G3_2 ... G3_7) = the rocket game, one scene (user 2026-12-28, Figma section 672-2 of
-   FLN-by-MJ-G3: 672-1495, 672-30, 672-396, 672-3333, 624-2076, 624-2256, 673-4440, 672-579, 672-762, 672-945, 672-1128, 672-1311,
-   682-6302). A new machine; its flow, its voices and its sounds as page 12 had them (user 2026-12-19). Seven pages - a rocket each: red,
+   FLN-by-MJ-G3: 672-1495, 672-30, 672-396, 624-2256, 673-4440, 672-579, 672-762, 672-945, 672-1128, 672-1311, 682-6302; the launch
+   site and the rocket on it: 695-6699, 695-6882, 695-7065, 695-6519, user 2026-12-28). A new machine; its flow, its voices and its sounds as page 12 had them (user 2026-12-19). Seven pages - a rocket each: red,
    blue, green, yellow, purple, copper, then the finale - in ONE scene that is never taken down between them, so no page turn is seen
    (G3R.keep, the engine's mountSlide / clearHost): each page is still its own question (its attempts, its record, its place in the
    dev menu; opened from there it starts at its own rocket).
@@ -10034,12 +10028,12 @@ SlideModules.G2_MATCH = G2M;
    ladder - 1st "फिर से कोशिश कीजिए।"; 2nd the hint, the trays lit; 3rd the working, the others off, the right one lit and the hand on
    it. 12 s of stillness: the question again, the options pulsing. Right: pressed in green, the correct sound, the confetti, the praise;
    the batteries' power runs along the cables into the rocket on the charge sound's notes and the rocket lights up.
-   THE LAUNCH. The camera looks up from the machine to the window (672-3333), goes in until the view is the whole screen (624-2076), the
+   THE LAUNCH. The camera looks up from the machine to the window (695-6699), goes in until the view is the whole screen (695-6519), the
    tower's arms swing away, and the rocket is off at once: flame, smoke, shake, the ground falling away, the clouds streaming past
    (624-2256); the camera comes back out of the window (673-3877 ... 673-4440), the rocket leaves over its top, and the camera comes
    down to the machine, where the next rocket is already coming up.
    THE FINALE (682-6302). After the copper one the sky darkens to space; the other five come up beside it; the camera pulls back: the six
-   fly in the window, the bird dances in front of it, confetti over the whole screen.
+   fly in the window, the bird dances in front of it, confetti over the whole screen, and vo_g3_s26 ("वाह दोस्त ...") is said over it.
    Nothing is cut at 16:9: the room, the machine and the flight draw past the stage's edges (.g3r-stage's overflow is visible), the room
    with its mirror image round it, so a tablet's bands and a long phone's sides are the same place. A highlight is a glow and a slight
    pop, nothing else. Sounds: the user's "Rocket Game Sound effects", cut and levelled (assets/g3/sfx_g3_*), and one small fanfare made
@@ -10119,8 +10113,8 @@ const G3R_SETS = {
 };
 const G3R = (function(){
   const D = "assets/g3/", W = n => D + n + ".webp";
-  const IMG = { tall: W("g3_room_tall"), roomA: W("g3_room_a"), roomB: W("g3_room_b"), frame: W("g3_frame"), view: W("g3_view"),
-    cloudA: W("g3_cloud_a"), cloudB: W("g3_cloud_b"), arm1: W("g3_arm1"), arm2: W("g3_arm2"), space: W("g3_space2"),
+  const IMG = { tall: W("g3_room_tall"), roomA: W("g3_room_a"), roomB: W("g3_room_b"), frame: W("g3_frame"), site: W("g3_site"),
+    cloudA: W("g3_cloud_a"), cloudB: W("g3_cloud_b"), arm1: W("g3_site_arm1"), arm2: W("g3_site_arm2"), space: W("g3_space2"),
     desk: W("g3_desk"), stick: W("g3_stick"), knob: W("g3_slide"), point: W("g3_point"), cap: W("g3_cap"), title: W("g3_title"),
     pill: W("g3_pill"), pillOk: W("g3_pill_ok"), bird: W("g3_bird"), dance: W("g3_dance"), hand: "assets/nudge_hand_new.svg" };
   /* the sounds (the user's "Rocket Game Sound effects", cut and levelled - the ms in the comments are into each file) */
@@ -10146,11 +10140,11 @@ const G3R = (function(){
   const TXT = unZ([416.46, 246.44, 496.07, 131.55]), MX = 431.7, MY = 250, BIG = [MX - 100, 98, 200, 300];    // the title; the middle; the rocket as it is scanned
 
   /* the rockets. six: among the six (672-30, in the order they come up: SIX); home: at its question (red's lies under its set, the others
-     over theirs); pad: on the launch pad in the window (672-3333) and over the whole screen (624-2076), sh: its shadow there; sky:
-     624-2256; fin: 682-6302; fl: its flame, in its picture's own 1024 x 1536 */
-  const PADS = [[553, 151, 160, 240], [539, 155, 174, 262]], SKY = [545, 126, 243, 364.5];
+     over theirs); pad: on the launch pad in the window (695-6699) and over the whole screen (695-6519) - Figma has red's: the others, each
+     its own size, stand where it does (their middle and their feet on its); sky: 624-2256; fin: 682-6302; fl: its flame, in its picture's own 1024 x 1536 */
+  const PADS = [[553, 211.5, 160, 240], [542, 232.5, 174, 262]], SKY = [545, 126, 243, 364.5];
   const RK = {
-    red:    { six: [436, 136, 119, 178], home: [607, 103, 120, 180], pad: [[564, 168, 156, 234], [529, 121, 204, 306]], sky: [547.5, 119.2, 237, 355], fin: [235.7, 174, 134.8, 201.6], fl: [348, 1388, 320, 609] },
+    red:    { six: [436, 136, 119, 178], home: [607, 103, 120, 180], pad: [[555, 219, 156, 234], [527, 191, 204, 306]], sky: [547.5, 119.2, 237, 355], fin: [235.7, 174, 134.8, 201.6], fl: [348, 1388, 320, 609] },
     blue:   { six: [610, 350, 114, 171], home: [597, 116, 141, 211], pad: PADS, sky: [543.5, 131.1, 246, 365], fin: [376.4, 177.6, 126.7, 188], fl: [355, 1435, 310, 333] },
     green:  { six: [611, 136, 113, 170], home: [602, 109, 129, 194], pad: PADS, sky: SKY, fin: [527.2, 179.6, 124.4, 185.7], fl: [369, 1426, 284, 508] },
     yellow: { six: [438, 350, 114, 171], home: [602, 126, 130, 195], pad: PADS, sky: SKY, fin: [672.2, 184.2, 121.9, 179.5], fl: [369, 1484, 275, 471] },
@@ -10168,7 +10162,7 @@ const G3R = (function(){
     yellow: { ask: [.52, 1.24, 1.55, 2.48, 3.42, 5.24, 5.84, 7.12, 8.08], ok: [2.14, 3.31], hint: [.52, 1.37, 3.67, 4.28, 4.75], show: [1.73, 5.53, 8.17, 11.10, 12.43], d: [8.44, 3.64, 5.04, 12.80] },
     purple: { ask: [.48, 1.28, 1.58, 2.59, 3.41, 5.18, 5.76, 7.07, 8.07], ok: [2.10, 3.41], hint: [.48, 1.23, 3.75, 4.40, 4.89], show: [1.53, 4.98, 7.50, 10.15, 11.31], d: [8.40, 3.72, 5.24, 11.76] },
     copper: { ask: [.50, 1.21, 1.52, 2.48, 3.30, 5.05, 5.68, 6.84, 7.74], ok: [1.82, 3.14], hint: [.56, 1.37, 4.01, 4.58, 5.03], show: [1.52, 5.11, 7.93, 10.80, 12.06], d: [8.08, 3.44, 5.40, 12.44] } };
-  const INTRO_S = 14.44, RETRY_S = 1.92;
+  const INTRO_S = 14.44, RETRY_S = 1.92, DONE_S = 4.32;
 
   /* the options (672-396): 280.858 x 117 at 241 / 521 / 801, 467, their pill in it; the words centred at 382 / 666 / 942, 519 */
   const OPT_X = [241, 521, 801], OPT_Y = 467, OPT_W = 280.858, OPT_H = 117, OTX_X = [141, 145, 141], OTX_Y = 52, PILL = [16.34, 17.21, 247.88, 80.41];
@@ -10177,17 +10171,19 @@ const G3R = (function(){
   /* ---- the room and the camera ----
      the room's own px: 508's (the wall with the window), with 504 (the room the machine stands in) 384 px lower - the same room, seen
      lower. The window on the wall (its frame's node, the view in it, the frame's picture), as the camera has it by where the view's
-     middle comes on the screen and by its size: at the machine, at the window (672-3333), the whole screen (624-2076), the finale (682-6302) */
+     middle comes on the screen and by its size: at the machine, at the window (695-6699), the whole screen (695-6519), the finale (682-6302) */
   const WIN = [198, 24], VIEW = [30.104, 17.643, 875.1, 492.05], FRAME = [10.08, 11.745, 915.63, 502.82], VR = 56;
   const VM = [WIN[0] + VIEW[0] + VIEW[2] / 2, WIN[1] + VIEW[1] + VIEW[3] / 2], DOWN = 384;
   const AT_DESK = [VM[0], VM[1] - DOWN, 1], AT_WIN = [665.32, 353.24, 1.24343], FULL = [665, 374], S_FULL = 1.52668, AT_FIN = [VM[0], VM[1], 1];
-  /* a place on the screen at one of those, in the flight's own px (= the screen's, the view over all of it: 624-2076) */
+  /* a place on the screen at one of those, in the flight's own px (= the screen's, the view over all of it: 695-6519) */
   const toFly = (b, cam)=>{ const k = S_FULL / cam[2]; return [(b[0] - cam[0]) * k + FULL[0], (b[1] - cam[1]) * k + FULL[1], b[2] * k, b[3] * k]; };
-  /* in the view (its px): its picture is 1672 x 941; the two clouds, the tower's two arms (their hinge: their right edge, on the tower),
-     its lights (down its front edge, bottom to top), its beacon (on its top) */
-  const KV = [875.1 / 1672, 492.05 / 941], vb = (x, y, w, h)=> [x * KV[0], y * KV[1], w * KV[0], h * KV[1]];
-  const CLOUD_A = vb(146, 122, 229, 83), CLOUD_B = vb(1324, 191, 210, 75), ARM1 = vb(878, 226, 64, 50), ARM2 = vb(878, 372, 64, 42);
-  const TL_X = 946 * KV[0], TL_Y = [478, 432, 386, 340, 294, 250].map(y => y * KV[1]), BEACON = [960.5 * KV[0], 197 * KV[1]];
+  /* the launch site (695-6519, its picture 1670 x 942: it covers the view, as in Figma), in the view's px: the tower's two arms (their pictures
+     run 2 px on over the tower: their hinge is there), the part of its box each shows in - its platform stays before it as it folds in -, the tower's lights (down its
+     front edge, bottom to top), its beacon (on its top); PAD_Y: the pad's middle, in the flight's px (the rocket's shadow lies on it) */
+  const KV = 875.1 / 1670, KY = y => (y - 471) * KV + 492.05 / 2, vb = (x, y, w, h)=> [x * KV, KY(y), w * KV, h * KV];
+  const ARM1 = vb(846, 312, 69, 60), ARM1_IN = "polygon(-20% -20%,87.7% -20%,87.7% 30.8%,100% 30.8%,100% 120%,-20% 120%)";
+  const ARM2 = vb(844, 452, 51, 34), ARM2_IN = "polygon(-20% -20%,77.5% -20%,77.5% 52.9%,82.9% 57.4%,100% 57.4%,100% 120%,-20% 120%)";
+  const TL_X = 916.5 * KV, TL_Y = [566, 521, 476, 431, 386, 341].map(KY), BEACON = [937.5 * KV, KY(286.7)], PAD_Y = 480;
   /* the sky's clouds (624-2256: x, y, w, h, which) and those that stream past on the way up to them */
   const CLOUDS = [[1094, 145, 169, 61, "b"], [483, -31, 169, 61, "b"], [217, 631, 169, 61, "b"], [121, 130, 184, 67, "a"], [1178, 576, 184, 67, "a"],
     [652, 704, 316, 115, "a"], [900, 1010, 184, 67, "a"], [250, 1150, 240, 87, "a"], [1040, 1330, 210, 76, "b"], [420, 1500, 169, 61, "b"], [60, 1620, 316, 115, "a"]];
@@ -10264,11 +10260,11 @@ const G3R = (function(){
     el(view, "i", "g3r-skyb");                                                          // the sky up there (624-2256)
     const vin = el(view, "div", "g3r-vin");                                             // the launch site and all that stands on it
     el(vin, "i", "g3r-haze");                                                           // (above it: its sky running into the sky up there)
-    pic(vin, IMG.view, "g3r-vimg");
-    pic(vin, IMG.cloudA, "g3r-cloud ca", box(CLOUD_A)); pic(vin, IMG.cloudB, "g3r-cloud cb", box(CLOUD_B));
+    pic(vin, IMG.site, "g3r-vimg");
     const lights = TL_Y.map(y => el(vin, "i", "g3r-tl", "left:" + px(TL_X) + ";top:" + px(y)));
     const beacon = el(vin, "i", "g3r-tl bc", "left:" + px(BEACON[0]) + ";top:" + px(BEACON[1]));
-    const arm1 = pic(vin, IMG.arm1, "g3r-arm", box(ARM1)), arm2 = pic(vin, IMG.arm2, "g3r-arm", box(ARM2));
+    const armOf = (f, b, shape)=> pic(el(vin, "div", "g3r-armb", box(b) + ";-webkit-clip-path:" + shape + ";clip-path:" + shape), f, "g3r-arm");
+    const arm1 = armOf(IMG.arm1, ARM1, ARM1_IN), arm2 = armOf(IMG.arm2, ARM2, ARM2_IN);
     const gGlow = el(vin, "i", "g3r-gglow"), padSh = el(vin, "i", "g3r-padsh");
     /* the flight's layer: the screen's own px once the view fills it - inside the view, so the camera's way back out takes it along */
     const fly = el(view, "div", "g3r-fly", "transform:translate(" + px(VIEW[2] / 2 - FULL[0] / S_FULL) + "," + px(VIEW[3] / 2 - FULL[1] / S_FULL) + ") scale(" + (1 / S_FULL).toFixed(6) + ")");
@@ -10328,7 +10324,7 @@ const G3R = (function(){
        then (504 has none): it comes in with the first of the move */
     const look = p => cam(()=>{ C.x = lerp(AT_DESK[0], AT_WIN[0], p); C.y = lerp(AT_DESK[1], AT_WIN[1], p); C.s = Math.pow(AT_WIN[2], p);
       C.a = p < .6 ? 1 : 0; C.sm = sstep(0, .06, p); C.b = sstep(.44, .58, p); C.wy = -175 * Math.pow(1 - p, 2.4); C.my = deskOut * p; });
-    /* 0 the window .. 1 the whole screen (672-3513, 672-3693 lie on its way) */
+    /* 0 the window .. 1 the whole screen (695-6882, 695-7065 lie on its way) */
     const near = f => cam(()=>{ C.x = lerp(AT_WIN[0], FULL[0], f); C.y = lerp(AT_WIN[1], FULL[1], f); C.s = AT_WIN[2] * Math.pow(sFull / AT_WIN[2], f);
       C.a = 0; C.b = 1; C.wy = 0; C.my = deskOut; });
     /* 0 the whole screen .. 1 the finale */
@@ -10357,7 +10353,7 @@ const G3R = (function(){
     const elSound = (id, vol)=>{ const a = _sfxFree(), f = voPath(id); a.pause(); a.onended = null; a.onerror = null; a.volume = Math.min(1, vol);
       a.setAttribute("data-asset", f); a.src = Assets.url(f); a.play().catch(()=>{}); tags.add(a); return a; };
     /* a sound whose point `hit` (ms into it) is heard `at` ms from now - started earlier by the device's output delay (Bluetooth...) where it
-       can be; returns when (ms from now) that point is heard, for what goes with it. o: rate (its pitch), from, dur (s: only that piece of it) */
+       can be; returns when (ms from now) that point is heard, for what goes with it. o: rate (its pitch), from, dur (s: only that piece of it), env ([s into it, volume] ...: louder and softer as it goes) */
     function sfx(id, at, vol, hit, o){
       o = o || {}; at = at || 0; hit = (hit || 0) / (o.rate || 1); vol = vol == null ? 1 : vol;
       const c = _ac(), b = BUF[id];
@@ -10366,6 +10362,7 @@ const G3R = (function(){
       if(c && b && c.state === "running"){
         try{ const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + lead / 1000; s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(c.destination);
           if(o.rate) s.playbackRate.value = o.rate;
+          if(o.env){ g.gain.setValueAtTime(vol, t); o.env.forEach(e => g.gain.linearRampToValueAtTime(e[1], t + e[0])); }
           if(o.dur){ g.gain.setValueAtTime(vol, t + o.dur * .7); g.gain.linearRampToValueAtTime(0, t + o.dur); s.start(t, o.from || 0, o.dur * (o.rate || 1) + .05); } else s.start(t);
           live.add(s); s.onended = ()=> live.delete(s);
           return Math.max(at, Math.min(at + 300, lead + hit + lat - 17)); }catch(e){}
@@ -11038,9 +11035,9 @@ const G3R = (function(){
     const mid = (b, cam_)=>{ const q = cam_ ? toFly(b, cam_) : b; return [q[0] + q[2] / 2, q[1] + q[3] / 2, q[3]]; };   // a box's middle and height, in the flight's px
     const inView = (b, cam_)=> [(b[0] - cam_[0]) / cam_[2] + VIEW[2] / 2, (b[1] - cam_[1]) / cam_[2] + VIEW[3] / 2, b[2] / cam_[2], b[3] / cam_[2]];
     const AT_FULL = [FULL[0], FULL[1], S_FULL];
-    const SH_W = inView([588, 379, 105, 12], AT_WIN), SH_F = inView([566, 403, 133, 14], AT_FULL);
+    const SH_W = inView([586, 434, 105, 12], AT_WIN), SH_F = inView([564, 473, 133, 14], AT_FULL);
     let ship = null, flying = 0; const arms = [];
-    /* on the pad: 672-3333's size and place (f 0) to 624-2076's (f 1), as the camera goes in */
+    /* on the pad: 695-6699's size and place (f 0) to 695-6519's (f 1), as the camera goes in */
     function onPad(f){ const a = mid(RK[col].pad[0], AT_WIN), b = mid(RK[col].pad[1]), q = lerpB(a, b, f); ship.put(q[0], q[1], q[2], 0); padSh.style.cssText = box(lerpB(SH_W, SH_F, f)); }
 
     /* ================= 10. the camera looks up to the window and goes in; the tower's lights climb on its hum, its arms swing away ("Launch
@@ -11055,8 +11052,8 @@ const G3R = (function(){
         later(h + 60 + 6 * 170, ()=>{ lights.forEach(l => l.classList.add("blink")); beacon.classList.add("on", "blink"); }); });
       const z0 = PAN + HOLD;
       later(z0, ()=>{ sfx(S.camera, 0, .75); tween(ZOOM, p =>{ const f = smooth(p); near(f); onPad(f); }, ()=> tween(220, p => corners(1 - sine(p)))); });
-      const swing = arm => arms.push(arm.animate([{ transform: "perspective(140px) rotateY(0deg)" }, { transform: "perspective(140px) rotateY(-84deg)", offset: .82 },
-        { transform: "perspective(140px) rotateY(-78deg)" }], { duration: 560, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" }));
+      const swing = arm => arms.push(arm.animate([{ transform: "perspective(140px) rotateY(0deg)" }, { transform: "perspective(140px) rotateY(-80deg)", opacity: 1, offset: .8 },
+        { transform: "perspective(140px) rotateY(-90deg)", opacity: 0 }], { duration: 560, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" }));   // (away: seen edge-on)
       later(z0 + 240, ()=>{ const h = sfx(S.tower, 0, .8, 40); later(h, ()=> swing(arm2)); later(h + 825, ()=> swing(arm1)); });
       later(z0 + ZOOM + 90, launch);
     }
@@ -11082,7 +11079,7 @@ const G3R = (function(){
       for(const p of lumps){ const a = t - p.t, q = a / p.l; if(q >= 1) continue; const y = p.y + gy - p.w * a; if(y > 850) continue;
         list.push([p.x + p.sd * p.v * (1 - Math.exp(-2.1 * a)) / 2.1, y, lerp(8, p.r, out3(cl01(q * 1.6))) * (1 - sstep(.62, 1, q))]); }
       if(!list.length) return; smokeDraw(g, list, 1);
-      const wm = sstep(.05, .4, t) * (1 - sstep(1.2, 1.9, t)), Y = 396 + gy; if(wm <= 0) return;
+      const wm = sstep(.05, .4, t) * (1 - sstep(1.2, 1.9, t)), Y = PAD_Y - 14 + gy; if(wm <= 0) return;
       const q = g.createRadialGradient(X, Y, 6, X, Y, 190); q.addColorStop(0, "rgba(255,176,74," + (.8 * wm).toFixed(3) + ")"); q.addColorStop(.4, "rgba(255,204,128," + (.42 * wm).toFixed(3) + ")"); q.addColorStop(1, "rgba(255,220,160,0)");
       g.globalCompositeOperation = "source-atop"; g.fillStyle = q; g.fillRect(X - 190, Y - 190, 380, 380); g.globalCompositeOperation = "source-over";
     }
@@ -11141,11 +11138,11 @@ const G3R = (function(){
           while(tl - tip > 13 || t - tt > .045){ tl = Math.max(tip, tl - 13); tt = t; const s = Math.random(); trail.push({ x: x + (Math.random() - .5) * 12, y: tl, t, s }); } }
         const tr_ = [];
         for(let i = 0; i < trail.length; i++){ const p = trail[i], a = t - p.t, q = a / (.95 + .5 * p.s); if(q >= 1){ trail.splice(i--, 1); continue; }
-          const Y = Math.min(p.y + 100 * (1 - Math.exp(-2 * a)), 414) + gy; if(Y < 800) tr_.push([p.x + (p.s - .5) * 58 * q, Y, lerp(7, 27 + 8 * p.s, out3(q)) * (1 - sstep(.5, 1, q))]); }
+          const Y = Math.min(p.y + 100 * (1 - Math.exp(-2 * a)), PAD_Y + 4) + gy; if(Y < 800) tr_.push([p.x + (p.s - .5) * 58 * q, Y, lerp(7, 27 + 8 * p.s, out3(q)) * (1 - sstep(.5, 1, q))]); }
         if(!reduce && t < 5){
           while(nextP < t && nextP < T1 + .75){ nextP += .013; const n = smoke.length + back.length, sd = n % 2 ? 1 : -1, w = Math.random();
-            if(n % 5 < 3) smoke.push({ x: A[0] + sd * (4 + Math.random() * 22), y: 406 + Math.random() * 12, sd, t, v: 70 + 420 * w, w: 5 + 46 * Math.random() * (1 - w * .6), r: 24 + Math.random() * 32, l: 1.2 + Math.random() * 1.05 });
-            else back.push({ x: A[0] + sd * Math.random() * 30, y: 398 + Math.random() * 8, sd, t, v: 20 + 330 * w, w: 14 + 50 * Math.random(), r: 28 + Math.random() * 34, l: 1.3 + Math.random() * 1.1 }); }
+            if(n % 5 < 3) smoke.push({ x: A[0] + sd * (4 + Math.random() * 22), y: PAD_Y - 4 + Math.random() * 12, sd, t, v: 70 + 420 * w, w: 5 + 46 * Math.random() * (1 - w * .6), r: 24 + Math.random() * 32, l: 1.2 + Math.random() * 1.05 });
+            else back.push({ x: A[0] + sd * Math.random() * 30, y: PAD_Y - 12 + Math.random() * 8, sd, t, v: 20 + 330 * w, w: 14 + 50 * Math.random(), r: 28 + Math.random() * 34, l: 1.3 + Math.random() * 1.1 }); }
           billow(bg, back, t, gy, A[0]); }
         smokeDraw(bg, tr_, .96 * (1 - s2));
         if(s2 > 0) dustOn(s2);
@@ -11168,9 +11165,10 @@ const G3R = (function(){
     }
 
     /* ================= 12. the finale (682-6302): the other five come up beside the last, in space; the camera comes back out of the window - all
-       the way: 682-6302 has it nearer the floor - and the bird comes in and dances before it, confetti over the whole screen ============ */
+       the way: 682-6302 has it nearer the floor - and the bird comes in and dances before it, confetti over the whole screen; with the
+       confetti the voice ("वाह दोस्त ...") over the fanfare: soft under the words, its last chord out in the voice's pause (1.1 - 1.45 s) ==== */
     function showcase(){
-      const my = ++flying, N = ORDER.length;
+      const my = ++flying; let said = null;
       $("stage").classList.add("g3r-rb");
       fg.clearRect(0, 0, 1333, 750); sky.textContent = "";
       const S6 = ORDER.map((c, i)=>{ const own = ship && ship.c === c ? ship : null, f = own || flyer(c), b = RK[c].fin, m = mid([b[0], b[1] + (b[3] - b[2] * 1.5) / 2, b[2], b[2] * 1.5], AT_FIN);
@@ -11191,9 +11189,10 @@ const G3R = (function(){
       later(2000, ()=> tween(220, p => corners(sine(p))));
       later(2240, ()=>{ sfx(S.camera, 0, .75); tween(1750, p => back(smooth(p))); });
       later(3650, ()=>{ const b = bird(DANCER); b.run(DANCE_MS); b.zoom(false); });
-      later(4700, ()=>{ sfx(S.win, 0, .85); playSfxFile("sfx_confetti_std", 1); });
+      later(4700, ()=>{ playSfxFile("sfx_confetti_std", 1); said = line("praise", [], DONE_S);
+        sfx(S.win, 100, .32, 0, { env: [[1.03, .32], [1.09, .85], [1.24, .85], [1.36, .28]] }); });
       [4700, 5700, 6900].forEach((t, i)=> later(t, ()=>{ if(i) playSfxFile("sfx_confetti_std", .7); try{ FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: i ? 80 : 120, fall: [2, 3.2] }); }catch(e){} }));
-      later(12300, ()=>{ if(my === flying) completeSlide(true); });
+      later(12300, ()=> Promise.resolve(said).then(()=>{ if(alive() && my === flying) completeSlide(true); }));   // (never before the voice is done)
     }
 
     /* ================= the pages: one after another in this scene ================= */
@@ -11852,17 +11851,12 @@ const PVLanding = {
    guard for free. Named *_VACHAN (not *_NUMBER) to avoid colliding with MEET_NUMBER = counting. */
 
 /* ---------- 13. CONTROLLER ---------- */
-/* ===== FLN ANIMATION KIT: star-burst (call site) BEGIN =====
-   Recipe 8 is a RETUNE of the function below, which was already the shipped
-   HI01H05 original: fewer and slower (150 ticks / decay .975 / startV 14 /
-   32 stars + 8 circles / spin .18 / shots 0-220-440, against 100 / .96 / 22 /
-   80 + 20 / .3 / 0-150-300). Travel distance is held at ~547px so it still
-   fills the same area - only the density and pace change.
-   The original is kept as _starBurstOld, unreferenced, to make this reversible. */
-function starBurst(){ FLNMotion.starBurst.fire({ host: "#confetti" }); }
+/* the celebration's star burst: the kit's (FLNMotion.starBurst) at MT03A03_L03_S03's numbers (user 2026-12-28) - quicker and fuller than
+   the kit's own: three shots, 150 ms apart, of 80 stars and 20 dots each */
+function starBurst(){ FLNMotion.starBurst.fire({ host: "#confetti", ticks: 100, decay: 0.96, startV: 22, spin: 0.3, shots: [0, 150, 300], stars: 80, circles: 20 }); }
 function clearCelebration(){
   const cb = document.getElementById("celBox");
-  if(cb){ if(cb._stopFun) cb._stopFun(); if(cb._stopCelebration) cb._stopCelebration(); cb.replaceChildren(); cb.hidden = true; delete cb.dataset.state; }
+  if(cb){ if(cb._stopCelebration) cb._stopCelebration(); cb.replaceChildren(); cb.hidden = true; delete cb.dataset.state; }
   const es = $("endScreen"); if(es) es.classList.remove("show", "hint-glow");
   const eb = $("endBtn"); if(eb){ eb.classList.remove("show", "hint-glow"); eb.disabled = false; delete eb.dataset.done; }
   const cf = $("confetti"); if(cf) cf.replaceChildren();
@@ -11930,8 +11924,7 @@ function mountSlideNow(idx){
   state.ownsAudio = false;    // a module that drives its OWN audio sequence sets this → skip autoPlayChain
                               // (else the auto prompt-chain stomps/truncates the module's timed VO)
   const slide = CARD.slides[idx];
-  bgmFor(slide.type === "CELEBRATION" ? "end" : slide.phase);   // QA checklist 2026-10-05: the practice game gets its own music (when shipped);
-                              // (SME 2026-12-09, point 14: the end screen is the lesson's - its music, not the game's)
+  BGM.page(slide);            // the background music: on every page, gone on the celebration
   /* [14] question_started - only on slides that actually ask something */
   try{ if(XAPI_ANSWERABLE.indexOf(slide.type) >= 0)
          XAPI.send("question_started", { slide_id: slide.id, type: slide.type, phase: slide.phase }); }catch(e){}
@@ -12406,14 +12399,9 @@ function conceptTileHTML(c){
    from Safari 18.4). */
 /* @asset-sizes:begin (generated by tools/gen_asset_sizes.js - do not edit by hand) */
 const ASSET_SIZES = {
-  "assets/Audio/sfx_celebrate.mp3": 59578,
-  "assets/Audio/vo_cr_g5a.mp3": 214830,
-  "assets/Audio/vo_cr_g5b.mp3": 238538,
-  "assets/Audio/vo_cr_p1.mp3": 220824,
-  "assets/Audio/vo_cr_p2.mp3": 239344,
-  "assets/Audio/vo_cr_p3.mp3": 204040,
-  "assets/Audio/vo_cr_p5.mp3": 228238,
-  "assets/Audio/vo_cr_p6.mp3": 271146,
+  "assets/Audio/sfx_celebrate.ogg": 4580,
+  "assets/Audio/standard_background_music_2.ogg": 2377336,
+  "assets/Audio/vo_cel_shabash.wav": 284204,
   "assets/Audio/vo_cr_t3a.mp3": 150386,
   "assets/Audio/vo_cr_t3b.mp3": 143054,
   "assets/Audio/vo_cr_t4.mp3": 435632,
@@ -12459,14 +12447,7 @@ const ASSET_SIZES = {
   "assets/Audio/vo_g3_s23.wav": 165164,
   "assets/Audio/vo_g3_s24.wav": 259244,
   "assets/Audio/vo_g3_s25.wav": 597164,
-  "assets/Audio/vo_g3b.mp3": 399432,
-  "assets/Audio/vo_hint_g5a.mp3": 208574,
-  "assets/Audio/vo_hint_g5b.mp3": 122168,
-  "assets/Audio/vo_hint_p1.mp3": 119714,
-  "assets/Audio/vo_hint_p2.mp3": 103212,
-  "assets/Audio/vo_hint_p3.mp3": 134316,
-  "assets/Audio/vo_hint_p5.mp3": 205684,
-  "assets/Audio/vo_hint_p6.mp3": 104390,
+  "assets/Audio/vo_g3_s26.wav": 207404,
   "assets/Audio/vo_hint_t3a.mp3": 159208,
   "assets/Audio/vo_hint_t3b.mp3": 119894,
   "assets/Audio/vo_hint_t5b.mp3": 201252,
@@ -12477,35 +12458,16 @@ const ASSET_SIZES = {
   "assets/Audio/vo_num_4.mp3": 46008,
   "assets/Audio/vo_num_5.mp3": 48874,
   "assets/Audio/vo_ok_bahut.mp3": 61502,
-  "assets/Audio/vo_ok_shabash.mp3": 53738,
   "assets/Audio/vo_pt_guided.mp3": 85293,
-  "assets/Audio/vo_pt_practice.mp3": 110500,
   "assets/Audio/vo_pt_tutorial.wav": 481976,
   "assets/Audio/vo_q_g1a.mp3": 191684,
   "assets/Audio/vo_q_g1b.mp3": 260148,
   "assets/Audio/vo_q_g2.mp3": 236754,
   "assets/Audio/vo_q_g3.mp3": 281034,
-  "assets/Audio/vo_q_g4.mp3": 102004,
-  "assets/Audio/vo_q_g5a.mp3": 395096,
-  "assets/Audio/vo_q_g5b.mp3": 267344,
-  "assets/Audio/vo_q_p1.mp3": 230600,
-  "assets/Audio/vo_q_p2.mp3": 198478,
-  "assets/Audio/vo_q_p3.mp3": 120432,
-  "assets/Audio/vo_q_p4.mp3": 126266,
-  "assets/Audio/vo_q_p5.mp3": 284128,
-  "assets/Audio/vo_q_p6.mp3": 300024,
   "assets/Audio/vo_q_t3a.mp3": 122968,
   "assets/Audio/vo_q_t3b.mp3": 95836,
   "assets/Audio/vo_q_t4.mp3": 247132,
   "assets/Audio/vo_q_t5b.mp3": 116800,
-  "assets/Audio/vo_reveal_dekhiye.mp3": 60760,
-  "assets/Audio/vo_reveal_g5a.mp3": 184570,
-  "assets/Audio/vo_reveal_g5b.mp3": 176786,
-  "assets/Audio/vo_reveal_p1.mp3": 166826,
-  "assets/Audio/vo_reveal_p2.mp3": 176200,
-  "assets/Audio/vo_reveal_p3.mp3": 166186,
-  "assets/Audio/vo_reveal_p5.mp3": 187402,
-  "assets/Audio/vo_reveal_p6.mp3": 172956,
   "assets/Audio/vo_reveal_t3a.mp3": 104846,
   "assets/Audio/vo_reveal_t3b.mp3": 126882,
   "assets/Audio/vo_reveal_t5b.mp3": 107746,
@@ -12579,46 +12541,21 @@ const ASSET_SIZES = {
   "assets/Audio/vo_try_g1b.mp3": 164654,
   "assets/Audio/vo_try_g2.mp3": 96786,
   "assets/Audio/vo_try_g3.mp3": 115544,
-  "assets/Audio/vo_try_g4.mp3": 224238,
-  "assets/Audio/vo_try_p4.mp3": 143656,
   "assets/Audio/vo_try_t1.mp3": 109288,
   "assets/Audio/vo_try_t4.mp3": 193066,
-  "assets/Audio/vo_well_done.mp3": 332520,
   "assets/Images/hero_add.png": 6195,
   "assets/Images/hero_mul.png": 5734,
   "assets/Images/hero_pots.png": 4875,
   "assets/Images/obj_mala.png": 2350,
   "assets/Images/obj_seed.png": 2015,
-  "assets/Images/opt_3333.png": 2517,
-  "assets/Images/opt_33333.png": 2647,
-  "assets/Images/opt_3p4.png": 5896,
-  "assets/Images/opt_3x3.png": 6517,
-  "assets/Images/opt_3x4.png": 7312,
-  "assets/Images/opt_3x7.png": 7368,
-  "assets/Images/opt_4p7.png": 5006,
-  "assets/Images/opt_4x7.png": 6429,
-  "assets/Images/opt_5p3.png": 2943,
-  "assets/Images/opt_g2x4.png": 3549,
-  "assets/Images/opt_g3x2.png": 4944,
-  "assets/Images/opt_g4x2.png": 5698,
   "assets/Images/opt_t4_eq.png": 4608,
   "assets/Images/opt_t4_uneq.png": 3143,
-  "assets/Images/sc_g3.png": 35144,
   "assets/Images/sc_t2.png": 42918,
   "assets/Images/sc_t3.png": 59950,
   "assets/Images/sc_t5.png": 39217,
   "assets/Images/srt_2_2.png": 1860,
   "assets/Images/srt_3_5.png": 2409,
-  "assets/Images/srt_4_4_4.png": 1793,
   "assets/Images/srt_5_3_5.png": 1906,
-  "assets/Images/srt_6_6_6_6.png": 1402,
-  "assets/Images/srt_8_8.png": 2751,
-  "assets/Images/th_g5.png": 7989,
-  "assets/Images/th_g5b.png": 16703,
-  "assets/Images/th_p1.png": 8430,
-  "assets/Images/th_p2.png": 15419,
-  "assets/Images/th_p5.png": 10710,
-  "assets/Images/th_p6.png": 8573,
   "assets/Images/th_t3.png": 21724,
   "assets/Images/th_t5.png": 15878,
   "assets/bg_landing_game.webp": 13874,
@@ -12628,7 +12565,6 @@ const ASSET_SIZES = {
   "assets/bgdeco_star_o.svg": 448,
   "assets/btn-play-round-waiting.svg": 2655,
   "assets/btn-play-round.svg": 2645,
-  "assets/codex/bg_workshop.webp": 21600,
   "assets/end_screen.webp": 33634,
   "assets/fonts/baloo2-600.woff2": 87020,
   "assets/fonts/baloo2-700.woff2": 86108,
@@ -12735,8 +12671,6 @@ const ASSET_SIZES = {
   "assets/g2/g2_hole_r30.svg": 993,
   "assets/g2/g2_rope.webp": 44872,
   "assets/g2/sfx_g2_rope.wav": 46364,
-  "assets/g3/g3_arm1.webp": 2012,
-  "assets/g3/g3_arm2.webp": 1756,
   "assets/g3/g3_bird.webp": 1197068,
   "assets/g3/g3_cap.webp": 3900,
   "assets/g3/g3_cloud_a.webp": 2850,
@@ -12768,11 +12702,13 @@ const ASSET_SIZES = {
   "assets/g3/g3_set_purple.webp": 87560,
   "assets/g3/g3_set_red.webp": 61388,
   "assets/g3/g3_set_yellow.webp": 109082,
+  "assets/g3/g3_site.webp": 63738,
+  "assets/g3/g3_site_arm1.webp": 4008,
+  "assets/g3/g3_site_arm2.webp": 2264,
   "assets/g3/g3_slide.webp": 1386,
   "assets/g3/g3_space2.webp": 3942,
   "assets/g3/g3_stick.webp": 2132,
   "assets/g3/g3_title.webp": 92044,
-  "assets/g3/g3_view.webp": 23532,
   "assets/g3/sfx_g3_active.wav": 9260,
   "assets/g3/sfx_g3_camera.wav": 32044,
   "assets/g3/sfx_g3_charge.wav": 60844,
@@ -12802,7 +12738,6 @@ const ASSET_SIZES = {
   "assets/nudge_fx_ring_outer.svg": 769,
   "assets/nudge_fx_sparks.svg": 2476,
   "assets/nudge_hand_new.svg": 6860,
-  "assets/sfx/bgm.ogg": 1443997,
   "assets/sfx/sfx_block.ogg": 2961,
   "assets/sfx/sfx_confetti.ogg": 11582,
   "assets/sfx/sfx_confetti_std.ogg": 10939,
@@ -12813,7 +12748,6 @@ const ASSET_SIZES = {
   "assets/sfx/sfx_next.ogg": 1538,
   "assets/sfx/sfx_nudge.ogg": 3537,
   "assets/sfx/sfx_play.ogg": 3094,
-  "assets/sfx/sfx_swifty_giggle.ogg": 32987,
   "assets/sfx/sfx_whoosh.ogg": 3670,
   "assets/sfx/sfx_wrong.ogg": 6095,
   "assets/sfx/sfx_wrong_new.ogg": 6659,
@@ -12824,14 +12758,12 @@ const ASSET_SIZES = {
   "assets/sw_head_hint.webp": 36812,
   "assets/sw_head_talking.webp": 37384,
   "assets/sw_head_tryagain.webp": 48836,
-  "assets/swifty/cel_idle.webp": 1484264,
+  "assets/swifty/cel_idle2.webp": 728560,
   "assets/swifty/cel_jump.webp": 1568376,
   "assets/swifty/cel_talk.webp": 1467892,
   "assets/swifty/cheer-cutout.webp": 979832,
   "assets/swifty/hint-cutout.webp": 947670,
   "assets/swifty/idle-cutout.webp": 18826,
-  "assets/swifty/laugh.webp": 738324,
-  "assets/swifty/rest.webp": 76858,
   "assets/swifty/tryagain-cutout.webp": 811698,
   "assets/t1/sfx_t1_heel1.wav": 11564,
   "assets/t1/sfx_t1_heel2.wav": 11564,
@@ -12935,16 +12867,8 @@ const ASSET_SIZES = {
   "assets/t5/t5_mala2_front.webp": 4794,
   "assets/t5/t5_hook.webp": 7868,
   "assets/t5/t5_room.webp": 26998,
-  "assets/t5b/t5b_boy.webp": 45182,
-  "assets/t5b/t5b_girl.webp": 48052,
-  "assets/t5b/t5b_ground.webp": 64170,
-  "assets/t5b/t5b_shadow_e3804.svg": 688,
-  "assets/t5b/t5b_shadow_e3805.svg": 688,
-  "assets/t5b/t5b_shadow_e3807.svg": 694,
-  "assets/t5b/t5b_shadow_e3815.svg": 694,
-  "assets/t5b/t5b_shadow_e3816.svg": 691,
-  "assets/t5b/t5b_shadow_e3817.svg": 688,
-  "assets/t5b/t5b_shadow_e3819.svg": 688,
+  "assets/t5b/t5b_row.webp": 69220,
+  "assets/t5b/t5b_school.webp": 101626,
   "assets/title/title_girl.webp": 156188,
   "assets/title/title_girl_lids.webp": 7900,
   "assets/title/title_plate.webp": 22786,
@@ -13059,7 +12983,7 @@ const Assets = (function(){
     (d.count_clips || []).forEach(id => out.push(vo(id)));
     if(s.type === "ADD_GAME"){ ["green", "gold"].forEach(k => out.push("assets/game-build-unit-" + k + ".svg")); out.push("assets/game_meadow_overhead.svg"); img("game_meadow"); (d.kids || []).forEach(k => [pvChar(k.who), pvChar(k.who, true), pvChar(k.who, "cheer"), pvChar(k.who, "side")].forEach(f => f && out.push(f))); }
     if(s.type === "CELEBRATION"){ img("end_screen"); out.push(art("sw_lg_celebrating_anim.webp")); out.push(vo("sfx_celebrate"));
-      ["cel_jump","cel_talk","cel_idle","rest","laugh"].forEach(k=>out.push("assets/swifty/"+k+".webp")); out.push("assets/sfx/sfx_swifty_giggle.ogg"); }
+      ["cel_jump","cel_talk","cel_idle2"].forEach(k=>out.push("assets/swifty/"+k+".webp")); }
     /* (round 13) Codex's rocket and can (P4-P6), the bot's shell and power cells (its pages) - only those that exist */
     if(s.type === "HTO_ROCKET") ["rk_rocket", "rk_rocket_lit", "rk_can", "rk_can_ok"].forEach(n =>{ const f = codexArt(n); if(f) out.push(f); });
     if(d.bot || s.type === "HTO_VFIX")   // (round 15: + the bot's parts; G4's bot too)
@@ -13467,7 +13391,7 @@ function boot(){
     disarmStartPulse(); clearTimeout(_startWatchT);
     stopAudio();          // silence the landing greeting BEFORE slide 0 speaks (no VO overlap)
     sfxPlay();            // QA checklist 2026-10-05: the standard play button SFX
-    bgmStart();           // ...and the background music starts on this tap (never before it)
+    BGM.start();          // ...and the background music starts on this tap (never before it)
     _ac();                // unlock/resume WebAudio on the start gesture so the first clip never clips
     Screen.fullscreen();  // [responsive] a phone/tablet browser: the whole screen, held in landscape (Android)
     // [engine JS] r4/P1: peek gate into the tutorial. The landing stays visible-and-BLURRED behind the
@@ -14281,7 +14205,7 @@ function buildDevNav(){
   const sync = ()=>{ const i = cur(); const s = CARD.slides[i]; if(document.activeElement !== sel) sel.value = i;
     lbl.textContent = (i+1) + "/" + CARD.slides.length + (s ? " · " + s.id : ""); };
   const go = (i)=>{ i = Math.max(0, Math.min(i, CARD.slides.length - 1)); leaveStart(); mountSlide(i); sync(); };
-  land.onclick = ()=>{ beginNavigation(); clearHost(); state.replayAudio = null;
+  land.onclick = ()=>{ beginNavigation(); clearHost(); BGM.stop(); state.replayAudio = null;
     const sg = $("startGate"); if(sg){ sg.classList.remove("hidden"); document.body.classList.add("is-start"); }
     /* [L3S11] back on the landing its speaker is live again (beginNavigation left speakerLive false, so it ignored taps), and a
        greeting cut before its end (a jump from the landing) is said again, so the play button wakes as on a first visit */
@@ -14480,29 +14404,49 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
      after the VO             idle sheet, mouth-shut frames only, looping
    Measured on MTG2A04_L01_S01: mouth = VO in 99.6-100 % of samples; every miss within one paint.
    ============================================================================================ */
+/* HER SHEETS, OPENED AHEAD (user 2026-12-28: "the celebration screen should be the exact same as of this reference file" - there she never
+   stops). Ours are the same frames drawn larger, 4320 x 3510 a sheet: shown as a background, each was opened on the page's own thread as it
+   was first needed, and she stood still for 0.1 - 0.2 s there. open(src): the lesson's own download of the file, decoded off that thread;
+   art(sp, M): her picture in a .swc-sprite, show(src, i) copying one frame onto a small canvas - a sheet that is not open (from the disk a
+   page may not read its files) is that canvas's background instead, as before; close(...): the memory back. */
+const SwiftieSheets = (function(){
+  const had = new Map();                                      // src -> { bmp, p }
+  function open(src){
+    let e = had.get(src); if(e) return e.p;
+    const b = window.createImageBitmap && Assets.blob(src);
+    if(!b){ const i = new Image(); i.src = src; return Promise.resolve(); }
+    e = { bmp: null, p: null }; had.set(src, e);
+    return (e.p = createImageBitmap(b).then(x =>{ if(had.get(src) === e) e.bmp = x; else x.close(); }, ()=>{ if(had.get(src) === e) had.delete(src); }));
+  }
+  function close(...list){ list.forEach(src =>{ const e = had.get(src); had.delete(src); if(e && e.bmp) e.bmp.close(); }); }
+  function art(sp, M){
+    const COLS = M.cols || 6, cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true }); let back = "";
+    cv.width = M.fw; cv.height = M.fh; cv.className = "swc-art"; sp.appendChild(cv);
+    return (src, i)=>{
+      const c = i % COLS, r = Math.floor(i / COLS), bmp = (had.get(src) || {}).bmp, bg = bmp ? "" : 'url("' + src + '")';
+      cx.clearRect(0, 0, M.fw, M.fh);
+      if(bmp) cx.drawImage(bmp, c * M.fw, r * M.fh, M.fw, M.fh, 0, 0, M.fw, M.fh);
+      else cv.style.backgroundPosition = (c * 100 / (COLS - 1)) + "% " + (r * 100 / (COLS - 1)) + "%";
+      if(bg !== back) cv.style.backgroundImage = back = bg;
+    };
+  }
+  return { open, close, art };
+})();
 (function(global){
   "use strict";
   function play(o){
     const M = o.meta, base = (o.base || "").replace(/\/?$/, "/");
     const bits = o.bits || "", step = o.step_ms || 25;
-    const S = M.shabaash, T = M.talk, I = M.idle, COLS = M.cols || 6, N = M.frames || 36;
+    const S = M.shabaash, T = M.talk, I = M.idle, N = M.frames || 36;
     const OPEN = new Set(T.open);
     let stopped = false;
 
     const sp = document.createElement("div");
     sp.className = "swc-sprite";
-    sp.innerHTML = '<div class="swc-art"></div>';
+    const pic = SwiftieSheets.art(sp, M);
     o.host.appendChild(sp);
-    const art = sp.firstChild;
-    art.style.aspectRatio = M.fw + " / " + M.fh;
-    [S, T, I].forEach(s => { const i = new Image(); i.src = base + s.src; });   /* warm all three */
-
-    let cur = "";
     const show = (sheet, i)=>{
-      const url = base + sheet.src;
-      if(url !== cur){ art.style.backgroundImage = 'url("' + url + '")'; cur = url; }
-      const c = i % COLS, r = Math.floor(i / COLS);
-      art.style.backgroundPosition = (c * 100 / (COLS - 1)) + "% " + (r * 100 / (COLS - 1)) + "%";
+      pic(base + sheet.src, i);
       sp.dataset.sheet = sheet === S ? "shabaash" : (sheet === I ? "idle" : "talk"); sp.dataset.f = i;
     };
     show(S, S.pre[0]);
@@ -14517,7 +14461,7 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
     const seg = (list, t, a, b)=> list[Math.min(list.length - 1, Math.max(0, Math.floor((t - a) / Math.max(1, b - a) * list.length)))];
 
     const idle = ()=>{ let j = 0; (function tick(){ if(stopped || !sp.isConnected) return;
-      show(I, I.loop[j % I.loop.length]); j++; setTimeout(tick, 110); })(); };
+      show(I, I.loop[j % I.loop.length]); if(!j++ && o.onIdle) o.onIdle(); setTimeout(tick, 110); })(); };
 
     /* the clock */
     let t0 = 0, started = false;
@@ -14569,57 +14513,18 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
   EA.base = "assets/swifty/";
   EA.meta.fw = 720; EA.meta.fh = 585;
   EA.meta.shabaash.src = "cel_jump.webp";
-  EA.meta.talk.src = "cel_talk.webp"; EA.meta.idle.src = "cel_idle.webp";
+  EA.meta.talk.src = "cel_talk.webp"; EA.meta.idle.src = "cel_idle2.webp";   // (2026-12-28: frame 3's two hands, cut off at the fingertips, made whole; only the frames the loop shows)
 
-  function endFun(box){
-    let stopped=false,raf=0,laughAt=0,laughT0=0,blinkingUntil=0,nextBlink=performance.now()+3200;
-    /* (user 2026-12-11: «"E" but trim starting part, and reuse it with sync of visuals») the giggle is a recorded cartoon giggle
-       (Freesound 243378, CC0), its lead-in cut; Swiftie's frames follow its bursts: the open-beak frames (2, 5, 8, 10) on the
-       loud "ha"s, the smaller ones between, the smile as it fades, then she settles. LAUGH_AT: [frame, ms into the sound];
-       the clock is the sound's own (so a late start never puts them out of step), the wall clock when there is no sound */
-    const sound=_swiftyLaughSfx, soundFile="assets/sfx/sfx_swifty_giggle.ogg";
-    const LAUGH_AT=[[1,0],[2,280],[3,400],[4,540],[5,720],[6,880],[7,1060],[8,1330],[9,1430],[10,1480],[11,1620],[5,1780],[9,1930],[12,2080],[13,2280],[14,2480],[15,2630]],
-          LAUGH_END=2780;
-    sound.pause(); sound.volume=.65; sound.setAttribute('data-asset',soundFile); sound.src=Assets.url(soundFile); sound.load();
-    const stopLaughSound=()=>{sound.pause();try{sound.currentTime=0;}catch(e){}};
-    box.innerHTML='<div class="swc-sprite"><div class="swc-art"></div></div>';
-    const art=box.querySelector('.swc-art'); art.style.aspectRatio='720 / 585';
-    box.firstChild.style.animation='none';
-    box.dataset.state='rest'; box.classList.add('swc-playful');
-    box.setAttribute('role','button');box.setAttribute('aria-label','Swifty को हँसाने के लिए दबाएँ');box.setAttribute('aria-disabled','false');box.tabIndex=0;
-    function show(key,i){const m=SWIFTY_SHEETS[key];art.style.backgroundImage='url("'+m.src+'")';
-      art.style.backgroundSize=(m.cols*100)+'% '+(m.rows*100)+'%';
-      art.style.backgroundPosition=(m.cols===1?0:i%m.cols*100/(m.cols-1))+'% '+(m.rows===1?0:Math.floor(i/m.cols)*100/(m.rows-1))+'%';
-      box.dataset.funFrame=i;
-    }
-    const laugh=()=>{if(stopped||laughAt||isPlaying||box.dataset.state!=='rest')return;
-      laughAt=laughT0=performance.now();box.dataset.state='laugh';box.setAttribute('aria-disabled','true');
-      stopLaughSound();
-      // Start within the tap/key gesture, including browsers with strict audio activation.
-      sound.play().catch(()=>{});
-    };
-    box.onclick=e=>{e.stopPropagation();laugh();};
-    box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();laugh();}};
-    const stop=()=>{stopped=true;cancelAnimationFrame(raf);stopLaughSound();box.onclick=box.onkeydown=null;box.classList.remove('swc-playful');box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-disabled');box.removeAttribute('tabindex');delete box.dataset.state;delete box.dataset.funFrame;box._stopFun=null;window.removeEventListener('pagehide',stop);};
-    box._stopFun=stop;window.addEventListener('pagehide',stop);
-    function tick(now){if(stopped||!box.isConnected||!document.body.classList.contains('is-end')){stop();return;}
-      if(laughAt){if(!sound.paused&&sound.currentTime>0)laughT0=now-sound.currentTime*1000;
-        const e=now-laughT0;let f=LAUGH_AT[0][0];for(const [k,t] of LAUGH_AT){if(e>=t)f=k;else break;}
-        if(e<LAUGH_END)show('laugh',f);else{stopLaughSound();laughAt=0;nextBlink=now+3200;box.dataset.state='rest';box.setAttribute('aria-disabled','false');show('rest',0);}
-      }else{if(now>=nextBlink){blinkingUntil=now+130;nextBlink=now+3200+Math.random()*1800;}show('rest',now<blinkingUntil?1:0);}
-      raf=requestAnimationFrame(tick);
-    }
-    show('rest',0);raf=requestAnimationFrame(tick);
-  }
-  /* the three sheets (~2 MB) are fetched quietly 12 s after the lesson loads, so on a first visit
-     they are in the cache long before the last page: the kit only starts loading them when the
-     celebration mounts, and on a slow connection the jump (350 ms in) would play before its sheet
-     had arrived. Kept referenced so the cached copies are not dropped. */
-  const _warm = [];
-  const warm = ()=> [EA.meta.shabaash, EA.meta.talk, EA.meta.idle].forEach(s => {
-    const i = new Image(); i.decoding = "async"; i.src = EA.base + s.src; _warm.push(i); });
-  const arm = ()=> setTimeout(warm, 12000);
-  if(document.readyState === "complete") arm(); else window.addEventListener("load", arm);
+  /* the page before opens her first sheet, well before it is needed; the other two are opened as she jumps and as she starts to speak.
+     To any other page: all three let go */
+  const [JUMP, TALK, IDLE] = [EA.meta.shabaash, EA.meta.talk, EA.meta.idle].map(m => EA.base + m.src);
+  let ahead = 0;
+  document.addEventListener("lesson-navigation", ()=>{
+    const to = window.__navTo, is = i => !!CARD.slides[i] && CARD.slides[i].type === "CELEBRATION"; clearTimeout(ahead);
+    if(typeof to === "number" && is(to)) return;
+    SwiftieSheets.close(JUMP, TALK, IDLE);
+    if(typeof to === "number" && is(to + 1)) ahead = setTimeout(()=> SwiftieSheets.open(JUMP), 6000);
+  });
   /* THE CLOCK. The kit takes `audio` - anything with paused / ended / currentTime - and anchors
      itself as  t0 = now - currentTime  the first time it sees the clip sounding. Measured here: the
      celebration mounts in a burst of work (sunburst, stars, sound), the page's main thread stalls
@@ -14666,7 +14571,6 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
     if(!box) return r;
     box.hidden = false;
     if(img) img.style.display = "none";
-    if(box._stopFun) box._stopFun();
     box.innerHTML = "";box.dataset.state='celebrating';
     /* [r106] SHE JUMPS AND CELEBRATES FIRST, THEN SPEAKS. Yasir: "in the last celebration screen Swifty
        jumps and celebrates, then starts speaking - the VO should only play when she starts speaking".
@@ -14676,16 +14580,11 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
        finishes the landing over the clip's lead-in and then lip-syncs the WHOLE line on the talk
        sheet (a 25 ms stand-in "first word" stops the kit spending the real first words on a jump). */
     state.ownsAudio = true;
-    const M = EA.meta, S = M.shabaash, COLS = M.cols || 6;
+    const M = EA.meta, S = M.shabaash;
     const sp = document.createElement("div"); sp.className = "swc-sprite";
-    sp.innerHTML = '<div class="swc-art"></div>'; box.appendChild(sp);
-    const art = sp.firstChild; art.style.aspectRatio = M.fw + " / " + M.fh;
-    art.style.backgroundImage = 'url("' + EA.base + S.src + '")';
-    const showF = (i)=>{ const c = i % COLS, rr = Math.floor(i / COLS);
-      art.style.backgroundPosition = (c * 100 / (COLS - 1)) + "% " + (rr * 100 / (COLS - 1)) + "%";
-      sp.dataset.sheet = "shabaash"; sp.dataset.f = i; };
+    const pic = SwiftieSheets.art(sp, M);
+    const showF = (i)=>{ pic(JUMP, i); sp.dataset.sheet = "shabaash"; sp.dataset.f = i; };
     const frames = S.pre.concat(S.word), FMS = 45;          /* ~22 fps: 30 frames, 1.35 s */
-    showF(frames[0]);
     const bits = EA.track.bits, lead = Math.max(0, bits.indexOf("1"));
     const step = EA.track.step_ms || 25;
     const bits2 = "1" + "00000000" + bits.slice(lead);      /* stand-in word, 200 ms gap, the line */
@@ -14694,25 +14593,25 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
       get paused(){ return clock.paused; }, get ended(){ return clock.ended; },
       get currentTime(){ const t = clock.currentTime; return t > 0 ? Math.max(0.001, t + shift) : 0; }
     };
-    const t0 = performance.now(), mt = _mountTok;
-    let celebrationStopped = false, voicePlayer = null;
-    box._stopCelebration = ()=>{ celebrationStopped = true; if(voicePlayer) voicePlayer.stop(); box._stopCelebration = null; };
-    (function jump(){
+    const mt = _mountTok;
+    let t0 = 0, celebrationStopped = false, voicePlayer = null;
+    box._stopCelebration = ()=>{ celebrationStopped = true; if(voicePlayer) voicePlayer.stop(); SwiftieSheets.close(JUMP, TALK, IDLE); box._stopCelebration = null; };
+    /* she comes in with the first frame of her jump: at once - its sheet is open - or, on a jump straight to this page, as soon as it is */
+    let up = false;
+    const begin = ()=>{ if(up || celebrationStopped || mt !== _mountTok) return; up = true;
+      box.appendChild(sp); showF(frames[0]); t0 = performance.now(); SwiftieSheets.open(TALK); jump(); };
+    SwiftieSheets.open(JUMP).then(begin); setTimeout(begin, 1000);
+    function jump(){
       if(celebrationStopped || !sp.isConnected || CARD.slides[state.idx] !== slide || mt !== _mountTok) return;
       const k = Math.floor((performance.now() - t0) / FMS);
       if(k < frames.length){ showF(frames[k]); requestAnimationFrame(jump); return; }
       /* the jump is over: the line starts, and the kit takes over the moment it is sounding */
       const src = (typeof audioFor === "function") ? audioFor(slide, "prompt") : null;
-      let h=null;
-      const finish=()=>{if(celebrationStopped||CARD.slides[state.idx]!==slide||mt!==_mountTok)return;pvEndReady();
-        Promise.all([SwiftieSprites.prepare('rest'),SwiftieSprites.prepare('laugh')]).then(loaded=>{
-          if(celebrationStopped||!loaded.every(Boolean)||!box.isConnected||mt!==_mountTok||CARD.slides[state.idx]!==slide)return;
-          if(h)h.stop();endFun(box);
-        });
-      };
-      box.dataset.state='speaking';
+      const finish=()=>{ if(!celebrationStopped && CARD.slides[state.idx]===slide && mt===_mountTok) pvEndReady(); };   // (she idles on: the kit's own, to the end)
+      box.dataset.state='speaking'; SwiftieSheets.open(IDLE);
+      voEl.__swcAt = null;                                    // (when this line is heard, not the last one: one voice element says them all)
       if(src) play(src,finish); else finish();
-      h = SwiftieCelebration.play({ host: box, meta: M, base: EA.base, bits: bits2, step_ms: step, audio: clock2 });
+      const h = SwiftieCelebration.play({ host: box, meta: M, base: EA.base, bits: bits2, step_ms: step, audio: clock2, onIdle: ()=> SwiftieSheets.close(JUMP, TALK) });
       voicePlayer = h;
       h.el.style.animation = "none"; h.el.style.position = "absolute"; h.el.style.inset = "0";
       h.el.style.visibility = "hidden";
@@ -14721,7 +14620,7 @@ PVLanding.intro();   // [landing pv] the picture comes in with the greeting
         if(h.el.dataset.t !== undefined || h.el.dataset.sheet === "idle"){ h.el.style.visibility = ""; sp.remove(); return; }
         requestAnimationFrame(swap);
       })();
-    })();
+    }
     return r;
   };
 })();

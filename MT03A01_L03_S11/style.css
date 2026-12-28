@@ -569,11 +569,15 @@ body.is-start .phase-gate{
    ========================= END LAYOUT PARITY ============================== */
 
 /* ===== FLN ANIMATION KIT: reduced-motion BEGIN ===== */
-html.no-anim *, html.no-anim *::before, html.no-anim *::after{
-  animation:none!important; transition:none!important;
-}
+/* Pages 3 to 18 bring their pieces in with an animation and hold them unseen until it has run: there it is over at once. Not run at all
+   (as everywhere else, and until 2026-12-28 there too) the toys, trays, eggs, the machine and the title bars never showed. */
+html.no-anim *, html.no-anim *::before, html.no-anim *::after{ transition:none!important; }
+html.no-anim :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *), html.no-anim :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *)::before, html.no-anim :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *)::after{ animation:none!important; }
+html.no-anim :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *, html.no-anim :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *::before, html.no-anim :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *::after{ animation-duration:.01ms!important; animation-delay:0s!important; animation-iteration-count:1!important; }
 @media (prefers-reduced-motion: reduce){
-  *, *::before, *::after{ animation:none!important; transition:none!important; }
+  *, *::before, *::after{ transition:none!important; }
+  :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *), :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *)::before, :not(:is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *)::after{ animation:none!important; }
+  :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *, :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *::before, :is(.t3x,.t3y,.t3z,.t4e,.t5m,.t5s,.g1p,.g1q,.g2m,.g3r) *::after{ animation-duration:.01ms!important; animation-delay:0s!important; animation-iteration-count:1!important; }
 }
 /* ===== FLN ANIMATION KIT: reduced-motion END ===== */
 
@@ -2367,9 +2371,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .swc-sprite .swc-art{position:absolute;left:50%;bottom:0;height:117.3%;transform:translateX(-50%);
   background-repeat:no-repeat;background-size:600% 600%;filter:drop-shadow(0 12px 22px rgba(0,47,118,.22));}
 @keyframes swcPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-#celBox.swc-playful{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-#celBox.swc-playful:focus-visible{outline:3px solid #1264b5;outline-offset:10px;border-radius:32px;}
-#celBox.swc-playful[data-state="laugh"]{cursor:default;}
 /* pages 1, 2: a child's portrait lights as their name is said - a ring of light and a beat (user 2026-10-23) */
 .pv-person.pv-person-hl .pv-av{animation:pvPersonHl 1.3s ease-in-out 1;border-radius:50%;}
 @keyframes pvPersonHl{0%,100%{scale:1;box-shadow:0 0 0 0 rgba(255,190,40,0);}
@@ -4276,6 +4277,21 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .phase-gate.pg-ref.pg-up #phaseGateImg{animation:pgUpIn .3s ease-out both !important;}
 .phase-gate.pg-ref.pg-talk.pg-sink #phaseGateImg{animation:pgPeekDown .34s ease-in both !important;}
 html.no-anim .phase-gate.pg-ref #phaseGateTitle.pg-pop, html.no-anim .phase-gate.pg-ref.pg-up #phaseGateImg, html.no-anim .phase-gate.pg-ref.pg-talk #phaseGateImg{animation:none !important;}
+/* ===== [option buttons] PAGES 3 - 8: their options' one button (user 2026-12-28: "take the reference of this file options shape and the
+   size", mt03a03l03s03.vercel.app, page 12, G5) =====
+   That page's answer button (its .ck-opt, measured there at 1333 x 750): a white face 216 x 104 with a 4px edge and 24px corners on an
+   8px lip of a deeper shade, a soft shadow on the floor under it (0 14px 20px), its words Baloo 2 ExtraBold 58px with their ink in the
+   middle of the face. The words are this lesson's own; each page gives the button its own colours (--ob-edge, --ob-lip, --ob-ink,
+   --ob-soft, in its block) and its places (app.js OPT_CX: under what the page counts; OPT_Y: 608 on all six). How an option comes in
+   (t3xOptPop, on the options sound's pops), wiggles, switches off, presses in and pulses is each page's own, as before; the right one
+   goes the lesson's green, its lip a deeper one. */
+.obt{top:608px;width:216px;height:112px;}
+.obt .obf{position:absolute;left:0;top:0;width:216px;height:104px;box-sizing:border-box;background:#FFFFFF;border:4px solid var(--ob-edge);border-radius:24px;
+  box-shadow:0 8px 0 var(--ob-lip),0 14px 20px var(--ob-soft);transition:background-color .2s,border-color .2s,box-shadow .2s;}
+.obt .txt{position:absolute;left:108px;top:53px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;
+  font-size:58px;line-height:normal;color:var(--ob-ink);}
+.obt .txt .op{font-size:48px;}
+.obt.tap .obf{background:#CCF8D8;border-color:#00B132;box-shadow:0 8px 0 #008729,0 14px 20px rgba(0,88,27,.2);}
 /* ===== [T3a trays] PAGE 3 (T3a) = the Figma frame 139-3185 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3X =====
    No card: the whole 1280 x 720 frame is drawn on the stage (.t3x, scaled by --fig-s exactly as the reference's .fig-t12 is), in
    Figma px. The room (t3a_room2.webp: the wall, skirting, tiled floor and the orange table, drawn to the frame) is the stage's own
@@ -4346,18 +4362,14 @@ body.vo-busy .t3x-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
 .t3x-horse.ph.rel{animation:t3xHorseRel .4s ease-in-out both;}
 @keyframes t3xHorseRel{from{transform:scale(1.12);filter:drop-shadow(0 0 2.5px rgba(255,250,226,.95)) drop-shadow(0 0 7px rgba(255,196,46,.8));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the options (Figma 139-3185, resized by the user 2026-12-20 - Figma's 1333 px values / 1.0414 in this 1280 px frame: 299 x 117 at
-   y 587 - a 111px cream face with a 2.39px #002F76 edge on a #002F76 plate, 12px corners, the 0 4px 2px shadow; the sums Baloo 2 Bold
-   60px #002F76, centred 0.5 px right of the middle at y 643, the middle one's at 646, as Figma sets them). They pop in one by one */
-.t3x-opt{top:563.665px;width:287.114px;height:112.348px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above - in the terracotta of the trays and the table), on a layer that undoes this
+   frame's scale, so they are the button's own size; the sums 50px - the longest, 4 + 4 + 4, keeps 22px clear at each end. They pop in
+   one by one */
+.t3x{--ob-edge:#F47B30;--ob-lip:#BF4A17;--ob-ink:#7A2E10;--ob-soft:rgba(122,46,16,.2);}
+.t3x-opts{left:0;top:0;width:1333px;height:750px;transform:scale(calc(1 / var(--fig-s)));transform-origin:0 0;pointer-events:none;}
+.t3x-opt{--fig-s:1;position:absolute;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t3x-oin{position:absolute;inset:0;}
-.t3x-oin > *{position:absolute;}
-.t3x-opt .lip{left:0;top:0;width:100%;height:100%;border-radius:11.523px;background:#002F76;box-shadow:0 3.841px 1.921px rgba(0,0,0,.25);transition:background-color .2s;}
-.t3x-opt .face{left:0;top:0;width:100%;height:106.587px;box-sizing:border-box;border-radius:11.523px;background:#FEF9DE;border:2.295px solid #002F76;
-  transition:background-color .2s,border-color .2s;}
-.t3x-opt .txt{left:28.807px;top:53.774px;width:230.459px;transform:translateY(-50%);text-align:center;white-space:nowrap;
-  font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:57.615px;line-height:normal;color:#002F76;}
-.t3x-opt.p1 .txt{top:56.655px;}
+.t3x-opt .txt{top:54px;font-size:50px;word-spacing:-3px;}
 .t3x-tok{display:inline-block;transform-origin:50% 55%;}
 .t3x-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 @keyframes t3xOptPop{0%{opacity:0;transform:scale(.3);}40%{opacity:1;transform:scale(1.08);}70%{transform:scale(.97);}100%{opacity:1;transform:scale(1);}}   /* the reference's figOptPop */
@@ -4372,13 +4384,11 @@ body.vo-busy .t3x .t3x-opt{pointer-events:none !important;}   /* while a line pl
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's figOptTap) */
 .t3x-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
 @keyframes t3xOptTap{0%{transform:scale(1);}25%{transform:translateY(2px) scale(.96);}60%{transform:scale(1.05);}100%{transform:scale(1);}}
-.t3x-opt.tap .face{background:#CCF8D8;border-color:#00B132;}
-.t3x-opt.tap .lip{background:#00B132;}
 /* "4 को 3 बार जोड़ेंगे": each 4 of 4 + 4 + 4 lights with its tray - the lesson's word highlight (page 1's: orange, a little pop), held */
 .t3x-tok.ph{color:#E86A00;animation:t3xTokPh .45s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes t3xTokPh{0%{transform:scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}55%{transform:scale(1.22);text-shadow:0 0 10px rgba(255,196,46,.9);}
   100%{transform:scale(1.12);text-shadow:0 0 6px rgba(255,196,46,.7);}}
-.t3x-tok.ph.rel{color:#002F76;animation:t3xTokRel .4s ease-in-out both;transition:color .4s ease;}
+.t3x-tok.ph.rel{color:var(--ob-ink);animation:t3xTokRel .4s ease-in-out both;transition:color .4s ease;}
 @keyframes t3xTokRel{from{transform:scale(1.12);text-shadow:0 0 6px rgba(255,196,46,.7);}to{transform:scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}}
 /* 12 s of stillness: the options pulse (a gentle beat with the same glow) until the next touch; each ends its beat */
 .t3x-oin{transform-origin:50% 50%;}
@@ -4512,17 +4522,13 @@ body.tut-page.t3y-page{background:#FDD6CA;}
 .t3y-spk.busy,body.vo-busy .t3y-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t3y-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t3y-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (Figma: 263 x 115 at y 598, by their middles 269.5 / 666.5 / 1086.5 - a cream-to-sand ring with a 5px maroon edge,
-   60px corners, a 0 4px 2px shadow, a cream face 241 x 93 inside it; the number Baloo 2 Bold 80px maroon). They pop in one by one
+/* the options (user 2026-12-28: [option buttons], above page 3's - in the label bar's plum; one number each, 66px). They pop in one by one
    (page 3's) */
-.t3y-opt{top:598px;width:263px;height:115px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+.t3y{--ob-edge:#D6408F;--ob-lip:#9B1261;--ob-ink:#830758;--ob-soft:rgba(110,8,72,.2);}
+.t3y-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t3y-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t3y-oin > *{position:absolute;}
-.t3y-opt .ring{left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:60px;background:linear-gradient(180deg,#F0EACF,#DDD5A7);
-  border:5px solid #830758;box-shadow:0 4px 2px rgba(0,0,0,.35);}
-.t3y-opt .face{left:11px;top:11px;width:241px;height:93px;border-radius:60px;background:#FEF9DE;}
-.t3y-opt .txt{left:.5px;top:.5px;width:100%;height:100%;display:flex;align-items:center;justify-content:center;white-space:nowrap;
-  font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:80px;line-height:normal;color:#830758;}
+.t3y-opt .txt{top:54.5px;font-size:66px;}
 .t3y-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t3y.q-tapping .t3y-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -4532,8 +4538,6 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
 .t3y .t3y-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t3y-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
-.t3y-opt.tap .ring{border-color:#00B132;background:linear-gradient(180deg,#DDF8E5,#B5E9C3);}
-.t3y-opt.tap .face{background:#CCF8D8;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
    1.1 s, each ending its beat), in a rose glow - it suits their plum edges and reads on the pink floor */
 .t3y-oin.pulse{animation:t3yOptPulse 1.1s ease-in-out infinite;}
@@ -4559,17 +4563,18 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
 .t3y-tagi.ph.rel .t3y-tagt{color:#830758;}
 @keyframes t3yTagRel{from{transform:scale(1.12);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the chosen number on its way into the blank: an arc (across eased in and out, up eased out), 80px down to the label's 60px, in a
+/* the chosen number on its way into the blank: an arc (across eased in and out, up eased out), 66px down to the label's 60px, in a
    passing glow */
 .t3y-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t3y-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:80px;line-height:normal;
+.t3y-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:66px;line-height:normal;
   color:#830758;transform:translate(-50%,-50%);}
 .t3y-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
 .t3y-fly.go .t3y-flyi{animation:t3yFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
 @keyframes t3yFlyX{from{transform:translateX(0);}to{transform:translateX(var(--dx));}}
 @keyframes t3yFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
   40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
-  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(.75);text-shadow:0 0 0 rgba(255,196,46,0);}}
+  0%,49%{font-weight:800;}50%,100%{font-weight:700;}
+  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(.909);text-shadow:0 0 0 rgba(255,196,46,0);}}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
    pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t3y-hand{display:none;pointer-events:none;z-index:5;}
@@ -4683,17 +4688,13 @@ body.tut-page.t3z-page{background:#FDD4B6;}
 .t3z-spk.busy,body.vo-busy .t3z-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t3z-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t3z-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (Figma: 263 x 115 at y 591, by their middles 277.5 / 668.5 / 1059.5 - a cream-to-sand ring with a 5px olive edge, 60px
-   corners, a 0 4px 2px shadow, a cream face 241 x 93 inside it; the number Baloo 2 Bold 80px olive). They pop in one by one (page
-   3's) */
-.t3z-opt{top:591px;width:263px;height:115px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above page 3's - in the label bar's olive; one number each, 66px). They pop in one by one
+   (page 3's) */
+.t3z{--ob-edge:#7FA31B;--ob-lip:#4B6A05;--ob-ink:#405C03;--ob-soft:rgba(54,78,4,.2);}
+.t3z-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t3z-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t3z-oin > *{position:absolute;}
-.t3z-opt .ring{left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:60px;background:linear-gradient(180deg,#F0EACF,#DDD5A7);
-  border:5px solid #405C03;box-shadow:0 4px 2px rgba(0,0,0,.35);}
-.t3z-opt .face{left:11px;top:11px;width:241px;height:93px;border-radius:60px;background:#FEF9DE;}
-.t3z-opt .txt{left:.5px;top:.5px;width:100%;height:100%;display:flex;align-items:center;justify-content:center;white-space:nowrap;
-  font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:80px;line-height:normal;color:#405C03;}
+.t3z-opt .txt{top:54.5px;font-size:66px;}
 .t3z-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t3z.q-tapping .t3z-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -4703,8 +4704,6 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
 .t3z .t3z-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t3z-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
-.t3z-opt.tap .ring{border-color:#00B132;background:linear-gradient(180deg,#DDF8E5,#B5E9C3);}
-.t3z-opt.tap .face{background:#CCF8D8;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
    1.1 s, each ending its beat), in a lime glow - it suits their olive edges and reads on the peach floor */
 .t3z-oin.pulse{animation:t3zOptPulse 1.1s ease-in-out infinite;}
@@ -4725,10 +4724,10 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
 .t3z-tagi.ph .t3z-tagt{color:#E86A00;}
 .t3z-tagi.ph.rel{animation:t3yTagRel .4s ease-in-out both;}
 .t3z-tagi.ph.rel .t3z-tagt{color:#405C03;}
-/* the chosen number on its way into the blank: an arc (across eased in and out, up eased out), 80px down to the label's 60px, in a
+/* the chosen number on its way into the blank: an arc (across eased in and out, up eased out), 66px down to the label's 60px, in a
    passing glow (page 4's) */
 .t3z-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t3z-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:80px;line-height:normal;
+.t3z-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:66px;line-height:normal;
   color:#405C03;transform:translate(-50%,-50%);}
 .t3z-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
 .t3z-fly.go .t3z-flyi{animation:t3yFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
@@ -4860,18 +4859,14 @@ body.tut-page.t4e-page{background:#FED3BE;}
 .t4e-spk.busy,body.vo-busy .t4e-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t4e-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t4e-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (Figma: 299 x 120 faces on 299 x 126 plates at y 587, by their middles 267.5 / 666.5 / 1065.5 - the face #FDF1F3 with a
-   2.39px #877FC5 edge, the plate #877FC5, 12px corners, a 0 4px 2px shadow; the sums Baloo 2 Bold 60px #413C6C, a × as Figma's X at
-   50px, centred at the middle + .5, 650). They pop in one by one (page 3's) */
-.t4e-opt{top:587px;width:299px;height:117px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above page 3's - in the violet of the wall and the egg trays). They pop in one
+   by one (page 3's) */
+.t4e{--ob-edge:#8B7CF0;--ob-lip:#5A47C2;--ob-ink:#413C6C;--ob-soft:rgba(53,44,122,.2);}
+.t4e-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t4e-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t4e-oin > *{position:absolute;}
-.t4e-opt .back{left:0;top:0;width:100%;height:117px;border-radius:12px;background:#877FC5;box-shadow:0 4px 2px rgba(0,0,0,.25);transition:background-color .2s;}
-.t4e-opt .face{left:0;top:0;width:100%;height:111.429px;box-sizing:border-box;border-radius:12px;background:#FDF1F3;border:2.39px solid #877FC5;
-  transition:background-color .2s,border-color .2s;}
-.t4e-opt .txt{left:150px;top:59px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;
-  line-height:normal;color:#413C6C;}
-.t4e-opt .txt .op,.t4e-flyi .op,.t4e-rt .op{font-size:50px;}
+.t4e-flyi .op{font-size:48px;}
+.t4e-rt .op{font-size:50px;}
 .t4e-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t4e.q-tapping .t4e-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -4881,22 +4876,21 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
 .t4e .t4e-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t4e-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
-.t4e-opt.tap .face{background:#CCF8D8;border-color:#00B132;}
-.t4e-opt.tap .back{background:#00B132;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
-   1.1 s, each ending its beat), in a violet glow - it suits their lavender plates and reads on the pink floor */
+   1.1 s, each ending its beat), in a violet glow - it suits their violet edges and reads on the pink floor */
 .t4e-oin.pulse{animation:t4eOptPulse 1.1s ease-in-out infinite;}
 @keyframes t4eOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(135,105,235,0));}
   50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(246,242,255,.95)) drop-shadow(0 0 11px rgba(135,105,235,.8));}}
 /* 2 × 8 on its way from its option to below 8 + 8: an arc (across eased in and out, up eased out) in a passing glow (page 4's) */
 .t4e-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t4e-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;
+.t4e-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:58px;line-height:normal;
   color:#413C6C;transform:translate(-50%,-50%);}
 .t4e-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
 .t4e-fly.go .t4e-flyi{animation:t4eFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
-@keyframes t4eFlyY{0%{transform:translate(-50%,-50%) translateY(0);text-shadow:0 0 0 rgba(255,196,46,0);}
+@keyframes t4eFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
   40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
-  100%{transform:translate(-50%,-50%) translateY(var(--dy));text-shadow:0 0 0 rgba(255,196,46,0);}}
+  0%,49%{font-weight:800;}50%,100%{font-weight:700;}
+  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(1.0345);text-shadow:0 0 0 rgba(255,196,46,0);}}   /* (58px to the box's 60px, ExtraBold to its Bold on the way) */
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
    pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip). Nudging towards the options
    (.roam) it glides from one to the next between its taps - its finger up, the ripples gone */
@@ -4920,7 +4914,7 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5m, Figma px, no scaling), from
    the frame's own layers (the Figma connector): the room (t5_room.webp, "image 464" at its place and size) is the stage's backdrop,
    so the bands round the stage carry it on; the title bar (its band, its circle - the reference's bird in it, and page 3's speaker);
-   the options 3 + 8 / 8 × 8 / 3 × 8 (Figma's cream cards on navy plates); three garlands of eight pink flowers, each hung on its own
+   the options 3 + 8 / 8 × 8 / 3 × 8 ([option buttons], above page 3's); three garlands of eight pink flowers, each hung on its own
    hook on the wall (one picture, in layers); 8 + 8 + 8 (each 8 in its garland's loop) and the box
    below them, both in page 6's boxes in this page's navy. The bird, the speaker, the options' wiggle / tap / pop and the tapping hand
    are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayPh / Rel - a garland lit,
@@ -4962,18 +4956,14 @@ body.tut-page.t5m-page{background:#C9E8FD;}
 .t5m-spk.busy,body.vo-busy .t5m-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t5m-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t5m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (Figma: 299 x 120 faces on 299 x 126 plates at y 587, by their middles 267.5 / 666.5 / 1065.5 - the face #FFEFDF with a
-   2.39px #012F76 edge, the plate #012F76, 12px corners, a 0 4px 2px shadow; the sums Baloo 2 Bold 60px #012F76, a × as Figma's X at
-   50px, centred at the middle + .5, 650). They pop in one by one (page 3's) */
-.t5m-opt{top:587px;width:299px;height:117px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above page 3's - in the wall's blue, its words the page's navy). They pop in one
+   by one (page 3's) */
+.t5m{--ob-edge:#3B8FF0;--ob-lip:#1B5CC4;--ob-ink:#012F76;--ob-soft:rgba(1,47,118,.22);}
+.t5m-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t5m-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t5m-oin > *{position:absolute;}
-.t5m-opt .back{left:0;top:0;width:100%;height:117px;border-radius:12px;background:#012F76;box-shadow:0 4px 2px rgba(0,0,0,.25);transition:background-color .2s;}
-.t5m-opt .face{left:0;top:0;width:100%;height:111.429px;box-sizing:border-box;border-radius:12px;background:#FFEFDF;border:2.39px solid #012F76;
-  transition:background-color .2s,border-color .2s;}
-.t5m-opt .txt{left:150px;top:56px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;
-  line-height:normal;color:#012F76;}
-.t5m-opt .txt .op,.t5m-flyi .op,.t5m-rt .op{font-size:50px;}
+.t5m-flyi .op{font-size:48px;}
+.t5m-rt .op{font-size:50px;}
 .t5m-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t5m.q-tapping .t5m-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -4983,10 +4973,8 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
 .t5m .t5m-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t5m-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
-.t5m-opt.tap .face{background:#CCF8D8;border-color:#00B132;}
-.t5m-opt.tap .back{background:#00B132;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
-   1.1 s, each ending its beat), in a sky-blue glow - it suits their navy plates and reads on the orange floor */
+   1.1 s, each ending its beat), in a sky-blue glow - it suits their blue edges and reads on the orange floor */
 .t5m-oin.pulse{animation:t5mOptPulse 1.1s ease-in-out infinite;}
 @keyframes t5mOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(30,150,255,0));}
   50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(238,248,255,.95)) drop-shadow(0 0 11px rgba(30,150,255,.8));}}
@@ -5061,7 +5049,7 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
 .t5m-rw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
 /* 3 × 8 on its way from its option to below 8 + 8 + 8: an arc (across eased in and out, up eased out) in a passing glow (page 6's) */
 .t5m-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t5m-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;
+.t5m-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:58px;line-height:normal;
   color:#012F76;transform:translate(-50%,-50%);}
 .t5m-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
 .t5m-fly.go .t5m-flyi{animation:t4eFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
@@ -5084,24 +5072,26 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
   .t5m.bar-in .t5m-bar,.t5m-w.in,.t5m-rw.in,.t5m-box.in,.t5m-res.in,.t5m-opt.in,.t5m-mala.in,.t5m-mala.in .t5m-hang,.t5m-mala.in .t5m-catch{animation-duration:.01s;}
   .t5m-hand.roam{transition:none;}
 }
-/* ===== [T5b students] PAGE 8 (T5b) = the Figma frame 189-2 (FLN-by-MJ-G3, user 2026-12-17) - app.js T5S =====
+/* ===== [T5b students] PAGE 8 (T5b) = the Figma frame 602-593 (FLN-by-MJ-G3, user 2026-12-28; before it 189-2, 2026-12-17) - app.js T5S =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5s, Figma px, no scaling), from
-   the frame's own layers (the Figma connector): the school ground (t5b_ground.webp, "image 470" at its place and size) is the stage's
-   backdrop, so the bands round the stage carry it on; the title bar (its band, its circle - the reference's bird in it, and page 3's
-   speaker); the options 3 × 3 / 5 × 5 / 3 × 5 (Figma's cream cards on navy plates); the children's shadows (Figma's blurred ellipses,
-   its own SVGs at their own sizes) and the fifteen children in three rows of five ("image 471" - "485": one boy picture, one girl
-   picture); 5 + 5 + 5 over the rows and the box below it, both in page 7's boxes. The bird, the speaker, the options' wiggle / tap /
-   pop and the tapping hand are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xOptPop,
-   t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the boxes' pop-in, the answer box's glow and its fill are page 4's ([T3b
-   bangles]: t3yPopIn, t3yLabPh / Rel, t3yFillIn, t3yFlyX); the boxes lit and 3 × 5's way up are page 6's ([T4 eggs]: t4eBoxPh / Rel,
-   t4eFlyY). A highlight is a glow and a slight pop, nothing else: a child lit pops a little from its soles (its feet stay on the
-   ground) in page 3's warm white-gold glow, a little smaller (it reads on the peach ground, the cream wall and the sky), held while
-   its words are said, let go (.rel) after. */
+   the frame's own layers (the Figma connector): the school, its ground and the two white lines are the stage's backdrop; the title bar
+   (its band, its circle - the reference's bird in it, and page 3's speaker); the rows' soft shadows and the three rows of children, one
+   picture; the options 3 × 3 / 5 × 5 / 3 × 5 ([option buttons], above page 3's) on the free ground below them. The bird, the speaker,
+   the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn,
+   t3xWordIn, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks). A row is one piece (user 2026-12-28: "highlight the complete
+   row at once"): lit, the whole row pops a little from its front child's soles (they stay on the ground) in page 3's warm white-gold
+   glow, held while its words are said, let go (.rel) after. */
 .stage.t5s-stage{--fig-s:1;}
-/* the ground (Figma: 1586 x 793 at -253,-28 - the picture's 1774 x 887 exactly, no crop; its right edge is the frame's), on the
-   ground's own peach */
-.stage.tut.t5s-stage{background:#FDCBAA url("assets/t5b/t5b_ground.webp") -253px -28px/1586px 793px no-repeat;}
-body.tut-page.t5s-page{background:#FDCBAA;}
+/* the school (Figma: "image 538", 1372 x 772 at -19,-16, the picture covering it) with its two white lines ("Object", at their places and
+   turns), drawn into one picture that goes on past the frame - 443 px to each side: the hedge and the ground beyond the school's ends and
+   the lines along their own slopes. It is the stage's backdrop, and, whole and unmirrored, that of the bands round the stage (app.js
+   Screen.bleed: mirrored copies - they would set a second school on each side of this one on a long phone): one piece behind the
+   stage, the sky's and the ground's own colour where the picture ends */
+.stage.tut.t5s-stage{background:#F9C5AB url("assets/t5b/t5b_school.webp") -443.366px -60.349px/2220.732px 872.196px no-repeat;}
+body.tut-page.t5s-page{background:#F9C5AB;}
+body.t5s-page .stage-bleed i{display:none;}
+body.t5s-page .stage-bleed .b-l{display:block;width:3999px;height:2250px;transform:scale(var(--scale,1)) translate(-1333px,-750px);
+  background:url("assets/t5b/t5b_school.webp") 889.634px 689.651px/2220.732px 872.196px repeat-x,linear-gradient(#67C6FD 50%,#F9C5AB 50%) !important;}
 .stage.tut.t5s-stage .slide-stage{padding:0;}
 .stage.t5s-stage .slide-host{position:relative;gap:0;}
 .stage.t5s-stage .slide-host.slide-in,.stage.t5s-stage .slide-host.q-in{animation:none;}
@@ -5130,18 +5120,12 @@ body.tut-page.t5s-page{background:#FDCBAA;}
 .t5s-spk.busy,body.vo-busy .t5s-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t5s-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t5s-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (Figma: 299 x 120 faces on 299 x 126 plates at y 587, by their middles 267.5 / 666.5 / 1065.5 - the face #FEEEE4 with a
-   2.39px #012F76 edge, the plate #012F76, 12px corners, a 0 4px 2px shadow; the sums Baloo 2 Bold 60px #012F76, a × as Figma's X at
-   50px, centred at the middle + .5, 650). They pop in one by one (page 3's) */
-.t5s-opt{top:591px;width:299px;height:117px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above page 3's - in the teal of the school's windows). They pop in one by one
+   (page 3's) */
+.t5s{--ob-edge:#17A98C;--ob-lip:#0B6F5C;--ob-ink:#0A4B3F;--ob-soft:rgba(8,70,58,.2);}
+.t5s-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t5s-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t5s-oin > *{position:absolute;}
-.t5s-opt .back{left:0;top:0;width:100%;height:117px;border-radius:12px;background:#012F76;box-shadow:0 4px 2px rgba(0,0,0,.25);transition:background-color .2s;}
-.t5s-opt .face{left:0;top:0;width:100%;height:111.429px;box-sizing:border-box;border-radius:12px;background:#FEEEE4;border:2.39px solid #012F76;
-  transition:background-color .2s,border-color .2s;}
-.t5s-opt .txt{left:150px;top:59px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;
-  line-height:normal;color:#012F76;}
-.t5s-opt .txt .op,.t5s-flyi .op,.t5s-rt .op{font-size:50px;}
 .t5s-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t5s.q-tapping .t5s-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t5s .t5s-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -5151,62 +5135,30 @@ body.vo-busy .t5s .t5s-opt{pointer-events:none !important;}   /* while a line pl
 .t5s .t5s-opt.off{pointer-events:none !important;cursor:default;filter:grayscale(1) opacity(.42);}
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t5s-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
-.t5s-opt.tap .face{background:#CCF8D8;border-color:#00B132;}
-.t5s-opt.tap .back{background:#00B132;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
-   1.1 s, each ending its beat), in a sky-blue glow - it suits their navy plates and reads on the sandy ground */
+   1.1 s, each ending its beat), in an aqua glow - it suits their teal edges and reads on the sandy ground */
 .t5s-oin.pulse{animation:t5sOptPulse 1.1s ease-in-out infinite;}
-@keyframes t5sOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(30,150,255,0));}
-  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(238,248,255,.95)) drop-shadow(0 0 11px rgba(30,150,255,.8));}}
-/* the children's shadows: Figma's ellipses (each SVG at its own width and height - the ellipse with 8 px round it for its blur) */
-.t5s-sh{display:block;max-width:none;pointer-events:none;}
-/* the children: each its box ("image 47x" at its place and size), its picture fitted as Figma fits it (cover); no taps */
-.t5s-kid{pointer-events:none;}
-.t5s-klift{position:absolute;inset:0;}
-.t5s-kimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;}
-/* a child lit: it pops a little from its soles (to 5%, held at 3%) in the glow - its feet stay on the ground */
-.t5s-klift.ph{animation:t5sKidPh .5s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t5sKidPh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{transform:scale(1.05);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 9px rgba(255,196,46,.9));}
-  100%{transform:scale(1.03);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
-.t5s-klift.ph.rel{animation:t5sKidRel .4s ease-in-out both;}
-@keyframes t5sKidRel{from{transform:scale(1.03);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
+@keyframes t5sOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(0,190,165,0));}
+  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(232,255,250,.95)) drop-shadow(0 0 11px rgba(0,190,165,.8));}}
+/* the rows' shadows (Figma: a #B8886D bar at 45% behind each row, y 229, 348 high, blurred 20px): each comes in with its row */
+.t5s-sh{top:229px;height:348px;border-radius:5px;background:rgba(184,136,109,.45);filter:blur(20px);opacity:0;pointer-events:none;}
+.t5s-sh.in{opacity:1;transition:opacity .55s ease-out;}
+/* the rows (one picture at three places; no taps): each steps up to its place - from a pace behind, a little smaller, its front child's
+   soles leading - and settles */
+.t5s-row{pointer-events:none;}
+.t5s-rin,.t5s-rlift{position:absolute;inset:0;transform-origin:var(--feet);}
+.t5s-rin{opacity:0;}
+.t5s-row.in .t5s-rin{opacity:1;animation:t5sRowIn .65s cubic-bezier(.2,.75,.3,1) both;}
+@keyframes t5sRowIn{0%{opacity:0;transform:translateY(-18px) scale(.9);}45%{opacity:1;}72%{transform:translateY(1.5px) scale(1.012);}100%{opacity:1;transform:none;}}
+.t5s-rimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
+/* a row lit - the whole row at once: it pops a little from the front child's soles (to 4.5%, held at 3%) in the glow */
+.t5s-rlift.ph{animation:t5sRowPh .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t5sRowPh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
+  55%{transform:scale(1.045);filter:drop-shadow(0 0 4px rgba(255,250,226,1)) drop-shadow(0 0 12px rgba(255,196,46,.9));}
+  100%{transform:scale(1.03);filter:drop-shadow(0 0 3px rgba(255,250,226,.95)) drop-shadow(0 0 9px rgba(255,196,46,.78));}}
+.t5s-rlift.ph.rel{animation:t5sRowRel .4s ease-in-out both;}
+@keyframes t5sRowRel{from{transform:scale(1.03);filter:drop-shadow(0 0 3px rgba(255,250,226,.95)) drop-shadow(0 0 9px rgba(255,196,46,.78));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* 5 + 5 + 5 (page 7's boxes - white, 10px corners, a 2px edge drawn outside the box, 12px round its outer corners - in this page's navy;
-   Baloo 2 SemiBold 58px #012F76): each pops in with its words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign
-   orange (page 6's) */
-.t5s-box{opacity:0;transform:scale(.3);pointer-events:none;}
-.t5s-box.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t5s-boxi{position:absolute;inset:-2px;box-sizing:border-box;background:#FFFFFF;border:2px solid #012F76;border-radius:12px;transform-origin:50% 50%;}
-.t5s-bt{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:600;font-size:58px;
-  line-height:normal;color:#012F76;transition:color .3s ease;}
-.t5s-boxi.ph{animation:t4eBoxPh .45s cubic-bezier(.2,.8,.3,1) both;}
-.t5s-boxi.ph .t5s-bt{color:#E86A00;}
-.t5s-boxi.ph.rel{animation:t4eBoxRel .4s ease-in-out both;}
-.t5s-boxi.ph.rel .t5s-bt{color:#012F76;}
-/* the answer below 5 + 5 + 5 (the deck: "3 बार 5", then the right option 3 × 5 moved there): page 7's box (white, its navy edge, 75px
-   high with it), its middle under the middle 5's, as wide as its words with a margin round them - it narrows as "3 बार 5" gives way to
-   3 × 5; the words are the options' (Baloo 2 Bold 60px). It pops in as its first word is said; lit (3 × 5 in it), page 4's label
-   glow, held */
-.t5s-res{width:0;height:75px;display:flex;justify-content:center;opacity:0;transform:scale(.3);transform-origin:50% 50%;pointer-events:none;}
-.t5s-res.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t5s-resi{flex:none;height:75px;box-sizing:border-box;background:#FFFFFF;border:2px solid #012F76;border-radius:12px;display:flex;
-  align-items:center;justify-content:center;transform-origin:50% 50%;transition:width .3s ease-in-out;}
-.t5s-res:not(.in) .t5s-resi{transition:none;}
-.t5s-resi.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t5s-resi.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
-.t5s-rt{flex:none;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#012F76;
-  transition:opacity .2s ease;}
-.t5s-rt.out{opacity:0;}
-.t5s-rt.filled{animation:t3yFillIn .4s cubic-bezier(.3,1.2,.5,1) both;}
-.t5s-rw{display:inline-block;opacity:0;}
-.t5s-rw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
-/* 3 × 5 on its way from its option to below 5 + 5 + 5: an arc (across eased in and out, up eased out) in a passing glow (page 6's) */
-.t5s-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t5s-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;
-  color:#012F76;transform:translate(-50%,-50%);}
-.t5s-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
-.t5s-fly.go .t5s-flyi{animation:t4eFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
    pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip). Nudging towards the options
    (.roam) it glides from one to the next between its taps - its finger up, the ripples gone (page 6's) */
@@ -5223,7 +5175,7 @@ body.vo-busy .t5s .t5s-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t5s.bar-in .t5s-bar,.t5s-w.in,.t5s-rw.in,.t5s-box.in,.t5s-res.in,.t5s-opt.in{animation-duration:.01s;}
+  .t5s.bar-in .t5s-bar,.t5s-w.in,.t5s-row.in .t5s-rin,.t5s-opt.in{animation-duration:.01s;}
   .t5s-hand.roam{transition:none;}
 }
 /* ===== [G1a trays] PAGE 9 (G1a) = the Figma frame 192-255 (FLN-by-MJ-G3, user 2026-12-17) - app.js G1P =====
@@ -5291,23 +5243,23 @@ body.g1p-page .stage-bleed .b-t::before,body.g1p-page .stage-bleed .b-tl::before
 .g1p-spk.busy,body.vo-busy .g1p-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .g1p-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .g1p-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the label bar (Figma: 299 x 120 at 517,198 - white, a 5px #012F76 edge inside it, 12px corners, a 0 4px 4px 25% shadow; its words
-   Baloo 2 Bold #012F76 centred on 667,258 - the numbers 75px, the X 60px). It pops in as page 4's boxes do, on its first word; its
-   parts come in as they are said; a number lit turns orange as it pops (to 16%, held at 10%) in a soft gold glow, let go after */
-.g1p-lab{left:517px;top:198px;width:299px;height:120px;opacity:0;transform:scale(.3);pointer-events:none;}
+/* the label bar (Figma 192-255, 2026-12-28: 236 x 100 at 541,215 - white, a 5px edge inside it in the trays' dark teal #024847, 12px
+   corners, a 0 4px 4px 25% shadow; its words Baloo 2 Bold #024847, the numbers 65px, the X 55px, the spaces between them those of
+   75px). It pops in as page 4's boxes do, on its first word; its parts come in as they are said; a number lit turns orange as it pops
+   (to 16%, held at 10%) in a soft gold glow, let go after */
+.g1p-lab{left:541px;top:215px;width:236px;height:100px;opacity:0;transform:scale(.3);pointer-events:none;}
 .g1p-lab.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.g1p-labi{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:5px solid #012F76;border-radius:12px;box-shadow:0 4px 4px rgba(0,0,0,.25);}
-/* (the words' ink as Figma draws it, centred on 666.5,256 - Figma's text box with its own line height: here the line box centred 5px
-   left of and 4.5px above the box's middle puts every glyph on Figma's pixels) */
-.g1p-lt{position:absolute;left:145px;top:55.5px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;
-  font-size:75px;line-height:normal;color:#012F76;}
-.g1p-lw{display:inline-block;opacity:0;transform-origin:50% 55%;}
-.g1p-lw.op{font-size:60px;}
+.g1p-labi{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:5px solid #024847;border-radius:12px;box-shadow:0 4px 4px rgba(0,0,0,.25);}
+/* (the words' line box, from inside the edge: every glyph on Figma's pixels) */
+.g1p-lt{position:absolute;left:112.5px;top:45.25px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;
+  font-size:75px;line-height:normal;color:#024847;}
+.g1p-lw{display:inline-block;opacity:0;transform-origin:50% 55%;font-size:65px;}
+.g1p-lw.op{font-size:55px;}
 .g1p-lw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
 .g1p-lw.in.ph{color:#E86A00;animation:g1pNumPh .45s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes g1pNumPh{0%{transform:scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}55%{transform:scale(1.16);text-shadow:0 0 10px rgba(255,196,46,.9);}
   100%{transform:scale(1.1);text-shadow:0 0 6px rgba(255,196,46,.7);}}
-.g1p-lw.in.ph.rel{color:#012F76;animation:g1pNumRel .4s ease-in-out both;transition:color .4s ease;}
+.g1p-lw.in.ph.rel{color:#024847;animation:g1pNumRel .4s ease-in-out both;transition:color .4s ease;}
 @keyframes g1pNumRel{from{transform:scale(1.1);text-shadow:0 0 6px rgba(255,196,46,.7);}to{transform:scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}}
 /* the trays (Figma: 396 x 264 at 37 / 469 / 901, 454 - each its picture with a 0 4px 4px 35% black shadow): hidden below the stage
    until they slide up together, slowly, on the slide sound - at their fastest 330 ms in (where the sound peaks), settling softly
@@ -5439,18 +5391,18 @@ body.g1q-page .stage-bleed .b-t::before,body.g1q-page .stage-bleed .b-tl::before
 .g1q-spk.busy,body.vo-busy .g1q-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .g1q-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .g1q-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the label bar (Figma: 299 x 120 at 517,198 - white, a 5px #012F76 edge inside it, 12px corners, a 0 4px 4px 25% shadow; its words
-   "5 X 2" Baloo 2 Bold #012F76 centred on 667,258 - the numbers 75px, the X 60px). It pops in as page 4's boxes do, on its first
-   word; its parts come in as they are said; a number lit turns orange as it pops (to 16%, held at 10%) in a soft gold glow, let go
-   after */
-.g1q-lab{left:517px;top:198px;width:299px;height:120px;opacity:0;transform:scale(.3);pointer-events:none;}
+/* the label bar (Figma 198-499, 2026-12-28: 236 x 100 at 549,225 - white, a 5px edge inside it in the trays' purple #744A7F, 12px
+   corners, a 0 4px 4px 25% shadow; its words Baloo 2 Bold #012F76, the numbers 65px, the X 55px, the spaces between them those of
+   75px). It pops in as page 4's boxes do, on its first word; its parts come in as they are said; a number lit turns orange as it pops
+   (to 16%, held at 10%) in a soft gold glow, let go after */
+.g1q-lab{left:549px;top:225px;width:236px;height:100px;opacity:0;transform:scale(.3);pointer-events:none;}
 .g1q-lab.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.g1q-labi{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:5px solid #012F76;border-radius:12px;box-shadow:0 4px 4px rgba(0,0,0,.25);}
-/* (the words' line box centred 5px left of and 4.5px above the box's middle, as page 9's: every glyph on Figma's pixels) */
-.g1q-lt{position:absolute;left:145px;top:55.5px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;
+.g1q-labi{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:5px solid #744A7F;border-radius:12px;box-shadow:0 4px 4px rgba(0,0,0,.25);}
+/* (the words' line box, from inside the edge: every glyph on Figma's pixels) */
+.g1q-lt{position:absolute;left:112.5px;top:45.25px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;
   font-size:75px;line-height:normal;color:#012F76;}
-.g1q-lw{display:inline-block;opacity:0;transform-origin:50% 55%;}
-.g1q-lw.op{font-size:60px;}
+.g1q-lw{display:inline-block;opacity:0;transform-origin:50% 55%;font-size:65px;}
+.g1q-lw.op{font-size:55px;}
 .g1q-lw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
 .g1q-lw.in.ph{color:#E86A00;animation:g1pNumPh .45s cubic-bezier(.2,.8,.3,1) both;}
 .g1q-lw.in.ph.rel{color:#012F76;animation:g1pNumRel .4s ease-in-out both;transition:color .4s ease;}
@@ -5672,15 +5624,12 @@ html:not(.bands-x) .g3r-world .tx,html:not(.bands-y) .g3r-world .ty{display:none
 .g3r-view{position:absolute;overflow:hidden;border-radius:56px;isolation:isolate;background:#8FD3FC;}
 .g3r-skyb{left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgb(115,204,252) 0%,rgb(121,207,252) 27%,rgb(130,210,252) 53%,rgb(140,214,252) 80%,rgb(154,218,252) 100%);}
 .g3r-vin{position:absolute;left:0;top:0;width:875.1px;height:492.05px;}
-.g3r-vimg{left:0;top:0;width:100%;height:100%;}
-.g3r-haze{left:0;bottom:calc(100% - 1px);width:100%;height:330px;background:linear-gradient(0deg,rgb(98,198,251) 0%,rgba(100,199,251,.86) 24%,rgba(106,201,252,.44) 60%,rgba(115,204,252,0) 100%);}
-/* the view's two clouds drift, slowly, to and fro */
-.g3r-cloud.ca{animation:g3rDriftA 26s ease-in-out infinite alternate;}
-.g3r-cloud.cb{animation:g3rDriftB 31s ease-in-out infinite alternate;}
-@keyframes g3rDriftA{from{translate:0 0;}to{translate:34px 0;}}
-@keyframes g3rDriftB{from{translate:0 0;}to{translate:-30px 0;}}
-/* the tower: its arms (hinged at their right edge, on the tower - they swing away, app.js), its lights and its beacon */
-.g3r-arm{transform-origin:100% 50%;}
+.g3r .g3r-vimg{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.g3r-haze{left:0;bottom:calc(100% - 1px);width:100%;height:330px;background:linear-gradient(0deg,rgb(112,213,253) 0%,rgba(113,211,253,.86) 24%,rgba(114,208,252,.44) 60%,rgba(115,204,252,0) 100%);}
+/* the tower: its arms (hinged on the tower, 2 px in from their right edge - they swing away, app.js; .g3r-armb: the part each shows in, its platform
+   before it), its lights and its beacon */
+.g3r-armb{position:absolute;}
+.g3r .g3r-arm{left:0;top:0;width:100%;height:100%;transform-origin:96.5% 50%;}
 .g3r-tl{width:3.4px;height:3.4px;margin:-1.7px 0 0 -1.7px;border-radius:50%;background:#FFE7A0;opacity:0;
   box-shadow:0 0 2px 1px rgba(255,196,60,.95),0 0 6px 2px rgba(255,150,30,.65);transition:opacity .12s ease-out;}
 .g3r-tl.on{opacity:1;}
@@ -5689,7 +5638,7 @@ html:not(.bands-x) .g3r-world .tx,html:not(.bands-y) .g3r-world .ty{display:none
 .g3r-tl.bc.blink{animation:g3rTl .8s steps(1) infinite;}
 @keyframes g3rTl{0%{opacity:1;}50%{opacity:.22;}}
 .g3r-padsh{border-radius:50%;background:#E1B68D;opacity:0;}
-.g3r-gglow{left:354px;top:246px;width:122px;height:44px;border-radius:50%;opacity:0;pointer-events:none;
+.g3r-gglow{left:354px;top:292px;width:122px;height:44px;border-radius:50%;opacity:0;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,170,60,.6) 45%,rgba(255,120,30,0));}
 /* the flight's layer (the screen's px once the view fills it): the sky darkening, space and its stars, the clouds, the rockets, the smoke */
 .g3r-fly{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;pointer-events:none;}
@@ -5807,6 +5756,6 @@ body.vo-busy .g3r .g3r-opt{pointer-events:none !important;}
 @keyframes g3rRel{from{scale:var(--g3r-ph,1.05);filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,206,84,.68));}
   to{scale:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,206,84,0));}}
 @media (prefers-reduced-motion: reduce){
-  .g3r-cloud.ca,.g3r-cloud.cb,.g3r-star,.g3r-rk.hover .g3r-rkh{animation:none;}
+  .g3r-star,.g3r-rk.hover .g3r-rkh{animation:none;}
   .g3r-mach.drop,.g3r-opt.in{animation-duration:.01s;}
 }
