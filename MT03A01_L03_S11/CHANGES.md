@@ -122,6 +122,49 @@ Proof shots: `_review_shots/NN_<TYPE>.png` (01 = landing, 02 = T1 … 24 = END).
 | 85 | chat 2026-12-28 | "i have changed the launch site location and the placement of the launching rocket as shown in these figma references so change this in all the rocket launches and at the end when the dancing bird and the confetti comes add this vo also in the bg" (audio_21; Figma 695-6699, 695-6882, 695-7065, 695-6519) "Apply these changes rest keep everything exactly the same in this file." | All six rockets are launched from Figma's new site: sand, hills and a steel pad, standing lower in the picture. The rocket, its shadow, the smoke and the fire's light are where Figma has them. In the finale the bird's "वाह दोस्त, आपने सभी रॉकेट अंतरिक्ष में पहुँचा दिए।" starts with the first confetti; the fanfare is softer under the words. Details below. | ✅ DONE |
 | 86 | chat 2026-12-28 | "At Page 8 T5b make the exact same layout as shown in this figma reference of the school sudent rows" (Figma 602-593) "and make the best suitable animations in synced with the vos and dont highlight each student standing in the rows , make them highlight the complete row at once. At pages 10 G1b and 9 G1a , I have changed the 5x3 and 4x3 boxes in these pages so fix thiose as well" (192-255, 198-499) "Also at pages 3 T3a , 4 T3b , 5 T3c , 6 T4 , 7 T5a and 8 T5b of this file take the reference of this file options shape and the size" (mt03a03l03s03, page 12 G5) "and make that exact kind of options at all these pages with the options as of now and change the colors of these buttons as per the theme of these pages … these button options should load with the exact same animations and the sound effect synced as of now … rest keep everything exactly the same in this file." | Page 8 is Figma's new school ground with three rows of five, one child behind the other; a row comes in whole and lights up whole, on the voice. The boxes of pages 9 and 10 are Figma's new ones. Pages 3 to 8 have the reference's buttons, same shape and size, each page in its own colours, with the same pops and sounds as before. ⚑ Page 10's box says 5 x 2, not Figma's 5 x 3: see below. | ✅ DONE |
 | 87 | chat 2026-12-28 | "Remove the pages 19 to 28 in this file and after the page 18 and the bird dancing screen is over the next will be the celebration screen directly. and the celebration screen should be the exact same as of this reference file" (mt03a03l03s03) "with the exact same vos also on the yellow colored celebration screen. Also add the exact same background music as of this reference file which will start after the play button is tapped on the title page and when there will be any vo or the sound effect or any visual then it will automatically reduce its volume in this file just like that of this reference file" (hi02h12l01s01-omega) "Apply these changes in this file rest keep everything exactly the same in this file." | G3b, G4, G5a, G5b and P1 to P6 are gone: the lesson has 19 pages, and the finale (page 18) goes straight to the celebration. That is the reference's: its line "शाबाश! आपने कर दिखाया।", its stars, sound, jump, talk and idle, at its times. The reference's music starts on the play tap and goes down by itself under every voice and sound. Details below. | ✅ DONE |
+| 88 | chat 2026-12-29 | "At Pages 12 G3 , 13 G3 , 14 G3 , 15 G3 , 16 G3 , 17 G3 AND 18 G3 ie in the rocket game whole experience … First of all change the machine and the bg as of these figam references" (Figma 747-1340, 747-1521, 747-1711, 747-1897) "… after the user presses on the power on button the whole camera focus will shift smoothy such that the screen of the machine will look more zoomed in … the complete macvhine screen experience will be very scify and futurictic computer type … add a digital screen mesh type of scanning effect on the batteries configuration … apply the best suitable sound effects from the folder … and add the bg music in a subtl;e volume … each time any new rocket and the quest appears apply some different digital scrrentype of effect … after the final rocket launch … these all rockets should be shown as if tey all flew away. to a far away planet in the space … Rest keep everything exactly the same in this file." | The new machine and room, to the pixel. The power button moves the camera onto the screen, which starts up like a computer. Each of the six rockets arrives with an effect of its own; its batteries are scanned into the one tray. Taps, right and wrong answers have their own light and sound. The window, its frame and the finale are new; at the end the six fly off to a far planet. New music and 12 new sounds, all from the folder. Details below. | ✅ DONE |
+
+## Pages 12 to 18 (G3): the sci-fi machine 2026-12-29 (row 88)
+
+- **The machine and the room** are Figma's four frames. In the browser the machine, the rockets, the tray, the batteries, the cable and the option frames are within 1 px of them. 747-1521 and 747-1711 are the same screen 4 px apart; the later one is built. The bird stands where each frame has it and moves with the camera.
+- **The power button:** the camera moves onto the screen in 1.3 s while the display runs through a tunnel of light, starts up and fills a battery. Then the first rocket comes.
+- **Each rocket arrives in its own way**, and the display changes in its own way before it:
+
+| page | rocket | how it arrives | batteries (bays × in each) |
+|---|---|---|---|
+| 12 | red | printed by lasers | 3 × 2 |
+| 13 | blue | a hologram from a projector | 2 × 4 |
+| 14 | green | data rain | 5 × 2 |
+| 15 | yellow | radar | 4 × 3 |
+| 16 | purple | hexagon tiles | 3 × 5 |
+| 17 | copper | a blueprint | 5 × 4 |
+
+- **The tray** is one picture for all six. Its bays and batteries are laid out from numbers (`SETS`). On the voice's words the bays open, a beam scans the batteries in as a mesh and they turn solid.
+- **The answer:** a tap closes four corners on the option and a line of light reads it. Right: green, a wave of light over the display, confetti. Wrong: red, the display breaks up for a moment. The three steps of help, the 12 s reminder and every voice are as they were.
+- **The launch:** the rocket goes to the window as a beam of light; a sight and the tower's lights come on one by one. The window's frame is new. The flight itself is unchanged.
+- **The finale:** the dancing bird is in the new room beside the machine, whose screen shows a map. After the voice's "वाह दोस्त, आपने सभी रॉकेट अंतरिक्ष में पहुँचा दिए।" the six fly off one after another, smaller and smaller, to a far planet, which lights up as the last one is there. Then the celebration, as before.
+- **Copper's options** are in Figma's new order: 5 + 4 = 9, 5 x 3 = 15, 5 x 4 = 20.
+- **The music** on these pages is `bgm_g3.ogg`, made from the folder's `soundtracklegends-intro-futuristic`: its opening and eight bars, set to loop. It has the lesson's music levels (0.13 waiting, 0.03 under a voice or sound); the two tracks cross over in 1.5 s at page 12.
+- **The sounds**, all cut from the folder and set to one loudness:
+
+| sound (`sfx_g3_…`) | from | used for |
+|---|---|---|
+| ui | soundshelfstudio-ui-click | options coming in, a tap |
+| link | ui-sounds-pack-2-sound-7 | the cable, the sight locked, a right answer |
+| data | alex_jauk-futuristic-computer | the scan of the batteries, the start-up, data rain |
+| beam | freesound_community-futuristic-beam | the laser print, the hologram |
+| static, tune | freesound_community-futuristic-radio-tuning | a wrong answer; the blueprint |
+| pulse | freesound_community-futuristic-smg | the lasers, the tiles, the rocket powered |
+| hud | gregorquendel-sci-fi, circuits hum | the display coming on |
+| ping | soul_serenity_sounds-futuristic-noises | the radar, a rocket reaching the planet |
+| pew | sound-work-futuristic-gun-shot | the six flying off |
+| zoom | trading_nation-transition-futuristic-ufo | the camera's long moves |
+| holo | vadim_makes_sound-futuristic-hologram | holograms, the beam to the window |
+
+- **Smoother on slow devices:** the confetti of these pages is the same paper, drawn on one canvas (`paper` in app.js). It was 600 to 840 moving page elements in the finale.
+- **Found on the way:** when the tab was left in the middle of a launch, the rocket was gone on coming back and its smoke hung in the air. These pages now stand still while the tab is hidden and go on from there.
+- **Measured** in a desktop browser. On a processor slowed four times: 52 to 59 frames a second on average, and 55 in the finale (35 before, about 14 in its second half). All six rockets and the finale were played through; three wrong answers, the hint, the reminder, jumps in and out in the middle of a launch, "reduce motion" and opening from the disk were tried, with no error. All 19 pages were opened. Screens: 844 × 390, 1024 × 768, 1333 × 750 and 1920 × 1080. Not tried on a real phone or tablet.
+- **Files:** app.js (the "[G3 rocket]" part, `BGM`, `G3R_SFX`, `ASSET_SIZES`), style.css (its "[G3 rocket]" part), card.json (G3 to G3_7) and the same card in both HTML files, their version strings (`l3s11-20261229a`). New in `assets/g3/`: 20 pictures, 12 sounds and the music. 19 files of the old machine are no longer downloaded and stay on disk. The previous files are in `_backup_2026-12-29_before_scifi_rocket/`.
 
 ## Pages 19 to 28 removed, the celebration, the background music 2026-12-28 (row 87)
 
