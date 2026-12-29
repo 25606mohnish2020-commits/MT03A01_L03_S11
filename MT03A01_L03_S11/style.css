@@ -4068,9 +4068,10 @@ body.vo-busy .story-q-listen{pointer-events:none;opacity:.55;filter:grayscale(.6
 .sort-item img{width:104px;height:104px;}
 
 /* ==================== [T1 pots] page 1 (T1) - परी के गमले, the narrated tutorial (user 2026-12-14; app.js T1X) ====================
-   Figma FLN-by-MJ-G3: 120-10 / 120-400..1182 / 120-1387 (the courtyard: Pari walks along the pots sowing them - user 2026-12-15)
-   and 482-479 -> 482-710 (the pots from the top, the sums - user 2026-12-26). Every piece sits in the card's inner box (Figma's
-   frame inside its 12 px border: 1205 x 622), in Figma px.
+   Figma FLN-by-MJ-G3: 120-10 / 120-400..1182 (the courtyard: Pari walks along the pots sowing them - user 2026-12-15), then on the grid
+   764-2533 -> 764-2295 -> 773-3173 -> 773-3425 (the pots from above, the sums - user 2026-12-29). Every piece sits in the card's
+   inner box (Figma's frame inside its 12 px border: 1205 x 622), in Figma px. The screens (JS, data-scr): 1 the courtyard, 2 the pots
+   alone (764-2533), 3 the pots over the sum (764-2295), 4 the second line under them (773-3173; .mul: its x, 773-3425).
    Highlights are HI02H12's: #E86A00 text with its .28s pop (p2WordPop), its orange ring on a box (0 0 0 5px rgba(232,106,0,.6)). */
 .tut-card.t1x-card{border-width:12px;border-color:#5A8FEE;box-shadow:0 8px 8.8px rgba(0,0,0,.25);}
 /* (user 2026-12-26) the bird and the speaker by its foot, on pages 1 and 2: exactly the reference lesson's (mt03a03l03s03.vercel.app) -
@@ -4087,7 +4088,7 @@ body.spk-busy .tut-card.t1x-card .tut-audio,body.spk-busy .tut-card.t2x-card .tu
 body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing,body:not(.vo-busy) .tut-card.t2x-card .tut-audio.playing{opacity:.45;filter:grayscale(.75);}
 body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) .tut-card.t2x-card .tut-audio.playing .wv{animation:none;}
 @keyframes hiWvBlink{0%,100%{opacity:1;}50%{opacity:.15;}}
-.t1x{position:absolute;inset:0;z-index:1;border-radius:22px;overflow:hidden;background:#F2F7FA;pointer-events:none;
+.t1x{position:absolute;inset:0;z-index:1;border-radius:22px;overflow:hidden;background:#F6FBFF;pointer-events:none;
   font-family:'Baloo 2',var(--font-hi);font-weight:800;color:#002F76;}
 .t1x > *{position:absolute;}
 .t1x img{display:block;max-width:none;user-select:none;-webkit-user-drag:none;}
@@ -4095,8 +4096,8 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t1x-bg2{left:0;top:0;width:100%;height:100%;}
 .t1x-grid{position:absolute;top:-40px;width:811.611px;height:913.679px;}
 .t1x-grid img{position:absolute;left:-51.034px;top:51.034px;width:913.679px;height:811.611px;transform:rotate(90deg);}
-.t1x-bg1{left:-24px;top:-68px;width:1233px;height:694px;object-fit:cover;transition:opacity .9s ease;}
-.t1x[data-scr="2"] .t1x-bg1{opacity:0;}
+.t1x-bg1{left:-24px;top:-68px;width:1233px;height:694px;object-fit:cover;transform-origin:50% 100%;transition:opacity .9s ease,transform 1.3s cubic-bezier(.45,0,.35,1);}
+.t1x:not([data-scr="1"]) .t1x-bg1{opacity:0;transform:scale(1.07);}
 /* Pari and her shadow (120-10: the user's sprite, its 452 x 786 frames shown at 268 x 466 - user 2026-12-15): her standing picture
    (frame 0) with her blink over it, then - .walk - the canvas her walk is drawn on. JS moves her box and her shadow as she walks
    along the pots, in front of them, and off past the card's right edge (.gone once she is past it) */
@@ -4109,11 +4110,11 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t1x-girl > svg{position:absolute;left:0;top:0;width:268px;height:466px;overflow:visible;display:none;}
 .t1x-girl.blink > svg{display:block;}
 .t1x-girl.gone,.t1x-gsh.gone{visibility:hidden;}
-.t1x[data-scr="2"] .t1x-girl{opacity:0;}
-.t1x[data-scr="2"] .t1x-gsh{opacity:0;}
+.t1x:not([data-scr="1"]) .t1x-girl{opacity:0;}
+.t1x:not([data-scr="1"]) .t1x-gsh{opacity:0;}
 /* a pot from the side (image406, 263 high): it lands as MT02A05's cupboard does (figAqDrop .7s, squash on the touch-down at 55%),
    its shadow darkening in under it; .t1x-lift carries the pot and its seeds (a highlighted pot rises, its shadow stays) */
-.t1x-pot{height:263px;transform-origin:50% 66.37%;transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .62s ease .08s;}
+.t1x-pot{height:263px;transition:opacity .45s ease;}
 .t1x-lift{position:absolute;left:0;top:0;width:100%;height:100%;transition:translate .28s ease,filter .28s ease;}
 .t1x-pimg{position:absolute;left:0;top:0;width:100%;height:263px;object-fit:cover;opacity:0;transform-origin:50% 89.5%;}
 .t1x-pot.in .t1x-pimg{opacity:1;animation:t1xPotDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
@@ -4121,16 +4122,35 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t1x-psh{position:absolute;height:54px;opacity:0;}
 .t1x-pot.in .t1x-psh{opacity:1;animation:t1xShIn .7s ease-out both;}
 @keyframes t1xShIn{0%{opacity:0;transform:scale(.55);}55%{opacity:1;transform:scale(1.06,1);}100%{opacity:1;transform:none;}}
-.t1x-pot.hot .t1x-lift,.t1x-top.hot .t1x-lift{translate:0 -7px;filter:drop-shadow(0 0 9px rgba(255,170,40,.95)) drop-shadow(0 0 2px rgba(232,106,0,.7));}
-/* a pot's slight pop grows from its foot (89.4% down its picture); .glow: a soft glow round it, the four equal groups */
-.t1x-pot > .t1x-lift{transform-origin:50% 89.4%;}
-.t1x-pot.glow .t1x-lift{filter:drop-shadow(0 0 7px rgba(255,176,56,.85)) drop-shadow(0 0 1.5px rgba(232,106,0,.5));}
-.t1x[data-scr="2"] .t1x-pot{transform:translate(var(--tx),var(--ty)) scale(1,.92);opacity:0;}
-/* a pot from above (image411, 244 x 204): it comes in from where its side view was, as that one fades */
-.t1x-top{top:35px;width:244px;height:204px;opacity:0;transform:translate(var(--tx),var(--ty)) scale(1,1.08);transform-origin:48.98% 64.05%;
-  transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .62s ease .42s;}
-.t1x-top .t1x-timg{position:absolute;left:0;top:0;width:244px;height:204px;object-fit:cover;}
-.t1x[data-scr="2"] .t1x-top{transform:translate(0px,0px) scale(1,1);opacity:1;}
+.t1x-pot.hot .t1x-lift{translate:0 -7px;filter:drop-shadow(0 0 9px rgba(255,170,40,.95)) drop-shadow(0 0 2px rgba(232,106,0,.7));}
+/* as the courtyard goes, the pots on it are taken over, in the same place, by those of the grid's screens (below); their shadows fade with it */
+.t1x:not([data-scr="1"]) .t1x-pot{opacity:0;}
+.t1x:not([data-scr="1"]) .t1x-pot .t1x-lift{visibility:hidden;}
+.t1x:not([data-scr="1"]) .t1x-pot .t1x-seed{visibility:hidden;}
+/* the grid's screens (user 2026-12-29): the four pots from above and the sum under them, one group, placed as 773-3173 has it - and until
+   the second line comes in, --gx / --gy further right and lower, as 764-2295 has it */
+.t1x-grp{left:0;top:0;width:1205px;height:622px;translate:var(--gx) var(--gy);transition:translate 1s cubic-bezier(.65,0,.35,1);}
+.t1x[data-scr="1"] .t1x-grp{visibility:hidden;}
+.t1x[data-scr="4"] .t1x-grp{translate:0px 0px;}
+.t1x-grp > *{position:absolute;}
+/* a pot from above, as 764-2533 has it (285 x 239): it turns there on its canvas (JS: turn), then its picture lies over that; and it goes
+   on, smaller, to its place over the sum (244 x 204) */
+.t1x-tp{transform-origin:0 0;will-change:transform;}
+.t1x:is([data-scr="3"],[data-scr="4"]) .t1x-tp{transform:translate(var(--cx),var(--cy)) scale(var(--cz));transition:transform 1.1s cubic-bezier(.65,0,.35,1);}
+.t1x-tp canvas{position:absolute;display:block;}
+.t1x-timg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s ease;}
+.t1x-tp.still .t1x-timg{opacity:1;}
+/* a pot's slight pop grows from its foot (89% down its picture); .hot: it rises a little, lit; .glow: a soft glow round it, the four equal groups */
+.t1x-tp > .t1x-lift{transform-origin:48.5% 89%;}
+.t1x-tp.hot .t1x-lift{translate:0 -8px;filter:drop-shadow(0 0 10px rgba(255,170,40,.95)) drop-shadow(0 0 2px rgba(232,106,0,.7));}
+.t1x-tp.glow .t1x-lift{filter:drop-shadow(0 0 8px rgba(255,176,56,.85)) drop-shadow(0 0 1.5px rgba(232,106,0,.5));}
+/* its seeds: 764-2533's picture and, only while the pot turns, the courtyard's (.t1x-so) under it; over the sum they lie --sx / --sy
+   from there (773-3173) */
+.t1x-sd{position:absolute;transition:scale .25s ease,filter .25s ease;}
+.t1x:is([data-scr="3"],[data-scr="4"]) .t1x-sd{translate:var(--sx) var(--sy);transition:translate 1.1s cubic-bezier(.65,0,.35,1),scale .25s ease,filter .25s ease;}
+.t1x-sd img{position:absolute;left:0;top:0;width:100%;height:100%;}
+.t1x-sd .t1x-so{left:-1.77px;top:8.23px;width:41.015px;height:20.507px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4));}
+.t1x-sd.hot{scale:1.3;filter:drop-shadow(0 0 3px #FFE27A) drop-shadow(0 0 6px rgba(232,106,0,.9));}
 /* a seed (image409, 41 x 20.5, its own soft shadow): placed by its middle, turned (and flipped) as Figma lays it */
 .t1x-seed{position:absolute;width:41.015px;height:20.507px;visibility:hidden;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4));
   transition:scale .25s ease,filter .25s ease;}
@@ -4144,25 +4164,22 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t1x-n > b > i{transform-origin:50% 60%;transition:color .22s ease;}
 .t1x-n > b > i.hot{color:#E86A00 !important;animation:t1xWordPop .28s ease-out 1;}
 @keyframes t1xWordPop{0%{scale:1;}45%{scale:1.1;}100%{scale:1;}}   /* HI02H12's p2WordPop */
-/* the 3s: over the pots 100 px, in the sum 75 px */
-.t1x-d3{transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
-.t1x[data-scr="1"] .t1x-d3{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.33333);}
-.t1x[data-scr="2"] .t1x-d3{transform:translate(-50%,-50%) translate(0px,0px) scale(1);}
-/* the numbers' white boxes (482-479 / 481-46, user 2026-12-26): 89 x 87, a two-digit number's 105 x 103, radius 10, Figma's 4 px
+/* the numbers' white boxes (773-3173 / 481-46): 89 x 87, a two-digit number's 105 x 103, radius 10, Figma's 4 px
    #DADADA stroke outside them (so 97 x 95 and 113 x 111 in all, radius 14); the digits 75 px */
 .t1x-box{width:89px;height:87px;font-size:75px;}
 .t1x-box.two{width:105px;height:103px;}
 .t1x-box:not(.on){visibility:hidden;}
 .t1x-box > b{display:block;position:absolute;inset:-4px;}
-/* ... and the same box behind each number of the sum (its text's <i>, so the two light up and pop as one): it comes in as the
-   numbers reach the sum - over the pots and the blazers they have none */
+/* ... and the same box behind each number of the sum (its text's <i>, so the two light up and pop as one): it opens as
+   the number, come out of its pot or from behind its blazer, arrives (JS: out3, out4 - user 2026-12-29) */
 .t1x-d3 > b > i,.t2x-d4 > b > i{position:relative;}
 .t1x-n > b > i > .t1x-nb{position:absolute;z-index:-1;left:50%;top:50%;width:97px;height:95px;margin:-47.5px 0 0 -48.5px;box-sizing:border-box;
   background:#FFFFFF;border:4px solid #DADADA;border-radius:14px;opacity:0;transition:opacity .5s ease;}
-.t1x[data-scr="2"] .t1x-nb,.t2x[data-scr="2"] .t1x-nb{opacity:1;transition-delay:.62s;}
-/* बार turned into x: the 4 moves up to it (482-710) */
-.t1x .t1x-box{transition:translate .5s cubic-bezier(.45,.05,.35,1);}
-.t1x.mul .t1x-box.near{translate:30px 0;}
+.t1x .t1x-nb,.t2x .t1x-nb{scale:.6;transition:opacity .22s ease,scale .3s cubic-bezier(.3,1.4,.5,1);}
+.t1x .boxed .t1x-nb,.t2x .boxed .t1x-nb{opacity:1;scale:1;}
+/* बार turned into x: the second line's numbers close up round it (773-3425) */
+.t1x .near{transition:translate .65s cubic-bezier(.5,0,.25,1) .12s;}
+.t1x.mul .near{translate:var(--mx) var(--my);}
 .t1x-tile{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;background:#FFFFFF;
   border:4px solid #DADADA;border-radius:14px;line-height:normal;transition:border-color .22s ease,box-shadow .22s ease;}
 .t1x-tile > i{display:block;font-style:normal;color:#002F76;transition:color .22s ease;}
@@ -4185,8 +4202,8 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t1x-spk i:nth-child(even){background:#FFB020;width:8px;height:8px;left:-4px;top:-4px;}
 
 /* ==================== [T2 tailor] page 2 (T2) - दर्जी के बटन, the narrated tutorial (user 2026-12-15; app.js T2X) ====================
-   Figma FLN-by-MJ-G3: 124-1596 / 128-1825 .. 129-2850 (the tailor's shop; he sews the buttons on, blazer by blazer, and walks off)
-   and 481-46 -> 82-3322 (the blazers from the front, the sums - user 2026-12-26). Every
+   Figma FLN-by-MJ-G3: 124-1596 / 128-1825 .. 129-2638 (the tailor's shop; he puts the buttons on, blazer by blazer, and walks off),
+   then 711-15316 (the blazers from the front, alone on the grid) -> 711-15526 -> 82-3322 (the sums) - user 2026-12-29. Every
    piece sits in the card's inner box (1205 x 622), in Figma px. The texts, the answer boxes, the running total, the brace and the
    sparks are page 1's own (.t1x-n, .t1x-box, .t1x-call, .t1x-ov, .t1x-spk and their keyframes - [T1 pots]): one look on both pages. */
 .tut-card.t2x-card{border-width:12px;border-color:#5A8FEE;box-shadow:0 8px 8.8px rgba(0,0,0,.25);}
@@ -4199,27 +4216,28 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t2x-bg2{left:0;top:0;width:100%;height:100%;}
 .t2x-grid{position:absolute;top:-40px;width:811.611px;height:913.679px;}
 .t2x-grid img{position:absolute;left:-51.034px;top:51.034px;width:913.679px;height:811.611px;transform:rotate(90deg);}
-.t2x-bg1{left:0;top:-34px;width:1228px;height:691px;object-fit:cover;transition:opacity .9s ease;}
-.t2x[data-scr="2"] .t2x-bg1{opacity:0;}
-/* the tailor and his shadow (124-1596: his picture, 336 x 504 at 0, 88; his shadow, Ellipse 3798 - the svg is 20 px wider and
-   taller), in front of the blazers. His box is his sprite's frame in its own px (470 x 1016 - his new sprite, 2026-12-15), placed
-   and sized by app.js (T2X place): in it his picture (the sprite's frame 0, 1.5355x as big) with his lids over it (only while he
-   blinks), and the canvas his walk and his sewing are drawn on (.walk); .gone once he has walked off (129-2850) */
+.t2x-bg1{left:0;top:-34px;width:1228px;height:691px;object-fit:cover;transform-origin:50% 100%;transition:opacity .9s ease,transform 1.3s cubic-bezier(.45,0,.35,1);}
+.t2x:not([data-scr="1"]) .t2x-bg1{opacity:0;transform:scale(1.07);}
+/* the tailor (user 2026-12-29: a new one, with his golden button press) and his shadow (124-1596's, Ellipse 3798 - the svg is 20 px
+   wider and taller), in front of the blazers. His box is in his sprite's px, 458 x 864, placed and sized by app.js (T2X place): in it
+   his picture (lying just as his sprite's first frame does) with his lids over it (only while he blinks), and the canvas his walk and
+   his presses are drawn on (.walk); .gone once he has walked off (129-2850) */
 .t2x-msh{left:69px;top:547px;width:170px;height:57px;transition:opacity .5s ease;will-change:transform;}
-.t2x-man{left:0;top:0;width:470px;height:1016px;transform-origin:0 0;transition:opacity .55s ease;will-change:transform;}
-.t2x-man > img,.t2x-man > svg{position:absolute;left:-96.607px;top:7.75px;width:666.9px;height:1000.35px;}
-.t2x-man > canvas{position:absolute;left:0;top:0;width:470px;height:1016px;display:none;}
+.t2x-man{left:0;top:0;width:458px;height:864px;transform-origin:0 0;transition:opacity .55s ease;will-change:transform;}
+.t2x-man > img,.t2x-man > svg{position:absolute;left:-43.51px;top:14.16px;width:566.28px;height:849.42px;}
+.t2x-man > canvas{position:absolute;left:0;top:0;width:458px;height:864px;display:none;}
 .t2x-man.walk > canvas{display:block;}
 .t2x-man.walk > img{visibility:hidden;}
 .t2x-man > svg{overflow:visible;display:none;}
 .t2x-man.blink > svg{display:block;}
 .t2x-man.gone,.t2x-msh.gone{visibility:hidden;}
-.t2x[data-scr="2"] .t2x-man{opacity:0;}
-.t2x[data-scr="2"] .t2x-msh{opacity:0;}
+.t2x:not([data-scr="1"]) .t2x-man{opacity:0;}
+.t2x:not([data-scr="1"]) .t2x-msh{opacity:0;}
 /* a blazer on its stand (image422, 290 x 435): the five land as page 1's pots do (t1xPotDrop .7s, the squash on the touch-down at
    55%), their shadows darkening in under them; .t2x-lift carries the picture (a highlighted blazer rises, its shadow stays). Its
-   buttons are in .t2x-bset - the same box, over it - and move with it */
-.t2x-stand,.t2x-bset{width:290px;height:435px;transform-origin:144.8px 169.2px;transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .62s ease .08s;}
+   buttons are in .t2x-bset - the same box, over it - and move with it. As the shop goes the blazer glides off to the grid: JS (turn)
+   moves both about the blazer's middle and fades the stand, then the buttons, over the blazer from the front that takes their place */
+.t2x-stand,.t2x-bset{width:290px;height:435px;transform-origin:144.8px 169.2px;}
 .t2x-stand .t2x-lift,.t2x-bset .t2x-lift{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 98.5%;transition:translate .28s ease,filter .28s ease;}
 .t2x-simg{position:absolute;left:0;top:0;width:290px;height:435px;object-fit:cover;opacity:0;transform-origin:50% 98.5%;}
 .t2x-stand.in .t2x-simg{opacity:1;animation:t1xPotDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
@@ -4227,28 +4245,29 @@ body:not(.vo-busy) .tut-card.t1x-card .tut-audio.playing .wv,body:not(.vo-busy) 
 .t2x-stand.in .t2x-ssh{opacity:1;animation:t1xShIn .7s ease-out both;}
 .t2x-stand.hot .t2x-lift{translate:0 -7px;filter:drop-shadow(0 0 9px rgba(255,170,40,.95)) drop-shadow(0 0 2px rgba(232,106,0,.7));}
 .t2x-bset.hot .t2x-lift{translate:0 -7px;}
-/* .glow: a soft glow round a blazer - the five equal groups */
-.t2x-stand.glow .t2x-lift{filter:drop-shadow(0 0 7px rgba(255,176,56,.85)) drop-shadow(0 0 1.5px rgba(232,106,0,.5));}
-.t2x[data-scr="2"] .t2x-stand,.t2x[data-scr="2"] .t2x-bset{transform:translate(var(--tx),var(--ty)) scale(.925);opacity:0;}
-/* a button (image421, 31 x 30, Figma's drop shadow - round, as Figma draws it on a picture); lit: bigger and glowing (page 1's seeds) */
-.t2x-btn{position:absolute;width:31px;height:30px;object-fit:cover;visibility:hidden;filter:drop-shadow(0 2px 1px rgba(28,26,55,.8));
-  transition:scale .25s ease,filter .25s ease;}
+/* a button (image421, 31 x 30, Figma's drop shadow - round, as Figma draws it on a picture) */
+.t2x-btn{position:absolute;width:31px;height:30px;object-fit:cover;visibility:hidden;filter:drop-shadow(0 2px 1px rgba(28,26,55,.8));transform-origin:15px 15px;}
 .t2x-btn.on{visibility:visible;}
-.t2x-btn.hot{scale:1.3;filter:drop-shadow(0 2px 1px rgba(28,26,55,.8)) drop-shadow(0 0 3px #FFE27A) drop-shadow(0 0 6px rgba(232,106,0,.9));}
-/* a blazer from the front (image420, 240 x 227): it comes in from where it stood, as that one goes */
-.t2x-front{width:240px;height:227px;opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.081081);transform-origin:119.5px 110.9px;
-  transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .62s ease .42s;}
-.t2x-front .t2x-lift{position:absolute;left:0;top:0;width:100%;height:100%;transition:translate .28s ease,filter .28s ease;}
+/* the grid's screens (user 2026-12-29): the five blazers from the front and the sum under them, one group, placed as 711-15526 has them -
+   and --gx / --gy further right and lower: alone on the grid as 711-15316 has them, then less with each thing that comes in (JS: room) */
+.t2x-grp{left:0;top:0;width:1205px;height:622px;translate:var(--gx) var(--gy);transition:translate 1.1s cubic-bezier(.65,0,.35,1);}
+.t2x[data-scr="1"] .t2x-grp{visibility:hidden;}
+.t2x-grp > *{position:absolute;}
+/* a blazer from the front (image420, 240 x 227): it comes over from its stand on its canvas, about its middle (JS: turn), then - .still - its
+   picture lies over that. It pops from its hem */
+.t2x-front{position:absolute;width:240px;height:227px;transform-origin:119.5px 110.9px;}
+.t2x-front canvas{position:absolute;display:block;}
+.t2x-front .t2x-lift{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:49.8% 95.6%;transition:translate .28s ease,filter .28s ease;}
 .t2x-fimg{position:absolute;left:0;top:0;width:240px;height:227px;object-fit:cover;}
-.t2x[data-scr="2"] .t2x-front{transform:translate(0px,0px) scale(1);opacity:1;}
+.t2x-lift > .t2x-fimg{opacity:0;transition:opacity .22s ease;}
+.t2x-front.still > .t2x-lift > .t2x-fimg{opacity:1;}
+.t2x-front.still canvas{opacity:0;transition:opacity .24s ease .22s;}
 .t2x-front.hot .t2x-lift{translate:0 -7px;filter:drop-shadow(0 0 9px rgba(255,170,40,.95)) drop-shadow(0 0 2px rgba(232,106,0,.7));}
+/* .glow: a soft glow round a blazer - the five equal groups */
+.t2x-front.glow .t2x-lift{filter:drop-shadow(0 0 7px rgba(255,176,56,.85)) drop-shadow(0 0 1.5px rgba(232,106,0,.5));}
 /* its own four buttons, lit up: a round window onto the same picture, bigger and glowing */
 .t2x-fbtn{position:absolute;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .2s ease,scale .25s ease,filter .25s ease;}
 .t2x-fbtn.hot{opacity:1;scale:1.3;filter:drop-shadow(0 0 3px #FFE27A) drop-shadow(0 0 6px rgba(232,106,0,.9));}
-/* the 4s: over the blazers (100 px) in the shop, in the sum (75 px, each on its white box) after it */
-.t2x-d4{transition:transform 1.2s cubic-bezier(.65,0,.35,1);}
-.t2x[data-scr="1"] .t2x-d4{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.33333);}
-.t2x[data-scr="2"] .t2x-d4{transform:translate(-50%,-50%) translate(0px,0px) scale(1);}
 
 /* [t2-gate] (2026-12-16) the bird screen after page 2 = the reference MT02A05_L01_S01's (https://mt02a05l01s01-six.vercel.app/,
    its [gate-h04] rules), value for value, scoped to .pg-ref (app.js phaseBlurTransitionRef): the frosted screen at a 10 px blur; the
@@ -4282,7 +4301,7 @@ html.no-anim .phase-gate.pg-ref #phaseGateTitle.pg-pop, html.no-anim .phase-gate
    That page's answer button (its .ck-opt, measured there at 1333 x 750): a white face 216 x 104 with a 4px edge and 24px corners on an
    8px lip of a deeper shade, a soft shadow on the floor under it (0 14px 20px), its words Baloo 2 ExtraBold 58px with their ink in the
    middle of the face. The words are this lesson's own; each page gives the button its own colours (--ob-edge, --ob-lip, --ob-ink,
-   --ob-soft, in its block) and its places (app.js OPT_CX: under what the page counts; OPT_Y: 608 on all six). How an option comes in
+   --ob-soft, in its block) and its places (app.js OPT_CX: under what the page counts; OPT_Y: 608, on page 3 555). How an option comes in
    (t3xOptPop, on the options sound's pops), wiggles, switches off, presses in and pulses is each page's own, as before; the right one
    goes the lesson's green, its lip a deeper one. */
 .obt{top:608px;width:216px;height:112px;}
@@ -4292,82 +4311,110 @@ html.no-anim .phase-gate.pg-ref #phaseGateTitle.pg-pop, html.no-anim .phase-gate
   font-size:58px;line-height:normal;color:var(--ob-ink);}
 .obt .txt .op{font-size:48px;}
 .obt.tap .obf{background:#CCF8D8;border-color:#00B132;box-shadow:0 8px 0 #008729,0 14px 20px rgba(0,88,27,.2);}
-/* ===== [T3a trays] PAGE 3 (T3a) = the Figma frame 139-3185 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3X =====
-   No card: the whole 1280 x 720 frame is drawn on the stage (.t3x, scaled by --fig-s exactly as the reference's .fig-t12 is), in
-   Figma px. The room (t3a_room2.webp: the wall, skirting, tiled floor and the orange table, drawn to the frame) is the stage's own
-   backdrop, so the bands round the stage carry it on. The title bar, its bird, its speaker, the options, their wiggle / tap / pop
-   and the tapping hand are the reference's (MT02A05_L01_S01 page 4, its [fig-t12] and its hand), their keyframes copied here under
-   t3x names. A highlight is a glow and a slight pop, nothing else: a warm white-gold glow (it reads on the terracotta trays, the
-   cream horses and the orange table), held while its words are said, let go (.rel) after. */
-.stage.t3x-stage{--fig-s:1.04140625;}
-.stage.tut.t3x-stage{background:#E9D3BD url("assets/t3a/t3a_room2.webp") 0 0/1333px 750px no-repeat;}
-body.tut-page.t3x-page{background:#E9D3BD;}
+/* ===== [T3a trays] PAGE 3 (T3a) = the Figma frame 805-4092 (FLN-by-MJ-G3, user 2026-12-29) - app.js T3X =====
+   No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t3x, Figma px, no scaling), from the
+   frame's own layers (the Figma connector): the room with its pink floor (t3a_room3.webp, "image 444" at its place and size) is the stage's
+   backdrop, so the bands round the stage carry it on; the title bar (its band, its circle - the reference's bird in it, and its speaker);
+   three orange trays of rocking horses (user 2026-12-29: the user's own pictures, in the place of the frame's teal ones, with Figma's
+   shadow), one size and on one line, an option under each. The bird, the speaker, the options' wiggle / tap / pop
+   and the tapping hand are the reference's (MT02A05_L01_S01 page 4, its [fig-t12] and its hand), their keyframes copied here under t3x
+   names - pages 4 to 12 use them too. A highlight is a glow and a slight pop, nothing else, held while its words are said, let go (.rel)
+   after: the toys in a white that goes over into a pale lemon (it reads on the orange trays), the trays in a white that goes over into a
+   sunny yellow (it reads on the pink floor). The glows are pictures, soft already, so that only their opacity moves. */
+.stage.t3x-stage{--fig-s:1;}
+.stage.tut.t3x-stage{background:#FDCEBE url("assets/t3a/t3a_room3.webp") -0.7px -1px/1334.4px 751px no-repeat;}
+body.tut-page.t3x-page{background:#FDCEBE;}
+/* the bands above the stage (a 4:3 tablet; app.js Screen.bleed: the backdrop mirrored at the stage's edge): this room's wall is only 80px high, so
+   the copy would show a second skirting and a strip of floor at the very top - there the wall alone goes on, three times as high */
+body.t3x-page .stage-bleed .b-t,body.t3x-page .stage-bleed .b-tl,body.t3x-page .stage-bleed .b-tr{background-size:1334.4px 2253px !important;background-position:-0.7px -3px !important;}
 .stage.tut.t3x-stage .slide-stage{padding:0;}
 .stage.t3x-stage .slide-host{position:relative;gap:0;}
 .stage.t3x-stage .slide-host.slide-in,.stage.t3x-stage .slide-host.q-in{animation:none;}
-.t3x{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(var(--fig-s));transform-origin:0 0;}
+.t3x{position:absolute;left:0;top:0;width:1333px;height:750px;}
 .t3x > *{position:absolute;}
-/* the title bar (Figma: the band 39.9,44 1199.6 x 80 with its 4px white edge; the circle 29.2,26.6 114 x 115.2 with its cream edge;
-   the words Baloo 2 ExtraBold 34px, their ink from x 199 and y 68 to 108); the speaker is the reference's chip (63.4px), on the
-   circle's lower right as there. It comes in as the reference's does (t12In) - without its words, which come in as they are said */
-.t3x-bar{left:0;top:0;width:1280px;height:170px;opacity:0;pointer-events:none;}
-.t3x.bar-in .t3x-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+/* the title bar (Figma: the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px cream edge; the words
+   Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the circle's falls under the
+   band, never on it); the speaker is the reference's chip (66px), on the circle's lower right as there. It comes in as the page opens, the question in it (qTitleIn, user 2026-12-29) */
+.t3x-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
+.t3x.bar-in .t3x-bar{animation:qTitleIn .6s both;}
 @keyframes t3xIn{0%{opacity:0;transform:translateY(14px) scale(.97);}60%{opacity:1;transform:translateY(-2px) scale(1.005);}100%{opacity:1;transform:none;}}
 .t3x-bar > *{position:absolute;}
-.t3x-band{left:39.9px;top:44px;width:1199.6px;height:80px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
-  filter:drop-shadow(0 4px 2px rgba(0,0,0,.25));}
-.t3x-text{left:197.5px;top:62.7px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:34px;line-height:54px;color:#012F76;}
-.t3x-w{display:inline-block;opacity:0;}
-.t3x-w.in{animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t3x-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
+.t3x-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
+  box-shadow:0 4px 2px rgba(0,0,0,.25);}
+.t3x-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
+  line-height:normal;color:#012F76;}
+.t3x-w{display:inline-block;}
+/* (user 2026-12-29) pages 3 - 11's title bar and the question in it, as the page opens: one piece, from its first frame - down from just
+   above its place (28px: its circle never leaves the stage), clear to read within a tenth of a second, a soft landing and at rest by .6s */
+@keyframes qTitleIn{0%{opacity:0;transform:translateY(-28px) scale(.955);animation-timing-function:cubic-bezier(.25,.62,.4,1);}18%{opacity:1;}
+  50%{transform:translateY(4px) scale(1.008);animation-timing-function:ease-in-out;}76%{transform:translateY(-1.2px) scale(.998);animation-timing-function:ease-in-out;}
+  100%{opacity:1;transform:none;}}
 @keyframes t3xWordIn{0%{opacity:0;transform:translateY(14px) scale(.94);}60%{opacity:1;transform:translateY(-2px) scale(1.01);}100%{opacity:1;transform:none;}}   /* the reference's t14QTextIn, a word at a time */
-.t3x-mascot{left:29.2px;top:26.6px;width:114px;height:115.2px;box-sizing:border-box;background:#61D0FE;border:4.5px solid #FDF9E9;border-radius:9999px;
-  overflow:hidden;filter:drop-shadow(0 4px 2px rgba(0,0,0,.25));}
+.t3x-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t3x-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
-.t3x-chip{left:104.9px;top:89.9px;width:63.4px;height:63.4px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
-  filter:drop-shadow(0 2.88px 5.76px rgba(0,0,0,.22));transition:opacity .2s,filter .2s;}
+.t3x-chip{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.22));transition:opacity .2s,filter .2s;}
 .t3x-chip svg{width:100%;height:100%;display:block;}
 .t3x-chip .wv{opacity:1;}
 /* while a line plays (or the page is busy): the reference's off look - grey, half transparent, no taps; its waves blink while it speaks */
 .t3x-chip.busy,body.vo-busy .t3x-chip{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t3x-chip .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t3x-chip .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the trays (each its picture's box): they land together as page 1's pots do - t1xPotDrop's touch-down squash at 55% and its little
-   rebound, from a short height (20px, the rebound in step) - each one's shadow on the table darkening in under it (t1xShIn). The
-   trays (the user's, 2026-12-26) are rounded rectangles, their foot at 87 - 89% of the picture: the shadow is the soft shadow of that
-   shape, cast from just inside the tray's own lower part (its left, right and bottom from app.js, each tray its own) */
+/* the trays (each its own box, rim to foot): they land together as page 1's pots do - t1xPotDrop's touch-down squash at 55% and its little
+   rebound, from a short height (20px, the rebound in step) - each one's shadow (Figma's 0 5px 4px #0000004D: the tray's own shape, black,
+   blurred 2px, 30%) darkening in under it on the floor */
 .t3x-tray{pointer-events:none;}
-.t3x-tsh{position:absolute;top:60%;border-radius:0 0 22px 22px;opacity:0;transform-origin:50% 100%;
-  box-shadow:0 5px 8px 1px rgba(112,48,10,.42);}
-.t3x-tray.in .t3x-tsh{animation:t1xShIn .7s ease-out both;}
-.t3x-tdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 88%;}
+.t3x-tray img{position:absolute;display:block;max-width:none;}
+.t3x-tsh{margin-top:5px;filter:brightness(0) blur(2px);opacity:0;transform-origin:50% 99.5%;}   /* (the same foot: it gives with its tray, never past its rim) */
+.t3x-tray.in .t3x-tsh{animation:t3xShIn .7s cubic-bezier(.3,1.3,.55,1) both;}
+@keyframes t3xShIn{0%{opacity:0;transform:none;}55%{opacity:.302;transform:scale(1.03,.94);}76%{opacity:.302;transform:scale(.99,1.02);}100%{opacity:.302;transform:none;}}
+.t3x-tdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 100%;}   /* (at the tray's foot) */
 .t3x-tray.in .t3x-tdrop{animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
 @keyframes t3xTrayDrop{0%{opacity:0;transform:translateY(-20px);}55%{opacity:1;transform:translateY(0) scale(1.03,.94);}
   76%{transform:translateY(-2.6px) scale(.99,1.02);}100%{opacity:1;transform:none;}}
-.t3x-tlift{position:absolute;inset:0;transform-origin:50% 81%;}
-.t3x-timg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.t3x-horse{position:absolute;transform-origin:50% 88%;}
-.t3x-horse img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* a tray lit: it pops a little (to 6%, held at 4%) in the glow; a horse lit: to 18%, held at 12% */
-.t3x-tlift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t3x-tlift{position:absolute;inset:0;transform-origin:50% 90.6%;}
+.t3x-horse{position:absolute;transform-origin:49.3% 98.7%;}
+.t3x-horse img:not(.t3x-glow){left:0;top:0;width:100%;height:100%;}
+/* the glows (soft pictures behind the tray and behind each toy): only their opacity moves, from wherever it is - never a jump */
+.t3x-glow{opacity:0;transition:opacity .45s ease-in-out;}
+.t3x-tlift.ph > .t3x-glow,.t3x-horse.ph .t3x-glow{opacity:1;transition:opacity .28s ease-out;}
+.t3x-tlift.ph.rel > .t3x-glow,.t3x-horse.ph.rel .t3x-glow{opacity:0;transition:opacity .45s ease-in-out;}
+/* the toys' to and fro (user 2026-12-29: "a very slight two and fro movement of the toys kept in the tray all together ... in a very smooth and
+   perfect manner"): all twelve at once. A toy rolls on its rockers as a real one does: it turns about the middle of their curve (a circle of
+   95px, measured in the pictures) while that middle goes 95px x the angle to the side, so that the rockers stay on the tray and never slide on
+   it - 1.658px a degree; its shadow goes along under it. It leans back a little first, swings to 3.4 degrees, and dies away; every swing eases
+   out of one end and into the other, as a pendulum does (.57 s each). While it lasts the toys are softly lit (.rk-lit) */
+.t3x-rock{position:absolute;inset:0;transform-origin:49.4% 14.1%;will-change:transform;}
+.t3x-hsh{will-change:transform;}
+.t3x.rocking .t3x-rock{animation:t3xRock 3.7s cubic-bezier(.37,0,.63,1) both;}
+.t3x.rocking .t3x-hsh{animation:t3xRockSh 3.7s cubic-bezier(.37,0,.63,1) both;}
+@keyframes t3xRock{0%,100%{transform:translateX(0) rotate(0);}9.73%{transform:translateX(-2.16px) rotate(-1.3deg);}24.32%{transform:translateX(5.64px) rotate(3.4deg);}
+  39.73%{transform:translateX(-5.14px) rotate(-3.1deg);}55.14%{transform:translateX(3.98px) rotate(2.4deg);}70.54%{transform:translateX(-2.65px) rotate(-1.6deg);}
+  85.41%{transform:translateX(1.33px) rotate(.8deg);}}
+@keyframes t3xRockSh{0%,100%{transform:translateX(0);}9.73%{transform:translateX(-2.16px);}24.32%{transform:translateX(5.64px);}39.73%{transform:translateX(-5.14px);}
+  55.14%{transform:translateX(3.98px);}70.54%{transform:translateX(-2.65px);}85.41%{transform:translateX(1.33px);}}
+.t3x.rk-lit .t3x-rock > .t3x-glow{opacity:.8;transition:opacity .6s ease-in-out;}
+/* a tray lit: it pops a little (to 3.4%, held at 2.2%) in its glow; a toy lit: to 7%, held at 4.5%, from its rockers (page 3's own; the
+   trays, boxes and plates of pages 4 to 7 and 9 have t3xTrayPh / Rel, below) */
+.t3x-tlift.ph{animation:t3xLiftPh .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3xLiftPh{0%{transform:scale(1);}55%{transform:scale(1.034);}100%{transform:scale(1.022);}}
+.t3x-tlift.ph.rel{animation:t3xLiftRel .4s ease-in-out both;}
+@keyframes t3xLiftRel{from{transform:scale(1.022);}to{transform:scale(1);}}
+.t3x-horse.ph{animation:t3xToyPh .45s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3xToyPh{0%{transform:scale(1);}55%{transform:scale(1.07);}100%{transform:scale(1.045);}}
+.t3x-horse.ph.rel{animation:t3xToyRel .4s ease-in-out both;}
+@keyframes t3xToyRel{from{transform:scale(1.045);}to{transform:scale(1);}}
 @keyframes t3xTrayPh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   55%{transform:scale(1.06);filter:drop-shadow(0 0 5px rgba(255,250,226,1)) drop-shadow(0 0 14px rgba(255,196,46,.9));}
   100%{transform:scale(1.04);filter:drop-shadow(0 0 3px rgba(255,250,226,.95)) drop-shadow(0 0 9px rgba(255,196,46,.75));}}
-.t3x-tlift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
 @keyframes t3xTrayRel{from{transform:scale(1.04);filter:drop-shadow(0 0 3px rgba(255,250,226,.95)) drop-shadow(0 0 9px rgba(255,196,46,.75));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-.t3x-horse.ph{animation:t3xHorsePh .45s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t3xHorsePh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{transform:scale(1.18);filter:drop-shadow(0 0 4px rgba(255,250,226,1)) drop-shadow(0 0 10px rgba(255,196,46,.9));}
-  100%{transform:scale(1.12);filter:drop-shadow(0 0 2.5px rgba(255,250,226,.95)) drop-shadow(0 0 7px rgba(255,196,46,.8));}}
-.t3x-horse.ph.rel{animation:t3xHorseRel .4s ease-in-out both;}
-@keyframes t3xHorseRel{from{transform:scale(1.12);filter:drop-shadow(0 0 2.5px rgba(255,250,226,.95)) drop-shadow(0 0 7px rgba(255,196,46,.8));}
-  to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the options (user 2026-12-28: [option buttons], above - in the terracotta of the trays and the table), on a layer that undoes this
-   frame's scale, so they are the button's own size; the sums 50px - the longest, 4 + 4 + 4, keeps 22px clear at each end. They pop in
-   one by one */
+/* the options (user 2026-12-28: [option buttons], above - in the terracotta of the page's trays), each under its tray (2026-12-29); the sums
+   50px - the longest, 4 + 4 + 4, keeps 22px clear at each end. They pop in one by one */
 .t3x{--ob-edge:#F47B30;--ob-lip:#BF4A17;--ob-ink:#7A2E10;--ob-soft:rgba(122,46,16,.2);}
-.t3x-opts{left:0;top:0;width:1333px;height:750px;transform:scale(calc(1 / var(--fig-s)));transform-origin:0 0;pointer-events:none;}
-.t3x-opt{--fig-s:1;position:absolute;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+.t3x-opts{left:0;top:0;width:1333px;height:750px;pointer-events:none;}
+.t3x-opt{position:absolute;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t3x-oin{position:absolute;inset:0;}
 .t3x-opt .txt{top:54px;font-size:50px;word-spacing:-3px;}
 .t3x-tok{display:inline-block;transform-origin:50% 55%;}
@@ -4399,7 +4446,7 @@ body.vo-busy .t3x .t3x-opt{pointer-events:none !important;}   /* while a line pl
    its soft shadow, the finger pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t3x-hand{display:none;pointer-events:none;z-index:5;}
 .t3x-hand.show{display:block;}
-.t3x-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;transform:scale(calc(1 / var(--fig-s)));transform-origin:0 0;
+.t3x-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));overflow:visible;}
 .t3x-hand .nh-img{display:block;width:100%;height:100%;object-fit:contain;animation:t3xTap 1.3s ease-in-out infinite;}
 .t3x-hand .nh-tapfx{position:absolute;width:94.6px;height:94.6px;left:-13.08px;top:-31.48px;pointer-events:none;z-index:-1;}
@@ -4414,66 +4461,93 @@ body.vo-busy .t3x .t3x-opt{pointer-events:none !important;}   /* while a line pl
 @keyframes t3xRippleOuter{0%,45%{opacity:0;transform:scale(.55);}56%{opacity:.95;transform:scale(.88);}78%{opacity:.4;transform:scale(1.20);}96%,100%{opacity:0;transform:scale(1.46);}}
 @keyframes t3xSparkPop{0%,42%{opacity:0;transform:scale(.55);}52%{opacity:1;transform:scale(1);}68%{opacity:1;transform:scale(1.06);}86%,100%{opacity:0;transform:scale(1.18);}}
 @media (prefers-reduced-motion: reduce){
-  .t3x.bar-in .t3x-bar,.t3x-tray.in .t3x-tdrop,.t3x-tray.in .t3x-tsh,.t3x-w.in,.t3x-opt.in{animation-duration:.01s;}
+  .t3x.bar-in .t3x-bar,.t3x-tray.in .t3x-tdrop,.t3x-tray.in .t3x-tsh,.t3x-opt.in{animation-duration:.01s;}
 }
-/* ===== [T3b bangles] PAGE 4 (T3b) = the Figma frame 156-3453 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3Y =====
+/* ===== [T3b bangles] PAGE 4 (T3b) = the Figma frame 817-4502 (FLN-by-MJ-G3, user 2026-12-29; before it 156-3453) - app.js T3Y =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t3y, Figma px, no scaling), from
    the frame's own layers (the Figma connector): the room (t3b_room.webp, "image 450" at its place and size) is the stage's backdrop,
-   so the bands round the stage carry it on; the table ("image 451") and its soft shadow; three boxes of bangles (544-44's trays, "image 449" / 452 / 453, 2026-12-26); the
-   label bar "[ ] बार 5 = 15"; the options 3 / 5 / 4; the title bar (its band, its circle - the reference's bird in it, and page 3's
-   speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so are
-   their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayDrop, t3xTrayPh / Rel, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples
-   and sparks). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow (it reads on the red
-   trays, the bangles, the wooden table and the cream label), held while its words are said, let go (.rel) after. */
+   so the bands round the stage carry it on; the stairs ("image 603") and their soft shadow; a tray of bangles on each step ("image 605" /
+   606 / 607); the label bar "[ ] बार 5 = 15" on the wall over them; the options 3 / 5 / 4, each under its tray; the title bar (its band,
+   its circle - the reference's bird in it, and page 3's speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand
+   are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xTrayDrop, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and
+   sparks). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow (it reads on the red trays, the bangles, the
+   cream steps, the pink wall and the cream label), held while its words are said, let go (.rel) after. */
 .stage.t3y-stage{--fig-s:1;}
-.stage.tut.t3y-stage{background:#FDD6CA url("assets/t3b/t3b_room.webp") -366px -411px/2065px 1162px no-repeat;}
+.stage.tut.t3y-stage{background:#FDD6CA url("assets/t3b/t3b_room.webp") -366px -412px/2065px 1162px no-repeat;}
 body.tut-page.t3y-page{background:#FDD6CA;}
 .stage.tut.t3y-stage .slide-stage{padding:0;}
 .stage.t3y-stage .slide-host{position:relative;gap:0;}
 .stage.t3y-stage .slide-host.slide-in,.stage.t3y-stage .slide-host.q-in{animation:none;}
 .t3y{position:absolute;left:0;top:0;width:1333px;height:750px;}
 .t3y > *{position:absolute;}
-/* the table and its shadow on the floor (Figma: 744 x 80 at 288,508 - #E3AEA2, blurred 5px, 65%) */
-.t3y-tsh{left:288px;top:508px;width:744px;height:80px;background:#E3AEA2;filter:blur(5px);opacity:.65;border-radius:5px;pointer-events:none;}
-.t3y-table{left:51px;top:-18px;width:1232px;height:616px;max-width:none;display:block;pointer-events:none;}
-/* the boxes (each its picture's box): they land together as page 1's pots do (page 3's trays: t3xTrayDrop - from a short height,
-   the touch-down squash at 55% and the little rebound), each one's shadow (Figma's 0 3px 4px #00000059 - the picture's own shape,
-   black, blurred 2px, 35%) darkening in under it as it comes down */
+/* the stairs and their shadow on the floor (Figma: 1080 x 109 at 129,469 - #E3AEA2, blurred 5px, 65%, 10px corners; the stairs' picture, 1140 x 380
+   from 97,278, cut to its own edges) */
+.t3y-tsh{left:129px;top:469px;width:1080px;height:109px;background:#E3AEA2;filter:blur(5px);opacity:.65;border-radius:10px;pointer-events:none;}
+.t3y-stairs{left:120.62px;top:379.3px;width:1092.24px;height:181.6px;max-width:none;display:block;pointer-events:none;}
+/* the trays (each its picture's box): they land on their steps together as page 1's pots do (page 3's trays: t3xTrayDrop - from a short
+   height, the touch-down squash at 55% and the little rebound), each one's shadow (Figma's 0 3px 4px #00000059, drawn once as a soft picture)
+   darkening in under it as it comes down */
 .t3y-box{pointer-events:none;}
-.t3y-bsh{position:absolute;left:0;top:3px;width:100%;height:100%;max-width:none;display:block;filter:brightness(0) blur(2px);opacity:0;}
-.t3y-box.in .t3y-bsh{animation:t3yShIn .7s ease-out both;}
-@keyframes t3yShIn{0%{opacity:0;}55%{opacity:.35;}100%{opacity:.35;}}
+.t3y-box img{position:absolute;display:block;max-width:none;}
+.t3y-bsh{opacity:0;transform-origin:50.1% 92.7%;}   /* (the same feet: it gives with its tray, never past the roll) */
+.t3y-box.in .t3y-bsh{animation:t3yStepSh .7s cubic-bezier(.3,1.3,.55,1) both;}
+@keyframes t3yStepSh{0%{opacity:0;transform:none;}55%{opacity:1;transform:scale(1.03,.94);}76%{opacity:1;transform:scale(.99,1.02);}100%{opacity:1;transform:none;}}
+@keyframes t3yShIn{0%{opacity:0;}55%{opacity:.35;}100%{opacity:.35;}}   /* (the shadows of page 5's plates and of later pages' things) */
 .t3y-bdrop{position:absolute;inset:0;opacity:0;transform-origin:50% 86%;}   /* (at the tray's feet: 85.5% down its picture) */
 .t3y-box.in .t3y-bdrop{animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
-.t3y-blift{position:absolute;inset:0;transform-origin:50% 79%;}
-.t3y-bimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* a box lit: page 3's tray (it pops to 6%, held at 4%, in the glow) */
-.t3y-blift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t3y-blift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
-/* a bangle: its own cut-out laid exactly over it in the box picture, shown only while it is lit - it pops up from where it stands
-   (to 14%, held at 9%) in a smaller glow; let go, it settles back and the picture's own bangle is there again. Its far side, over the
-   roll, runs on down behind the roll (.t3y-far: cut off along the roll's upper edge, which does not move), so the ring stays whole */
-.t3y-bangle{position:absolute;opacity:0;}
-.t3y-bangle img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;transform-origin:50% 100%;}
-.t3y-far{position:absolute;inset:0;-webkit-clip-path:inset(-30% -40% 87.29% -40%);clip-path:inset(-30% -40% 87.29% -40%);}
-.t3y-bangle.ph{animation:t3yBanglePh .45s cubic-bezier(.2,.8,.3,1) both;}
-.t3y-bangle.ph img{animation:t3yBangleUp .45s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t3yBanglePh{0%{opacity:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{opacity:1;filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
-  100%{opacity:1;filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
+/* a tray, back to front: its glow and its bangles' shadow on the wall; the rings' far sides (.far); the tray with its roll and the bangles'
+   shadow on the cloth; the bangles (.near); the tray's front rim, over their feet */
+.t3y-blift{position:absolute;inset:0;transform-origin:50% 79%;isolation:isolate;}
+.t3y-bangle{position:absolute;inset:0;}
+.t3y-bp,.t3y-bk{position:absolute;inset:0;}
+.t3y-bp.far{z-index:1;}
+.t3y-bimg,.t3y-bcs{z-index:2;}
+.t3y-bp.near{z-index:3;}
+.t3y-brim{z-index:4;}
+/* the glows (soft pictures of light behind the tray and behind each bangle - warm white that turns to gold, which reads on the cream steps, the
+   cloth and the pink wall): only their opacity moves, from wherever it is - never a jump (page 3's) */
+.t3y-glow{opacity:0;transition:opacity .45s ease-in-out;}
+.t3y-blift.ph > .t3y-glow,.t3y-bangle.ph .t3y-glow{opacity:1;transition:opacity .28s ease-out;}
+.t3y-blift.ph.rel > .t3y-glow,.t3y-bangle.ph.rel .t3y-glow{opacity:0;transition:opacity .45s ease-in-out;}
+/* a tray lit: it pops to 6%, held at 4%; a bangle lit: to 14%, held at 9%, from where it stands, the whole ring; let go, they settle back */
+.t3y-blift.ph{animation:t3yLiftPh .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t3yLiftPh{0%{transform:scale(1);}55%{transform:scale(1.06);}100%{transform:scale(1.04);}}
+.t3y-blift.ph.rel{animation:t3yLiftRel .4s ease-in-out both;}
+@keyframes t3yLiftRel{from{transform:scale(1.04);}to{transform:scale(1);}}
+.t3y-bangle.ph > .t3y-bp{animation:t3yBangleUp .45s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes t3yBangleUp{0%{transform:scale(1);}55%{transform:scale(1.14);}100%{transform:scale(1.09);}}
-.t3y-bangle.ph.rel{animation:t3yBangleRel .4s ease-in-out both;}
-.t3y-bangle.ph.rel img{animation:t3yBangleDown .4s ease-in-out both;}
-@keyframes t3yBangleRel{0%{opacity:1;filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
-  99%{opacity:1;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  100%{opacity:0;filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-@keyframes t3yBangleDown{0%{transform:scale(1.09);}99%,100%{transform:scale(1);}}
-/* the label bar (Figma: 362 x 120 at 488,375 - cream, its 4px maroon edge, 15px corners, 0 4px 2px shadow): it comes in
-   whole - its box, the blank and "बार 5 = 15" in one piece - as the voice comes to the question the title asks (user 2026-12-26). Its
-   blank (82 x 86, white, a 3px dashed maroon edge, 8px corners) pulses until the options are out, and takes the chosen number (its
+.t3y-bangle.ph.rel > .t3y-bp{animation:t3yBangleDown .4s ease-in-out both;}
+@keyframes t3yBangleDown{from{transform:scale(1.09);}to{transform:scale(1);}}
+/* the bangles' to and fro (user 2026-12-29), all fifteen together: each ring leans from its foot, a little back first, then to 2.6 degrees (3.4px at
+   its top), and dies away; every swing eases out of one end and into the other, as a pendulum does (.48 s each). Their shadows lean with
+   them (the same lean, drawn as a slant from the line of their feet). While it lasts by itself they are softly lit (.sw-lit), and a light
+   passes over them, left to right, brightening the shine each one has */
+.t3y-bk,.t3y-bcs,.t3y-bws{will-change:transform;}
+.t3y-bcs{transform-origin:50% 103.82%;}   /* (the line of the feet, y 628 of the picture, from each shadow's own box) */
+.t3y-bws{transform-origin:50% 399.1%;}
+.t3y.swaying .t3y-bk{animation:t3ySway 3.2s cubic-bezier(.37,0,.63,1) both;}
+.t3y.swaying .t3y-bcs,.t3y.swaying .t3y-bws{animation:t3ySwaySh 3.2s cubic-bezier(.37,0,.63,1) both;}
+@keyframes t3ySway{0%,100%{transform:rotate(0);}9.375%{transform:rotate(-1deg);}24.375%{transform:rotate(2.6deg);}39.375%{transform:rotate(-2.3deg);}
+  54.375%{transform:rotate(1.7deg);}69.375%{transform:rotate(-1.1deg);}84.375%{transform:rotate(.55deg);}}
+@keyframes t3ySwaySh{0%,100%{transform:skewX(0);}9.375%{transform:skewX(1deg);}24.375%{transform:skewX(-2.6deg);}39.375%{transform:skewX(2.3deg);}
+  54.375%{transform:skewX(-1.7deg);}69.375%{transform:skewX(1.1deg);}84.375%{transform:skewX(-.55deg);}}
+.t3y.sw-lit .t3y-bk > .t3y-glow{opacity:.8;transition:opacity .6s ease-in-out;}
+.t3y-shine{opacity:0;}
+.t3y.swaying .t3y-shine{animation:t3yShine .9s ease-in-out both;animation-delay:calc(.3s + var(--k) * .12s);}
+@keyframes t3yShine{0%,100%{opacity:0;}45%{opacity:.75;}}
+/* ... and their tremble as the trays touch down (55% of the .7 s drop), on the jingle */
+.t3y.land .t3y-bk{animation:t3yLand .8s cubic-bezier(.37,0,.63,1) .385s both;}
+.t3y.land .t3y-bcs,.t3y.land .t3y-bws{animation:t3yLandSh .8s cubic-bezier(.37,0,.63,1) .385s both;}
+@keyframes t3yLand{0%,100%{transform:rotate(0);}16%{transform:rotate(1.9deg);}36%{transform:rotate(-1.5deg);}56%{transform:rotate(1deg);}76%{transform:rotate(-.5deg);}}
+@keyframes t3yLandSh{0%,100%{transform:skewX(0);}16%{transform:skewX(-1.9deg);}36%{transform:skewX(1.5deg);}56%{transform:skewX(-1deg);}76%{transform:skewX(.5deg);}}
+/* the label bar (Figma: 362 x 120 at 483,175 - cream, its 4px maroon edge, 15px corners, 0 4px 2px shadow): it comes in
+   whole - its box, the blank and "बार 5 = 15" in one piece, in one soft pop (user 2026-12-29: "with the appearing animation synced with
+   the vo"): it can be read a tenth of a second into "कुल" - as the voice comes to the question the title asks (user 2026-12-26). Its
+   blank (82 x 86, white, a 3px dashed maroon edge - Figma's own dashes, 8px corners) pulses until the options are out, and takes the chosen number (its
    edge then solid) */
 .t3y-labw{width:362px;height:120px;opacity:0;}
-.t3y-labw.in{opacity:1;animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t3y-labw.in{opacity:1;animation:t3yLabIn .55s cubic-bezier(.3,.6,.35,1) both;}
+@keyframes t3yLabIn{0%{opacity:0;transform:translateY(8px) scale(.8);}22%{opacity:1;}52%{transform:translateY(0) scale(1.045);}78%{transform:scale(.992);}100%{opacity:1;transform:none;}}
 .t3y-lab{position:absolute;left:0;top:0;width:362px;height:120px;box-sizing:border-box;background:#FEF9DE;border:4px solid #830758;border-radius:15px;
   box-shadow:0 4px 2px rgba(0,0,0,.35);transform-origin:50% 50%;}
 .t3y-lab.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
@@ -4490,29 +4564,29 @@ body.tut-page.t3y-page{background:#FDD6CA;}
 .t3y-ew.sign{color:#E2652F;}
 .t3y-blank{position:absolute;width:82px;height:86px;}
 @keyframes t3yPopIn{0%{opacity:0;transform:scale(.3);}45%{opacity:1;transform:scale(1.1);}72%{transform:scale(.97);}100%{opacity:1;transform:scale(1);}}
-.t3y-bbox{position:absolute;inset:0;box-sizing:border-box;background:#FFFFFF;border:3px dashed #830758;border-radius:8px;
+.t3y-bbox{position:absolute;inset:0;box-sizing:border-box;border:3px solid transparent;border-radius:8px;
+  background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 82 86' fill='none' stroke='%23830758' stroke-width='3'%3E%3Cpath d='M14 1.5H8A6.5 6.5 0 0 0 1.5 8V12.4M68 1.5H74A6.5 6.5 0 0 1 80.5 8V12.4M1.5 73.6V78A6.5 6.5 0 0 0 8 84.5H14M80.5 73.6V78A6.5 6.5 0 0 1 74 84.5H68M24 1.5H36M46 1.5H58M24 84.5H36M46 84.5H58M1.5 21V30M1.5 38.6V47.4M1.5 56V65M80.5 21V30M80.5 38.6V47.4M80.5 56V65'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat border-box;
   display:flex;align-items:center;justify-content:center;transform-origin:50% 50%;}
 .t3y-blank.pulse .t3y-bbox{animation:t3yBlankPulse 1.1s ease-in-out infinite;}
 @keyframes t3yBlankPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   50%{transform:scale(1.07);filter:drop-shadow(0 0 4px rgba(255,250,226,.95)) drop-shadow(0 0 10px rgba(255,196,46,.8));}}
-.t3y-blank.filled .t3y-bbox{border-style:solid;}
+.t3y-blank.filled .t3y-bbox{border-color:#830758;background-image:none;}
 .t3y-fill{display:block;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#830758;}
 .t3y-blank.filled .t3y-fill{animation:t3yFillIn .4s cubic-bezier(.3,1.2,.5,1) both;}
 @keyframes t3yFillIn{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
 /* the title bar (Figma: the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px cream edge; the
    words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the circle's falls
-   under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's (t3xIn) -
-   without its words, which come in as they are said */
+   under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .t3y-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.t3y.bar-in .t3y-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t3y.bar-in .t3y-bar{animation:qTitleIn .6s both;}
 .t3y-bar > *{position:absolute;}
 .t3y-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t3y-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t3y-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.t3y-w{display:inline-block;opacity:0;}
-.t3y-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t3y-w{display:inline-block;}
 .t3y-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t3y-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .t3y-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -4525,7 +4599,7 @@ body.vo-busy .t3y-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
 /* the options (user 2026-12-28: [option buttons], above page 3's - in the label bar's plum; one number each, 66px). They pop in one by one
    (page 3's) */
 .t3y{--ob-edge:#D6408F;--ob-lip:#9B1261;--ob-ink:#830758;--ob-soft:rgba(110,8,72,.2);}
-.t3y-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+.t3y-opt{top:600px;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t3y-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t3y-oin > *{position:absolute;}
 .t3y-opt .txt{top:54.5px;font-size:66px;}
@@ -4543,7 +4617,7 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
 .t3y-oin.pulse{animation:t3yOptPulse 1.1s ease-in-out infinite;}
 @keyframes t3yOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(222,60,150,0));}
   50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(255,240,248,.95)) drop-shadow(0 0 11px rgba(222,60,150,.8));}}
-/* 5 + 5 + 5 (the answer shown): a cream chip with the label's maroon edge under each box, a smaller one with an orange + in each
+/* 5 + 5 + 5 (the answer shown): a cream chip with the label's maroon edge on the front of each step, a smaller one with an orange + in each
    gap; each pops in as its box is said; a 5 lit: orange, a slight pop in the glow (page 3's lit 4s) */
 .t3y-tag{width:0;height:0;opacity:0;transform:scale(.3);pointer-events:none;}
 .t3y-tag.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
@@ -4568,8 +4642,8 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
 .t3y-fly{width:0;height:0;z-index:6;pointer-events:none;}
 .t3y-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:66px;line-height:normal;
   color:#830758;transform:translate(-50%,-50%);}
-.t3y-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
-.t3y-fly.go .t3y-flyi{animation:t3yFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
+.t3y-fly.go{animation:t3yFlyX .72s cubic-bezier(.45,0,.4,1) both;}
+.t3y-fly.go .t3y-flyi{animation:t3yFlyY .72s cubic-bezier(.25,.75,.4,1) both;}
 @keyframes t3yFlyX{from{transform:translateX(0);}to{transform:translateX(var(--dx));}}
 @keyframes t3yFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
   40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
@@ -4589,7 +4663,7 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t3y.bar-in .t3y-bar,.t3y-labw.in,.t3y-box.in .t3y-bdrop,.t3y-box.in .t3y-bsh,.t3y-w.in,.t3y-tag.in,.t3y-opt.in{animation-duration:.01s;}
+  .t3y.bar-in .t3y-bar,.t3y-labw.in,.t3y-box.in .t3y-bdrop,.t3y-box.in .t3y-bsh,.t3y-tag.in,.t3y-opt.in{animation-duration:.01s;}
 }
 /* ===== [T3c samosas] PAGE 5 (T3c) = the Figma frame 167-3750 (FLN-by-MJ-G3, user 2026-12-16) - app.js T3Z =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t3z, Figma px, no scaling), from
@@ -4643,6 +4717,8 @@ body.tut-page.t3z-page{background:#FDD4B6;}
 @keyframes t3zSam2Rel{0%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   99%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
+/* the steam over the samosas (user 2026-12-29; app.js STEAM draws it and gives it its place) */
+.t3z-steam{pointer-events:none;}
 /* the label bar (Figma: 362 x 120 at 483,419 - cream, its 4px olive edge, 15px corners, 0 4px 2px shadow): it comes in
    whole - its box, the blank and "5 बार = 10" in one piece - as the voice comes to the question the title asks (user 2026-12-26). Its
    blank (82 x 86 at 636,436, white, a 3px dashed olive edge, 8px corners) pulses until the options are out, and takes the chosen
@@ -4667,18 +4743,17 @@ body.tut-page.t3z-page{background:#FDD4B6;}
 .t3z-blank.filled .t3z-fill{animation:t3yFillIn .4s cubic-bezier(.3,1.2,.5,1) both;}
 /* the title bar (Figma: as page 4's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .t3z-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.t3z.bar-in .t3z-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t3z.bar-in .t3z-bar{animation:qTitleIn .6s both;}
 .t3z-bar > *{position:absolute;}
 .t3z-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t3z-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t3z-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.t3z-w{display:inline-block;opacity:0;}
-.t3z-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t3z-w{display:inline-block;}
 .t3z-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t3z-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .t3z-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -4745,111 +4820,134 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t3z.bar-in .t3z-bar,.t3z-labw.in,.t3z-plate.in .t3z-pdrop,.t3z-plate.in .t3z-psh,.t3z-w.in,.t3z-tag.in,.t3z-opt.in{animation-duration:.01s;}
+  .t3z.bar-in .t3z-bar,.t3z-labw.in,.t3z-plate.in .t3z-pdrop,.t3z-plate.in .t3z-psh,.t3z-tag.in,.t3z-opt.in{animation-duration:.01s;}
 }
-/* ===== [T4 eggs] PAGE 6 (T4) = the Figma frame 172-3978 (FLN-by-MJ-G3, user 2026-12-16) - app.js T4E =====
+/* ===== [T4 eggs] PAGE 6 (T4) = the Figma frame 833-5145 (FLN-by-MJ-G3, user 2026-12-29) - app.js T4E =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t4e, Figma px, no scaling), from
-   the frame's own layers (the Figma connector): the room (t4_room.webp, "image 461" at its place and size) is the stage's backdrop,
-   so the bands round the stage carry it on; the table ("image 455" - page 5's own picture, t3c_table.webp) and its soft shadow; two
-   trays of eight eggs ("image 462" / "image 463" - one picture); 8 + 8 above them (white boxes, Figma's lavender edge); the options
-   2 + 8 / 8 × 8 / 2 × 8 (Figma's lavender cards); the title bar (its band, its circle - the reference's bird in it, and page 3's
-   speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so are
-   their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayPh / Rel, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks);
-   the boxes' pop-in, the answer box's glow and its fill are page 4's ([T3b bangles]: t3yPopIn, t3yLabPh / Rel, t3yFillIn, t3yFlyX).
-   A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow (it reads on the lavender trays, the cream
-   eggs, the wooden table and the white boxes), held while its words are said, let go (.rel) after. */
+   the frame's own layers (the Figma connector): the kitchen (t4_kitchen.webp, "image 608" at its place and size) is the stage's
+   backdrop, so the bands round the stage carry it on; two trays of eight eggs on its counter ("image 611" / "image 610" - one picture, taken
+   apart into the tray's three parts and its eggs), Figma's shadow under them; the title bar (its band, its circle - the reference's bird
+   in it, and page 3's speaker). The frame leaves 8 + 8 and the options to us: 8 + 8 on the tiles, each 8 over its tray - white boxes with the
+   cabinets' blue edge, the digits the lesson's navy, the + a burnt orange; an option in the middle of each cabinet door - a white button
+   with the trays' honey edge. The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and
+   so are their keyframes ([T3a trays]: t3xTrayDrop, t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the boxes' pop-in, the
+   answer box's glow and the shadow's landing are page 4's ([T3b bangles]: t3yPopIn, t3yLabPh / Rel, t3yStepSh). A highlight is a glow and a slight
+   pop, nothing else, held while its words are said, let go (.rel) after: on the cream tiles, the pale counter and the kraft it is a warm
+   gold, soft pictures of which only the opacity moves. */
 .stage.t4e-stage{--fig-s:1;}
-.stage.tut.t4e-stage{background:#FED3BE url("assets/t4/t4_room.webp") -25px -43px/1418px 799px no-repeat;}
-body.tut-page.t4e-page{background:#FED3BE;}
+.stage.tut.t4e-stage{background:#FDE8CA url("assets/t4/t4_kitchen.webp") -2.47px -2px/1337.95px 753px no-repeat;}
+body.tut-page.t4e-page{background:#FDE8CA;}
+/* on a taller screen (4:3) the band above the stage is the wall turned over: let down 73px, so that its tiles go on in even rows */
+body.t4e-page .stage-bleed .b-t,body.t4e-page .stage-bleed .b-tl,body.t4e-page .stage-bleed .b-tr{background-position:-2.47px -75px !important;}
 .stage.tut.t4e-stage .slide-stage{padding:0;}
 .stage.t4e-stage .slide-host{position:relative;gap:0;}
 .stage.t4e-stage .slide-host.slide-in,.stage.t4e-stage .slide-host.q-in{animation:none;}
 .t4e{position:absolute;left:0;top:0;width:1333px;height:750px;}
 .t4e > *{position:absolute;}
-/* the table and its shadow on the floor (Figma: 657 x 77 at 336,484 - #A36F45 at 69%, blurred 5px, 65%) */
-.t4e-tsh{left:336px;top:484px;width:657px;height:77px;background:rgba(163,111,69,.69);filter:blur(5px);opacity:.65;border-radius:5px;pointer-events:none;}
-.t4e-table{left:283px;top:192px;width:768px;height:384px;max-width:none;display:block;pointer-events:none;}
-/* the trays (each its picture's box, 244 x 122), there from the start; each one's shadow on the table (Figma's 0 2px 4px #00000059 -
-   the picture's own shape, black, blurred 2px, 35%) */
-.t4e-tray{width:244px;height:122px;pointer-events:none;}
-.t4e-trsh{position:absolute;left:0;top:2px;width:100%;height:100%;max-width:none;display:block;filter:brightness(0) blur(2px);opacity:.35;}
-.t4e-tlift{position:absolute;inset:0;transform-origin:50% 90%;}
-.t4e-timg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* a tray lit: page 3's tray (it pops to 6%, held at 4%, in the glow) - its eggs with it */
-.t4e-tlift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t4e-tlift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
-/* ... and on the question's line ("हर ट्रे में 8 अंडे हैं। कुल अंडों ...") it only glows: half as strong, no pop (user 2026-12-26: "highlight only
-   the tray ... with subtle glow only not too much") */
-.t4e-tlift.soft.ph{animation:t4eTrayGlow .5s ease-out both;}
-@keyframes t4eTrayGlow{from{filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,236,170,0));}
-  to{filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,236,170,.65));}}
-.t4e-tlift.soft.ph.rel{animation:t4eTrayGlowRel .5s ease-in-out both;}
-@keyframes t4eTrayGlowRel{from{filter:drop-shadow(0 0 3px rgba(255,250,226,.85)) drop-shadow(0 0 9px rgba(255,236,170,.65));}
-  to{filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,236,170,0));}}
-/* an egg: its own cut-out laid exactly over it in the tray picture, shown only while it is lit (at rest the tray is the picture
-   itself, exactly); the parts of the tray in front of each row are laid over that row the same way, shown while an egg of the tray
-   is lit (.eg), so a lit egg stays behind them. Lit, it pops up from where it sits (to 10%, held at 6%) in a small glow (page 5's
-   samosas); let go, it settles back and its cut-out fades into the picture under it; the parts in front fade after it */
-.t4e-egg,.t4e-front{position:absolute;opacity:0;}
-.t4e-front{transition:opacity .25s ease;}
-.t4e-tray.eg .t4e-front{opacity:1;transition:none;}
-.t4e-egg img,.t4e-front img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.t4e-egg.ph{animation:t4eEggPh .45s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes t4eEggPh{0%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  55%{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
-  100%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
-.t4e-egg.ph.rel{animation:t4eEggRel .4s ease-in-out both;}
-@keyframes t4eEggRel{0%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
-  80%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
-  100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* 8 + 8 (Figma: the 8s' boxes 73 x 71 at 479,191 and 781,191, the +'s 55 x 53 at 639,204 - white, 10px corners, a 2px #877FC5 edge
-   drawn outside the box (Figma's outside stroke: 12px round its outer corners); Baloo 2 SemiBold 65px #413C6C): each pops in with its
-   words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign orange (page 4's lit chips) */
-.t4e-box{opacity:0;transform:scale(.3);pointer-events:none;}
+/* the trays (each its picture's box, 351 x 197): set down on the counter together, as pages 3 to 5's things land (t3xTrayDrop - from a short
+   way up, a little give at the touch-down), each one's shadow coming with it (t3yStepSh) */
+.t4e-tray{width:351px;height:197px;pointer-events:none;}
+.t4e-tray img{position:absolute;max-width:none;display:block;}
+.t4e-trsh{opacity:0;transform-origin:50% 90%;}
+.t4e-tray.in .t4e-trsh{opacity:1;animation:t3yStepSh .7s cubic-bezier(.3,1.3,.55,1) both;}
+.t4e-drop{position:absolute;inset:0;opacity:0;transform-origin:50% 88%;}
+.t4e-tray.in .t4e-drop{opacity:1;animation:t3xTrayDrop .7s cubic-bezier(.3,1.3,.55,1) both;}
+/* a tray lit: it pops to 5%, held at 3.5%, its eggs with it, its gold light coming up behind it ... */
+.t4e-tlift{position:absolute;inset:0;transform-origin:50% 88%;}
+.t4e-tray .t4e-tglow,.t4e-tray .t4e-eglow{opacity:0;transition:opacity .45s ease-in-out,transform .36s ease-in-out;}
+.t4e-tlift.ph{animation:t4eTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t4eTrayPh{0%{transform:scale(1);}55%{transform:scale(1.05);}100%{transform:scale(1.035);}}
+.t4e-tlift.ph .t4e-tglow{opacity:1;transition:opacity .28s ease-out;}
+.t4e-tlift.ph.rel{animation:t4eTrayRel .4s ease-in-out both;}
+@keyframes t4eTrayRel{from{transform:scale(1.035);}to{transform:scale(1);}}
+/* ... and on the question's line ("हर ट्रे में 8 अंडे हैं। कुल अंडों ...") it only glows, softer, no pop (user 2026-12-26: "highlight only the
+   tray ... with subtle glow only not too much") */
+.t4e-tlift.soft.ph,.t4e-tlift.soft.ph.rel{animation:none;}
+.t4e-tlift.soft.ph .t4e-tglow{opacity:.62;}
+.t4e-tlift.ph.rel .t4e-tglow{opacity:0;transition:opacity .45s ease-in-out;}
+/* an egg (its cell of the sheet, 68 x 81): lit, it rises a little out of its cup, held there, the light behind its row coming up (.eg); let
+   go, it sinks back. The columns a breath apart (--w), so that a row rises as a wave */
+.t4e-egg{position:absolute;width:68px;height:81px;transform-origin:50% 88%;}
+.t4e-shell{position:absolute;inset:0;background-size:272px 162px;background-repeat:no-repeat;}
+.t4e-egg.ph{animation:t4eEggUp .46s cubic-bezier(.3,.6,.4,1) calc(var(--w,0) * 32ms) both;}
+@keyframes t4eEggUp{0%{transform:none;}52%{transform:translateY(-5.5px) scale(1.05);}100%{transform:translateY(-3px) scale(1.03);}}
+.t4e-egg.ph.rel{animation:t4eEggDown .36s cubic-bezier(.45,0,.4,1) both;}
+@keyframes t4eEggDown{from{transform:translateY(-3px) scale(1.03);}to{transform:none;}}
+.t4e-tray.eg .t4e-eglow{opacity:1;transform:translateY(-3px);transition:opacity .25s ease-out,transform .3s ease-out;}
+/* the eggs' to and fro: each turns about the middle of its round lower half (its own transform-origin), as an egg does in its cup - all sixteen
+   on one class, dying away in 3 s (the ticks of sfx_t4_eggs are made to these times); by itself softly lit while it lasts (.rk-lit) */
+.t4e.rocking .t4e-shell{animation:t4eRock 3.05s cubic-bezier(.37,0,.63,1) both;}
+@keyframes t4eRock{0%,100%{transform:rotate(0);}7.213%{transform:rotate(-1.5deg);}20.328%{transform:rotate(4deg);}34.426%{transform:rotate(-3.5deg);}48.525%{transform:rotate(2.7deg);}62.295%{transform:rotate(-1.8deg);}75.738%{transform:rotate(1deg);}88.525%{transform:rotate(-.4deg);}}
+.t4e.rk-lit .t4e-eglow{opacity:.7;transition:opacity .6s ease-in-out;}
+/* ... set down, they give a little: a small bounce and a short rocking, from the touch-down on */
+.t4e.land .t4e-egg{animation:t4eGive .46s ease-in-out .385s both;}
+@keyframes t4eGive{0%{transform:none;}26%{transform:translateY(-3.6px);}56%{transform:none;}78%{transform:translateY(-1px);}100%{transform:none;}}
+.t4e.land .t4e-shell{animation:t4eSettle 1.05s cubic-bezier(.37,0,.63,1) .385s both;}
+@keyframes t4eSettle{0%,100%{transform:rotate(0);}13%{transform:rotate(-1.8deg);}35%{transform:rotate(2.2deg);}57%{transform:rotate(-1.4deg);}79%{transform:rotate(.7deg);}}
+/* the right answer: for joy they hop, one column after the other over both trays (--c) */
+.t4e-egg.joy{animation:t4eJoy .56s ease-in-out calc(var(--c,0) * 58ms) both;}
+@keyframes t4eJoy{0%{transform:none;}16%{transform:scale(1.03,.965);}46%{transform:translateY(-9px) scale(.985,1.025);}74%{transform:scale(1.025,.975);}100%{transform:none;}}
+/* 8 + 8 on the tiles (the 8s' boxes 73 x 71 at 409,199 and 850,199 - over the trays' middles -, the +'s 55 x 53 at 639,208; their 3px edge drawn
+   outside them; Baloo 2 SemiBold 65px): each pops in with its words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign
+   orange (page 4's lit chips). All three rise together to make room for the answer below the + (.ans) */
+.t4e-sums{left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .46s cubic-bezier(.25,.8,.35,1);}
+.t4e.ans .t4e-sums{transform:translateY(-48px);}
+.t4e-box{position:absolute;opacity:0;transform:scale(.3);}
 .t4e-box.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t4e-boxi{position:absolute;inset:-2px;box-sizing:border-box;background:#FFFFFF;border:2px solid #877FC5;border-radius:12px;transform-origin:50% 50%;}
-.t4e-bt{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:600;font-size:65px;
-  line-height:normal;color:#413C6C;transition:color .3s ease;}
+.t4e-boxi,.t4e-resi{position:absolute;inset:-3px;box-sizing:border-box;background:#FFFFFF;border:3px solid var(--bx-edge);border-radius:15px;transform-origin:50% 50%;
+  box-shadow:0 3px 5px rgba(134,88,33,.2);}
+.t4e-bt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:600;font-size:65px;
+  line-height:normal;color:var(--bx-digit);transition:color .3s ease;}
+.t4e-box.plus .t4e-bt{color:var(--bx-sign);}
 .t4e-boxi.ph{animation:t4eBoxPh .45s cubic-bezier(.2,.8,.3,1) both;}
 .t4e-boxi.ph .t4e-bt{color:#E86A00;}
 @keyframes t4eBoxPh{0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
   55%{transform:scale(1.12);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 9px rgba(255,196,46,.9));}
   100%{transform:scale(1.08);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
 .t4e-boxi.ph.rel{animation:t4eBoxRel .4s ease-in-out both;}
-.t4e-boxi.ph.rel .t4e-bt{color:#413C6C;}
+.t4e-boxi.ph.rel .t4e-bt{color:var(--bx-digit);}
+.t4e-box.plus .t4e-boxi.ph.rel .t4e-bt{color:var(--bx-sign);}
 @keyframes t4eBoxRel{from{transform:scale(1.08);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
-/* the answer below the trays (the deck: "2 बार 8", then the right option 2 × 8 moved there): 8 + 8's own box (white, its lavender edge,
-   75px high with it, as an 8's), its middle under the +'s, as wide as its words with a margin round them - it narrows as "2 बार 8"
-   gives way to 2 × 8;
-   the words are the options' (Baloo 2 Bold 60px). It pops in as its first word is said; lit (2 × 8 in it), page 4's label glow, held */
-.t4e-res{width:0;height:75px;display:flex;justify-content:center;opacity:0;transform:scale(.3);transform-origin:50% 50%;pointer-events:none;}
+/* the answer below 8 + 8 (the deck: "2 बार 8", then the right option 2 × 8 moved there), in 8 + 8's own box: "2 बार 8" pops in whole, and each of
+   its words lights while it is said (orange, a little pop); 2 × 8 comes from its option, in its box from the start - across and up each
+   with its own ease (t4eGoX / t4eGoY): off the button, along the counter's edge, up between the trays, never over the eggs - and lights up
+   (page 4's label glow), held */
+.t4e-res{opacity:0;transform:scale(.3);transform-origin:50% 50%;pointer-events:none;transition:opacity .3s ease-in;}
 .t4e-res.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t4e-resi{flex:none;height:75px;box-sizing:border-box;background:#FFFFFF;border:2px solid #877FC5;border-radius:12px;display:flex;
-  align-items:center;justify-content:center;transform-origin:50% 50%;transition:width .3s ease-in-out;}
-.t4e-res:not(.in) .t4e-resi{transition:none;}
-.t4e-resi.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t4e-resi.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
-.t4e-rt{flex:none;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#413C6C;
-  transition:opacity .2s ease;}
-.t4e-rt.out{opacity:0;}
-.t4e-rt.filled{animation:t3yFillIn .4s cubic-bezier(.3,1.2,.5,1) both;}
-.t4e-rw{display:inline-block;opacity:0;}
-.t4e-rw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t4e-res.in.out{opacity:0;animation:none;}
+.t4e-resi{display:flex;align-items:center;justify-content:center;}
+.t4e-rt{flex:none;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:56px;line-height:normal;color:var(--bx-digit);}
+.t4e-rt .op{font-size:46px;color:var(--bx-sign);}
+.t4e-rw{display:inline-block;margin:0 2px;transform-origin:50% 60%;transition:color .25s ease;}
+.t4e-rw.ph{color:#E86A00;animation:t4eWordPh .4s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t4eWordPh{0%{transform:scale(1);}55%{transform:scale(1.14);}100%{transform:scale(1.05);}}
+.t4e-rw.ph.rel{color:var(--bx-digit);animation:t4eWordRel .25s ease-in-out both;}
+@keyframes t4eWordRel{from{transform:scale(1.05);}to{transform:scale(1);}}
+.t4e-ans{opacity:0;z-index:6;pointer-events:none;}
+.t4e-ansm{position:absolute;inset:0;}
+.t4e-ans.go{opacity:1;animation:t4eGoX 1s linear both;}
+.t4e-ans.go .t4e-ansm{animation:t4eGoY 1s linear both;}
+@keyframes t4eGoX{0%{transform:translateX(var(--dx));}5%{transform:translateX(var(--dx));animation-timing-function:cubic-bezier(.45,0,.25,1);}60%,100%{transform:none;}}
+@keyframes t4eGoY{0%{transform:translateY(var(--dy)) scale(1.036);animation-timing-function:ease-out;}
+  9%{transform:translateY(calc(var(--dy) - 6px)) scale(1.1);animation-timing-function:cubic-bezier(.4,0,.45,1);}
+  36%{transform:translateY(230px) scale(.86);animation-timing-function:linear;}
+  50%{transform:translateY(221px) scale(.8);animation-timing-function:cubic-bezier(.42,.12,.22,1);}100%{transform:none;}}
+.t4e-ans .t4e-resi.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t4e-ans .t4e-resi.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
 /* the title bar (Figma: as pages 4 and 5's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .t4e-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.t4e.bar-in .t4e-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t4e.bar-in .t4e-bar{animation:qTitleIn .6s both;}
 .t4e-bar > *{position:absolute;}
 .t4e-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t4e-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t4e-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.t4e-w{display:inline-block;opacity:0;}
-.t4e-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t4e-w{display:inline-block;}
 .t4e-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t4e-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .t4e-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -4859,14 +4957,15 @@ body.tut-page.t4e-page{background:#FED3BE;}
 .t4e-spk.busy,body.vo-busy .t4e-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t4e-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t4e-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (user 2026-12-28: [option buttons], above page 3's - in the violet of the wall and the egg trays). They pop in one
-   by one (page 3's) */
-.t4e{--ob-edge:#8B7CF0;--ob-lip:#5A47C2;--ob-ink:#413C6C;--ob-soft:rgba(53,44,122,.2);}
+/* the options (user 2026-12-28: [option buttons], above page 3's), each in the middle of a cabinet door: white, with the trays' honey edge and
+   kraft lip - it stands out on the blue -, the numbers in the lesson's navy. They pop in one by one (page 3's) */
+.t4e{--ob-edge:#F0A02E;--ob-lip:#A85E16;--ob-ink:#002F76;--ob-soft:rgba(18,48,84,.3);--bx-edge:#4F88C0;--bx-digit:#002F76;--bx-sign:#D35A14;}
 .t4e-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t4e-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t4e-oin > *{position:absolute;}
-.t4e-flyi .op{font-size:48px;}
-.t4e-rt .op{font-size:50px;}
+.t4e-opt .txt{transition:opacity .3s ease;}
+.t4e-opt.gone .txt{opacity:0;transition:none;}   /* (2 × 8 on its way to 8 + 8) */
+.t4e-opt .op,.t4e-opt .pl{color:var(--bx-sign);}   /* (the sign is what tells the options apart: 8 + 8's two colours) */
 .t4e-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t4e.q-tapping .t4e-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -4877,26 +4976,14 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t4e-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
-   1.1 s, each ending its beat), in a violet glow - it suits their violet edges and reads on the pink floor */
+   1.1 s, each ending its beat), in a warm light that reads on the blue doors */
 .t4e-oin.pulse{animation:t4eOptPulse 1.1s ease-in-out infinite;}
-@keyframes t4eOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(135,105,235,0));}
-  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(246,242,255,.95)) drop-shadow(0 0 11px rgba(135,105,235,.8));}}
-/* 2 × 8 on its way from its option to below 8 + 8: an arc (across eased in and out, up eased out) in a passing glow (page 4's) */
-.t4e-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t4e-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:58px;line-height:normal;
-  color:#413C6C;transform:translate(-50%,-50%);}
-.t4e-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
-.t4e-fly.go .t4e-flyi{animation:t4eFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
-@keyframes t4eFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
-  40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
-  0%,49%{font-weight:800;}50%,100%{font-weight:700;}
-  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(1.0345);text-shadow:0 0 0 rgba(255,196,46,0);}}   /* (58px to the box's 60px, ExtraBold to its Bold on the way) */
+@keyframes t4eOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,214,110,0));}
+  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(255,252,240,.95)) drop-shadow(0 0 12px rgba(255,208,92,.9));}}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
-   pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip). Nudging towards the options
-   (.roam) it glides from one to the next between its taps - its finger up, the ripples gone */
+   pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t4e-hand{display:none;pointer-events:none;z-index:5;}
 .t4e-hand.show{display:block;}
-.t4e-hand.roam{transition:left .42s cubic-bezier(.45,0,.4,1);}
 .t4e-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));overflow:visible;}
 .t4e-hand .nh-img{display:block;width:100%;height:100%;object-fit:contain;animation:t3xTap 1.3s ease-in-out infinite;}
 .t4e-hand .nh-tapfx{position:absolute;width:94.6px;height:94.6px;left:-13.08px;top:-31.48px;pointer-events:none;z-index:-1;}
@@ -4906,9 +4993,19 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
 .t4e-hand .nh-tapfx .fx-sp{inset:-4px;background:repeating-conic-gradient(from 8deg,transparent 0 10deg,#FFD359 10deg 14deg,transparent 14deg 45deg);
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
+/* (three movements that this page no longer has, kept as they were: page 7's garlands and its flying answer move on them, .t5m-*) */
+@keyframes t4eEggPh{0%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
+  55%{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 3px rgba(255,250,226,1)) drop-shadow(0 0 8px rgba(255,196,46,.9));}
+  100%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}}
+@keyframes t4eEggRel{0%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
+  80%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}
+  100%{opacity:0;transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
+@keyframes t4eFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
+  40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
+  0%,49%{font-weight:800;}50%,100%{font-weight:700;}
+  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(1.0345);text-shadow:0 0 0 rgba(255,196,46,0);}}
 @media (prefers-reduced-motion: reduce){
-  .t4e.bar-in .t4e-bar,.t4e-w.in,.t4e-rw.in,.t4e-box.in,.t4e-res.in,.t4e-opt.in{animation-duration:.01s;}
-  .t4e-hand.roam{transition:none;}
+  .t4e.bar-in .t4e-bar,.t4e-box.in,.t4e-res.in,.t4e-opt.in{animation-duration:.01s;}
 }
 /* ===== [T5a malas] PAGE 7 (T5a) = the Figma frame 180-5 (FLN-by-MJ-G3, user 2026-12-16), its garlands those of 486-1354 (2026-12-26) - app.js T5M =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5m, Figma px, no scaling), from
@@ -4935,18 +5032,17 @@ body.tut-page.t5m-page{background:#C9E8FD;}
 .t5m > *{position:absolute;}
 /* the title bar (Figma: as pages 4 - 6's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .t5m-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.t5m.bar-in .t5m-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t5m.bar-in .t5m-bar{animation:qTitleIn .6s both;}
 .t5m-bar > *{position:absolute;}
 .t5m-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t5m-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t5m-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.t5m-w{display:inline-block;opacity:0;}
-.t5m-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t5m-w{display:inline-block;}
 .t5m-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t5m-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .t5m-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -5069,7 +5165,7 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t5m.bar-in .t5m-bar,.t5m-w.in,.t5m-rw.in,.t5m-box.in,.t5m-res.in,.t5m-opt.in,.t5m-mala.in,.t5m-mala.in .t5m-hang,.t5m-mala.in .t5m-catch{animation-duration:.01s;}
+  .t5m.bar-in .t5m-bar,.t5m-rw.in,.t5m-box.in,.t5m-res.in,.t5m-opt.in,.t5m-mala.in,.t5m-mala.in .t5m-hang,.t5m-mala.in .t5m-catch{animation-duration:.01s;}
   .t5m-hand.roam{transition:none;}
 }
 /* ===== [T5b students] PAGE 8 (T5b) = the Figma frame 602-593 (FLN-by-MJ-G3, user 2026-12-28; before it 189-2, 2026-12-17) - app.js T5S =====
@@ -5099,18 +5195,17 @@ body.t5s-page .stage-bleed .b-l{display:block;width:3999px;height:2250px;transfo
 .t5s > *{position:absolute;}
 /* the title bar (Figma: as pages 4 - 7's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .t5s-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.t5s.bar-in .t5s-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.t5s.bar-in .t5s-bar{animation:qTitleIn .6s both;}
 .t5s-bar > *{position:absolute;}
 .t5s-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t5s-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .t5s-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.t5s-w{display:inline-block;opacity:0;}
-.t5s-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.t5s-w{display:inline-block;}
 .t5s-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .t5s-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .t5s-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -5175,7 +5270,7 @@ body.vo-busy .t5s .t5s-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t5s.bar-in .t5s-bar,.t5s-w.in,.t5s-row.in .t5s-rin,.t5s-opt.in{animation-duration:.01s;}
+  .t5s.bar-in .t5s-bar,.t5s-row.in .t5s-rin,.t5s-opt.in{animation-duration:.01s;}
   .t5s-hand.roam{transition:none;}
 }
 /* ===== [G1a trays] PAGE 9 (G1a) = the Figma frame 192-255 (FLN-by-MJ-G3, user 2026-12-17) - app.js G1P =====
@@ -5222,18 +5317,17 @@ body.g1p-page .stage-bleed .b-t::before,body.g1p-page .stage-bleed .b-tl::before
 .g1p > *{position:absolute;}
 /* the title bar (Figma: as pages 4 - 8's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .g1p-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.g1p.bar-in .g1p-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.g1p.bar-in .g1p-bar{animation:qTitleIn .6s both;}
 .g1p-bar > *{position:absolute;}
 .g1p-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g1p-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g1p-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.g1p-w{display:inline-block;opacity:0;}
-.g1p-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.g1p-w{display:inline-block;}
 .g1p-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .g1p-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .g1p-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -5328,7 +5422,7 @@ body.vo-busy .g1p .g1p-tray{pointer-events:none !important;}   /* while a line p
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .g1p.bar-in .g1p-bar,.g1p-w.in,.g1p-lw.in,.g1p-lab.in{animation-duration:.01s;}
+  .g1p.bar-in .g1p-bar,.g1p-lw.in,.g1p-lab.in{animation-duration:.01s;}
   .g1p.trays-in .g1p-tup{animation-duration:.01s,.01s;}
   .g1p-hand.roam{transition:none;}
 }
@@ -5370,18 +5464,17 @@ body.g1q-page .stage-bleed .b-t::before,body.g1q-page .stage-bleed .b-tl::before
 .g1q > *{position:absolute;}
 /* the title bar (Figma: as pages 4 - 9's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
-   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's
-   (t3xIn) - without its words, which come in as they are said */
+   circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
+   the question in it, as the page opens (qTitleIn) */
 .g1q-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;}
-.g1q.bar-in .g1q-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.g1q.bar-in .g1q-bar{animation:qTitleIn .6s both;}
 .g1q-bar > *{position:absolute;}
 .g1q-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g1q-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g1q-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.g1q-w{display:inline-block;opacity:0;}
-.g1q-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.g1q-w{display:inline-block;}
 .g1q-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .g1q-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .g1q-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -5468,7 +5561,7 @@ body.vo-busy .g1q .g1q-tray{pointer-events:none !important;}   /* while a line p
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .g1q.bar-in .g1q-bar,.g1q-w.in,.g1q-lw.in,.g1q-lab.in{animation-duration:.01s;}
+  .g1q.bar-in .g1q-bar,.g1q-lw.in,.g1q-lab.in{animation-duration:.01s;}
   .g1q.trays-in .g1q-tup{animation-duration:.01s,.01s;}
   .g1q-hand.roam{transition:none;}
 }
@@ -5514,15 +5607,14 @@ body.g1q-page.g2m-leave .stage-bleed .b-b::before{animation-name:g2mTblOut;}
 .g2m > .g2m-sky.out{opacity:0;}
 /* the title bar - page 10's (.g1q-bar ...), its words the deck's (Figma's are page 10's, a copy) */
 .g2m-bar{left:0;top:0;width:1333px;height:170px;opacity:0;pointer-events:none;z-index:2;}
-.g2m.bar-in .g2m-bar{animation:t3xIn .6s cubic-bezier(.2,.8,.3,1) both;}
+.g2m.bar-in .g2m-bar{animation:qTitleIn .6s both;}
 .g2m-bar > *{position:absolute;}
 .g2m-msh{left:31px;top:28px;width:119px;height:120px;border-radius:9999px;box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g2m-band{left:77px;top:46px;width:1214px;height:84px;box-sizing:border-box;background:#CBE8FF;border:4px solid #FFFFFF;border-radius:999px;
   box-shadow:0 4px 2px rgba(0,0,0,.25);}
 .g2m-text{left:207.51px;top:64px;width:1075px;height:48px;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:36px;
   line-height:normal;color:#012F76;}
-.g2m-w{display:inline-block;opacity:0;}
-.g2m-w.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
+.g2m-w{display:inline-block;}
 .g2m-mascot{left:31px;top:28px;width:119px;height:120px;box-sizing:border-box;background:#61D0FE;border:5px solid #FDF9E9;border-radius:9999px;overflow:hidden;}
 .g2m-mascot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;}
 .g2m-spk{left:109.2px;top:93.6px;width:66px;height:66px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;
@@ -5593,7 +5685,7 @@ body.vo-busy .g2m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
 .g2m-hand .nh-tapfx.go .fx-ri{animation:t3xRippleInner 1.3s ease-out -.55s 1 both;}
 .g2m-hand .nh-tapfx.go .fx-sp{animation:t3xSparkPop 1.3s ease-out -.55s 1 both;}
 @media (prefers-reduced-motion: reduce){
-  .g2m.bar-in .g2m-bar,.g2m-w.in{animation-duration:.01s;}
+  .g2m.bar-in .g2m-bar{animation-duration:.01s;}
   .g2m > .g2m-sky{transition:none;}
 }
 
