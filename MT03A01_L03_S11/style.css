@@ -4628,17 +4628,26 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
 @keyframes t3yTagRel{from{transform:scale(1.12);filter:drop-shadow(0 0 2px rgba(255,250,226,.95)) drop-shadow(0 0 6px rgba(255,196,46,.8));}
   to{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,250,226,0)) drop-shadow(0 0 0 rgba(255,196,46,0));}}
 /* the chosen number on its way into the blank: an arc (across eased in and out, up eased out), 66px down to the label's 60px, in a
-   passing glow */
+   passing glow. It goes at the tap itself, with the confetti and all else a right tap starts (user 2026-12-30): so nothing in it but
+   moves and fades - its glow (g) comes and goes over it, and half-way the option's weight (a) gives place to the label's (b) - and the
+   graphics chip flies it by itself, evenly on a slow device too */
 .t3y-fly{width:0;height:0;z-index:6;pointer-events:none;}
 .t3y-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:66px;line-height:normal;
   color:#830758;transform:translate(-50%,-50%);}
+.t3y-flyi i,.t3z-flyi i{display:block;font-style:normal;text-align:center;}
+.t3y-flyi .g,.t3y-flyi .b,.t3z-flyi .g,.t3z-flyi .b{position:absolute;left:0;top:0;width:100%;opacity:0;}
+.t3y-flyi .g,.t3z-flyi .g{color:transparent;text-shadow:0 0 10px rgba(255,196,46,.85);}
+.t3y-flyi .b,.t3z-flyi .b{font-weight:700;}
 .t3y-fly.go{animation:t3yFlyX .72s cubic-bezier(.45,0,.4,1) both;}
 .t3y-fly.go .t3y-flyi{animation:t3yFlyY .72s cubic-bezier(.25,.75,.4,1) both;}
+.t3y-fly.go .g{animation:t3yFlyG .72s cubic-bezier(.25,.75,.4,1) both;}
+.t3y-fly.go .a{animation:t3yFlyA .72s step-end both;}
+.t3y-fly.go .b{animation:t3yFlyB .72s step-end both;}
 @keyframes t3yFlyX{from{transform:translateX(0);}to{transform:translateX(var(--dx));}}
-@keyframes t3yFlyY{0%{transform:translate(-50%,-50%) translateY(0) scale(1);text-shadow:0 0 0 rgba(255,196,46,0);}
-  40%{text-shadow:0 0 10px rgba(255,196,46,.85);}
-  0%,49%{font-weight:800;}50%,100%{font-weight:700;}
-  100%{transform:translate(-50%,-50%) translateY(var(--dy)) scale(.909);text-shadow:0 0 0 rgba(255,196,46,0);}}
+@keyframes t3yFlyY{from{transform:translate(-50%,-50%) translateY(0) scale(1);}to{transform:translate(-50%,-50%) translateY(var(--dy)) scale(.909);}}
+@keyframes t3yFlyG{0%,100%{opacity:0;}40%{opacity:1;}}
+@keyframes t3yFlyA{0%{opacity:1;}50%,100%{opacity:0;}}
+@keyframes t3yFlyB{0%{opacity:0;}50%,100%{opacity:1;}}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
    pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t3y-hand{display:none;pointer-events:none;z-index:5;}
@@ -4663,7 +4672,7 @@ body.vo-busy .t3y .t3y-opt{pointer-events:none !important;}   /* while a line pl
    the reference's bird in it, and page 3's speaker). The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are
    page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayDrop, t3xTrayPh / Rel, t3xOptPop,
    t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the label bar's, the blank's, the chips' and the flight's are page 4's
-   ([T3b bangles]: t3yShIn, t3yLabPh / Rel, t3yPopIn, t3yBlankPulse, t3yFillIn, t3yTagPh / Rel, t3yFlyX / Y). A highlight is a glow and
+   ([T3b bangles]: t3yShIn, t3yLabPh / Rel, t3yPopIn, t3yBlankPulse, t3yFillIn, t3yTagPh / Rel, t3yFlyX / Y / G / A / B). A highlight is a glow and
    a slight pop, nothing else: page 3's warm white-gold glow, held while its words are said, let go (.rel) after. */
 .stage.t3z-stage{--fig-s:1;}
 .stage.tut.t3z-stage{background:#FDD4B6 url("assets/t3c/t3c_room.webp") -122px -97px/1578px 889px no-repeat;}
@@ -4796,6 +4805,9 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
   color:#405C03;transform:translate(-50%,-50%);}
 .t3z-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
 .t3z-fly.go .t3z-flyi{animation:t3yFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
+.t3z-fly.go .g{animation:t3yFlyG .64s cubic-bezier(.25,.75,.4,1) both;}
+.t3z-fly.go .a{animation:t3yFlyA .64s step-end both;}
+.t3z-fly.go .b{animation:t3yFlyB .64s step-end both;}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
    pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t3z-hand{display:none;pointer-events:none;z-index:5;}
@@ -4814,8 +4826,8 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
 }
 /* ===== [T4 eggs] PAGE 6 (T4) = the Figma frame 833-5145 (FLN-by-MJ-G3, user 2026-12-29) - app.js T4E =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t4e, Figma px, no scaling), from
-   the frame's own layers (the Figma connector): the kitchen (t4_kitchen.webp, "image 608" at its place and size) is the stage's
-   backdrop, so the bands round the stage carry it on; two trays of eight eggs on its counter ("image 611" / "image 610" - one picture, taken
+   the frame's own layers (the Figma connector): the kitchen (t4_kitchen2.webp, "image 608" at its place and size - user
+   2026-12-30: the same kitchen with deeper peach tiles and brighter blue doors) is the stage's backdrop, so the bands round the stage carry it on; two trays of eight eggs on its counter ("image 611" / "image 610" - one picture, taken
    apart into the tray's three parts and its eggs), Figma's shadow under them; the title bar (its band, its circle - the reference's bird
    in it, and page 3's speaker). The frame leaves 8 + 8 and the options to us: 8 + 8 on the tiles, each 8 over its tray - white boxes with the
    cabinets' blue edge, the digits the lesson's navy, the + a burnt orange; an option in the middle of each cabinet door - a white button
@@ -4825,10 +4837,10 @@ body.vo-busy .t3z .t3z-opt{pointer-events:none !important;}   /* while a line pl
    pop, nothing else, held while its words are said, let go (.rel) after: on the cream tiles, the pale counter and the kraft it is a warm
    gold, soft pictures of which only the opacity moves. */
 .stage.t4e-stage{--fig-s:1;}
-.stage.tut.t4e-stage{background:#FDE8CA url("assets/t4/t4_kitchen.webp") -2.47px -2px/1337.95px 753px no-repeat;}
-body.tut-page.t4e-page{background:#FDE8CA;}
+.stage.tut.t4e-stage{background:#F3CCA6 url("assets/t4/t4_kitchen2.webp") -2px -2px/1337px 753px no-repeat;}
+body.tut-page.t4e-page{background:#F3CCA6;}
 /* on a taller screen (4:3) the band above the stage is the wall turned over: let down 73px, so that its tiles go on in even rows */
-body.t4e-page .stage-bleed .b-t,body.t4e-page .stage-bleed .b-tl,body.t4e-page .stage-bleed .b-tr{background-position:-2.47px -75px !important;}
+body.t4e-page .stage-bleed .b-t,body.t4e-page .stage-bleed .b-tl,body.t4e-page .stage-bleed .b-tr{background-position:-2px -75px !important;}
 .stage.tut.t4e-stage .slide-stage{padding:0;}
 .stage.t4e-stage .slide-host{position:relative;gap:0;}
 .stage.t4e-stage .slide-host.slide-in,.stage.t4e-stage .slide-host.q-in{animation:none;}

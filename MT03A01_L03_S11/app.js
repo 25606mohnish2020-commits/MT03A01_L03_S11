@@ -5202,7 +5202,7 @@ SlideModules.T1_POTS = T1X;
    The texts, boxes, running total, brace and sparks are page 1's own pieces (.t1x-n, .t1x-box, .t1x-call, .t1x-ov, .t1x-spk).
    CSS [T2 tailor]. ---------- */
 const T2X = (function(){
-  const ART = { bg: "assets/t2/t2_shop.webp", grid: "assets/t1/t1_grid.svg", man: "assets/t2/t2_tailor2_stand.webp", sheet: "assets/t2/t2_tailor3_sheet.webp",
+  const ART = { bg: "assets/t2/t2_shop.webp", grid: "assets/t1/t1_grid.svg", man: "assets/t2/t2_tailor2_stand.webp", sheet: "assets/t2/t2_tailor3_sheet.webp", arms: "assets/t2/t2_tailor3_arms.webp",
                 msh: "assets/t2/t2_shadow_tailor.svg", stand: "assets/t2/t2_stand.webp", ssh: "assets/t2/t2_shadow_stand.svg",
                 btn: "assets/t2/t2_button.webp", front: "assets/t2/t2_blazer.webp", turn: "assets/t2/t2_blazer_turn.webp" };
   const artSrc = k =>{ const p = ART[k]; return (Assets.blob(p) && Assets.url(p)) || p; };
@@ -5260,6 +5260,15 @@ const T2X = (function(){
      before, its buttons on it, is all in view; at the first blazer 15 px higher, as the tailor before him stood */
   const TK = 1000 / 60, K = 0.60117, S0 = [59.47, 83.306];
   const AT = BX.map((x, i)=> [x + 15.5 + 12 - 230.5, i ? 95 : 80]);
+  /* at a blazer (user 2026-12-30: "when the tailor is using the machine on each blazer 4 times then at that time 4 buttons should get
+     stitched on each blazer"): he takes his press down the blazer, from button to button - jaws round the button's place, lever down, and
+     that button is on, there and then; lever up, and on down to the next, the button staying behind above the press. REACH: at the first
+     blazer / at the others, for each of the four, how far he leans (degrees, about his hip) and how far his hands go from where the
+     sprite's drawing has them (his px, across and down); his hips go back and down for what is left (reach). JAW: the middle of the
+     press's jaws as they shut (his px, from his head's place). AIM: that middle from the button's (px on the card). IN, OUT: he starts for
+     the first button IN ticks before he stands, and is upright again OUT ticks after he came to stand - his hands back HANDS ticks after */
+  const REACH = [[[-1, -13, -12], [2.5, -13, 5], [6, -13, 22], [9, -13, 40]], [[-2, -13, -30], [1.5, -13, -7], [5, -13, 15], [8, -13, 35]]],
+        JAW = [160.5, 93], AIM = [4, 1.5, -1, -4], IN = 12, OUT = 152, HANDS = 140;
   /* (user 2026-12-20) his footsteps: the user's footsteps on wood (dragon-studio-footsteps-on-wood-397989.mp3) - four of its steps,
      each its own file (assets/t2/sfx_t2_step1..4.wav: 0.24 s from 7 ms before its heel strikes), taken in turn; each one's heel strike
      lands on the tick his foot comes down on (T2M's s, on the WebAudio clock) */
@@ -5433,7 +5442,10 @@ const T2X = (function(){
     });
     const sheetP = SheetPre.take(ART.sheet) || bitmap("sheet");
     let turnP = null;      // (the blazers' sheet, TURN: decoded once the stands are down - run)
-    const free = p => p && p.then(b =>{ try{ if(b && b.close) b.close(); }catch(e){} }), freeSheet = ()=> free(sheetP);
+    /* his arms in pieces, for his work at the blazers (T2M's A); till they are in, or if they cannot be, his hands stay where his sprite has them.
+       held: the ones he works with - he takes them up only while his hands are at rest (draw), so that pieces that come in late never make them jump */
+    let arms = null, held = null; const armsP = bitmap("arms"); armsP.then(b =>{ arms = b; });
+    const free = p => p && p.then(b =>{ try{ if(b && b.close) b.close(); }catch(e){} }), freeSheet = ()=>{ free(sheetP); arms = held = null; free(armsP); };
 
     /* ---- little helpers (page 1's) ---- */
     const show = (o, how)=>{ o.classList.add("on"); A(o._b, how === "rise" ? RISE_IN : TILE_IN, 450, how === "rise" ? "cubic-bezier(.2,.8,.3,1)" : "ease-out"); };
@@ -5505,8 +5517,8 @@ const T2X = (function(){
        GIFs the user gave; before him, the one with the needle, 2026-12-15) ----
        plan(): his whole way on one clock - his ways one after another (T2M's: to the first blazer, four presses, on to the next, ... and
        off to the right), and what happens on them: his footsteps, the press's tick as its lever is down and its zip as it goes up again
-       (the needle's and the thread's sounds he had), and the buttons of each blazer coming on as he walks on past it. at(): where he is
-       and what is drawn at any moment. sewAll() plays it as page 1's sow() does: his box, each of his legs and his shadow moved on every
+       (the needle's and the thread's sounds he had), and each button coming on as the lever is down on it (user 2026-12-30). at(): where he
+       is and what is drawn at any moment. sewAll() plays it as page 1's sow() does: his box, each of his legs and his shadow moved on every
        screen frame, each sound put on the WebAudio clock a moment ahead (just in time: nothing is left queued when the page is left). The
        clock runs on the screen's frames, so a hidden page stops it - and the sounds with it */
     /* a value of one of his ways, f ticks into it: T2M has it for every 2nd tick, this is the smooth curve through them */
@@ -5516,12 +5528,14 @@ const T2X = (function(){
       return p + .5 * u * (q - o + u * (2 * o - 5 * p + 4 * q - r + u * (3 * (p - q) + r - o)));
     };
     function plan(){
-      const segs = [], fx = [], shows = [];
+      const segs = [], fx = [], shows = [], work = [];
       let t = 0, n = 0;
       /* one of his ways (w), from where his sprite's frame lies (o: its corner on the card), to a floor dy lower (his sprite's px) */
       const go = (w, o, dy, T)=>{ const a = t; segs.push({ w, t, T: T || w.T, o, dy: dy || 0, D: w.h[w.h.length - 1] - w.h[0] }); t += T || w.T; return a; };
       const step = (f, v)=> fx.push({ t: f * TK, id: STEPS[n++ % 4], v, hit: STEP_HIT, r: 1 });   // his step on the wooden floor (the user's, 2026-12-20)
-      const press = i =>{ const a = go(M.W, AT[i]);                                                // at a blazer: its 4 buttons
+      const press = i =>{ const a = go(M.W, AT[i]);                                                // at a blazer: its 4 buttons, each on as the lever is down on it
+        work.push({ a, p: BY.map((y, j)=> reach(i, j)) });
+        M.W.dn.forEach((f, j)=> shows.push({ t: (a + f) * TK, i, j }));
         M.W.dn.forEach((f, j)=> fx.push({ t: (a + f) * TK, id: "sfx_t2_needle", v: .5, hit: 3, r: [1, .96, 1.04, .98][j] }));
         M.W.up.forEach((f, j)=> fx.push({ t: (a + f) * TK, id: "sfx_t2_stitch", v: .32, hit: 50, r: [1, 1.05, .96, 1.02][j] })); };
       let a = go(M.F, S0, (AT[0][1] - S0[1]) / K);
@@ -5529,17 +5543,27 @@ const T2X = (function(){
       for(let i = 1; i < 5; i++){
         a = go(M.G, AT[i - 1], (AT[i][1] - AT[i - 1][1]) / K);
         M.G.s.forEach((f, j)=> step(a + f, [.5, .45][j]));                                       // (two steps, a foot each)
-        /* the blazer he has left has its buttons from the moment his body, as he walks on past them, has hidden all four (and their
-           shadows) for a little while: T2M's show (hidden from a tick before it till 11 ticks or more after) - so none is on it while he
-           works, and none is seen to come */
-        shows.push({ t: (a + M.show[i > 1 ? 1 : 0]) * TK, i: i - 1 });
         press(i);
       }
       a = go(M.X, AT[4], 0, M.end);                                                               // his steps fade as he goes
       M.X.s.forEach((f, j)=>{ if(f < M.end) step(a + f, [.5, .45, .5][j] * Math.max(.3, Math.min(1, (1298 - AT[4][0] - K * rd(M.X.h, f)) / 280))); });
-      shows.push({ t: (a + M.show[2]) * TK, i: 4 });
       fx.sort((p, q)=> p.t - q.t);
-      return { fx, shows, end: t * TK, at: track(segs) };
+      return { fx, shows, end: t * TK, at: track(segs, work) };
+    }
+    /* how he is bent to put button j on blazer i, the press's jaws round the button's place: [his hips' shift, across and down (his px),
+       his lean (radians), his hands' shift, across and down] - the lean and the hands from REACH, the hips by what is then left to go */
+    function reach(i, j){
+      const [d, ax, ay] = REACH[i ? 1 : 0][j], w = M.W, th = d * Math.PI / 180, C = Math.cos(th), S = Math.sin(th);
+      const hx = w.h[0] - w.x[0], hy = w.y[0] - w.c[0], x = JAW[0] + ax - hx, y = JAW[1] + ay - hy;      // his hip, and from it the jaws
+      return [(BX[i] + BMID[0] + .5 - AT[i][0]) / K - w.h[0] - C * x + S * y, (BY[j] + BMID[1] + AIM[j] - AT[i][1]) / K - w.y[0] - S * x - C * y, th, ax, ay];
+    }
+    /* ... and how he is bent f ticks into his way: from upright to the first button as he comes to stand, on to the next one while the lever
+       goes up and comes down again, still while it is down, and upright again as he walks on (slow, faster, slow, each time) */
+    const UPRIGHT = [0, 0, 0, 0, 0];
+    function bend(work, f){
+      const w = work.find(w => f > w.a - IN && f < w.a + OUT); if(!w) return UPRIGHT;
+      const g = f - w.a, { dn, up } = M.W, go = (a, b)=> ease5((g - a) / (b - a)), e = [go(-IN, dn[0] - 4)].concat([0, 1, 2].map(j => go(up[j] + 2, dn[j + 1] - 3)));
+      return UPRIGHT.map((z, n)=> w.p.reduce((s, p, j)=> s + (p[n] - (j ? w.p[j - 1][n] : 0)) * e[j], 0) - w.p[3][n] * go(up[3] + 2, n > 2 ? HANDS : OUT));
     }
     /* where he is f ticks into his way, and what is drawn - fc: the tick whose drawings show (half a screen frame ahead: each comes up on
        the screen frame nearest its time). x, y: his head's place on the card (his box hangs on it); u: his upper body's drawing; legs: his
@@ -5547,8 +5571,10 @@ const T2X = (function(){
        head's place - a: from his hip down to its ankle it leans and stretches after its foot (a canvas transform), b: its shoe goes as a
        whole, never leaning. Each foot has a way of its own (T2M's rx, ry, lx, ly): it stands still on its spot, or makes one even swing to
        where it stands next, so it moves on every screen frame whichever drawing shows; and where the floor goes up or down to the next
-       blazer, each foot's goes with that foot. sx, sy: the middle of his shadow, under his hip */
-    function track(segs){
+       blazer, each foot's goes with that foot. sx, sy: the middle of his shadow, under his hip. v: his hip from his head's place, and how he
+       is bent at a blazer (bend) - his legs go with his hips, his feet stay; t: how a leg would lie were he upright (its top, under his
+       kurta, leans with the kurta: draw) */
+    function track(segs, work){
       let j = 0;
       const last = (a, f)=>{ let k = a.length - 1; while(k > 0 && a[k][1] > f) k--; return a[k][0]; };
       return (f, fc)=>{
@@ -5556,28 +5582,65 @@ const T2X = (function(){
         while(j < segs.length - 1 && fc >= segs[j + 1].t) j++;
         const s = segs[j], w = s.w, g = Math.max(0, Math.min(s.T, f - s.t)), gc = fc - s.t;
         const h = rd(w.h, g), y = rd(w.y, g), x = rd(w.x, g), c = rd(w.c, g), go = s.D ? (h - w.h[0]) / s.D : 0, rise = s.dy * go;
+        const B = bend(work, f), H = h + B[0], Y = y + B[1];
         const leg = (k, ax, ay, av)=>{
           const L = M.L[k], n = ax.length - 1, fx = rd(ax, g), up = n ? s.dy * (fx - ax[0]) / (ax[n] - ax[0]) : 0;   // up: its floor, on the way to the next one's
-          const v = rd(av, g), dx = fx - h - L[0], dy = rd(ay, g) + up - y - rise - L[1];
-          return { k, a: [1, 0, (dx - v) / L[2], 1 + dy / L[2], h + v - x, y - c], b: [h + dx - x, y + dy - c] };
+          const v = rd(av, g), dx = fx - H - L[0], dy = rd(ay, g) + up - Y - rise - L[1];
+          return { k, a: [1, 0, (dx - v) / L[2], 1 + dy / L[2], H + v - x, Y - c], b: [H + dx - x, Y + dy - c],
+                   t: [1, 0, (dx + B[0] - v) / L[2], 1 + (dy + B[1]) / L[2], h + v - x, y - c] };
         };
         return { x: s.o[0] + K * x, y: s.o[1] + K * (c + rise), u: last(w.u, gc), legs: [leg(last(w.r, gc), w.rx, w.ry, w.rv), leg(last(w.l, gc), w.lx, w.ly, w.lv)],
-                 sx: s.o[0] + K * h - 5.6, sy: s.o[1] + K * ((w === M.F ? 845 + 2 * go : 847) + rise) - 15.8 };
+                 v: [h - x, y - c].concat(B), sx: s.o[0] + K * h - 5.6, sy: s.o[1] + K * ((w === M.F ? 845 + 2 * go : 847) + rise) - 15.8 };
       };
     }
     /* his frame on his canvas: his far leg, his near leg, then his upper body over them (each drawing in one to three pieces: T2M's U and
-       L - where a piece lies on the sheet, its size, its corner from his head's place / his hip) */
+       L - where a piece lies on the sheet, its size, its corner from his head's place / his hip). At a blazer his upper body leans about
+       his hip, and his hands take the press to the button (user 2026-12-30): then it is put together from its pieces (T2M's A), back to
+       front - his far sleeve; his far forearm, turned about its cuff to where his band goes, the cuff going half as far; the press on his
+       far hand; his body; his near forearm and hand, turned about its cuff's mouth to where the lever goes; that cuff's mouth over it */
     const draw = (b, q)=>{
       const c = cv.getContext("2d");
-      const put = a =>{ for(let i = 0; i < a.length; i += 6) c.drawImage(b, a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5], a[i + 2], a[i + 3]); };
+      const [hx, hy, ox, oy, th, ax, ay] = q.v, C = Math.cos(th), S = Math.sin(th), bent = ox || oy || th;
+      if(!(ax || ay)) held = arms;
+      const P = held && (ax || ay) && M.A[q.u];
+      /* s: the sheet it is on (his own, if none is said); lo, hi: only its rows from the one to the other */
+      const put = (a, s, lo, hi)=>{ for(let i = 0; i < a.length; i += 6){ const y = lo === undefined ? a[i + 5] : Math.max(a[i + 5], lo), h = Math.min(a[i + 5] + a[i + 3], hi === undefined ? 1e4 : hi) - y;
+        if(h > 0) c.drawImage(s || b, a[i], a[i + 1] + y - a[i + 5], a[i + 2], h, a[i + 4], y, a[i + 2], h); } };
+      /* his upper body's own place: leaning about his hip, wherever that has gone */
+      const ex = AX + hx + ox - C * hx + S * hy, ey = AY + hy + oy - S * hx - C * hy;
+      const at = (x, y)=>{ c.setTransform(C, S, -S, C, ex, ey); if(x || y) c.translate(x, y); };
+      /* a leg's top as he leans: under his kurta (down to FROM, px below his hip) it leans with that, and from there down to TO it comes
+         over, a few rows at a time, into the leg's own lie (a: that; t: the leg's, were he upright) - so the seat of his trousers bends in
+         one smooth line (each lot runs on under the next: at the back they fan out) */
+      const FROM = -28, TO = 84, ROWS = 8;
+      const hip = (p, a, t)=>{
+        at(); c.transform(...t); put(p, b, -1e4, FROM + 5);
+        const go = (x, y)=>{ const w = ease5((y - FROM) / (TO - FROM)), X = x + t[2] * y + t[4], Y = t[3] * y + t[5];
+          return [(C * X - S * Y + ex) * (1 - w) + (x + a[2] * y + a[4] + AX) * w, (S * X + C * Y + ey) * (1 - w) + (a[3] * y + a[5] + AY) * w]; };
+        for(let y = FROM; y < TO; y += ROWS){
+          const o = go(0, y), e = go(0, y + ROWS), l = go(-50, y + ROWS / 2), r = go(50, y + ROWS / 2), n = [(r[0] - l[0]) / 100, (r[1] - l[1]) / 100, (e[0] - o[0]) / ROWS, (e[1] - o[1]) / ROWS];
+          c.setTransform(...n, o[0] - n[2] * y, o[1] - n[3] * y); put(p, b, y - 1, y + ROWS + 5);
+        }
+      };
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, CW, CH);
       q.legs.forEach(g =>{
         const L = M.L[g.k], a = g.a;
-        c.setTransform(a[0], a[1], a[2], a[3], AX + a[4], AY + a[5]); put(L[3]);
+        if(bent) hip(L[3], a, g.t);
+        c.setTransform(a[0], a[1], a[2], a[3], AX + a[4], AY + a[5]); put(L[3], b, bent ? TO : -1e4);
         c.setTransform(1, 0, 0, 1, AX + g.b[0], AY + g.b[1]); put(L[4]);
       });
-      c.setTransform(1, 0, 0, 1, AX, AY); put(M.U[q.u]);
+      at(); if(!P) return put(M.U[q.u]);
+      /* a limb: from its joint a to its end b, now from a2 to b2 (it slides in its cuff by the difference) */
+      const limb = (p, a, b, a2, b2)=>{ at(b2[0], b2[1]); c.rotate(Math.atan2(b2[1] - a2[1], b2[0] - a2[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])); c.translate(-b[0], -b[1]); put(p, held); };
+      const F = M.A, wx = ax + P.w[0], wy = ay + P.w[1];
+      put(P.b, held);
+      limb(F.f, F.F, F.W, [F.F[0] + wx / 2, F.F[1] + wy / 2], [F.W[0] + wx, F.W[1] + wy]); at(wx / 2, wy / 2); put(F.g, held);
+      at(ax, ay); put(P.p, held);
+      at(); put(P.u); put(P.t, held);
+      limb(P.n, P.C, P.G, P.C, [P.G[0] + ax, P.G[1] + ay]); at(); put(P.c, held);
     };
+    /* a button goes on: there as the press shuts on it, pressed home as it opens */
+    const btnOn = e =>{ e.classList.add("on"); A(e, [{ scale: "1.14" }, { scale: "1.14", offset: .2, easing: "cubic-bezier(.3,0,.3,1)" }, { scale: "1" }], 200, "linear"); };
     /* plays the plan; resolves when he has gone (or the page is left) - never rejects. His sprites, if they are not decoded within 1.5 s
        more, are left out: his picture then moves along the same way */
     function sewAll(){
@@ -5603,8 +5666,8 @@ const T2X = (function(){
             /* his sounds start sooner by the sound card's own delay, less the screen's (about a frame): each is heard as its frame is seen */
             const early = c && isFinite(c.outputLatency) ? Math.max(0, Math.min(250, c.outputLatency * 1000 - 17)) : 0;
             while(fi < P.fx.length && P.fx[fi].t <= at + 120 + early){ const e = P.fx[fi++]; if(e.t >= at - 30) sfxHit(e.id, e.t - at, e.v, e.hit, e.r, early); }
-            while(si < P.shows.length && P.shows[si].t <= clock) btns[P.shows[si++].i].forEach(e => e.classList.add("on"));
-            const q = P.at(clock / TK, (clock + gr) / TK), k = q.u + " " + q.legs.map(g => g.k + " " + g.a.concat(g.b).map(v => v.toFixed(3)));
+            while(si < P.shows.length && P.shows[si].t <= clock + gr){ const e = P.shows[si++]; btnOn(btns[e.i][e.j]); }      // (with the drawing of the lever down)
+            const q = P.at(clock / TK, (clock + gr) / TK), k = q.u + " " + q.v.map(v => v.toFixed(3)) + " " + q.legs.map(g => g.k + " " + g.a.concat(g.b).map(v => v.toFixed(3)));
             if(b && k !== drawn){ draw(b, q); drawn = k; }
             place(q);
             if(clock + gr >= P.end) return end();
@@ -5756,8 +5819,8 @@ const T2X = (function(){
 
       /* 3 - उसे हर कमीज़ में 4 बटन लगाने हैं। - as it starts the tailor walks to the first blazer, stops at it and puts its 4 buttons
          on - the lever of his press down and up four times, each on its sound - walks on to the next and puts its 4 on, and so on,
-         then walks off to the right (user 2026-12-29, the new tailor; 128-1825 .. 129-2638); a blazer's buttons are on it once he
-         has walked on from it, none while he works. */
+         then walks off to the right (user 2026-12-29, the new tailor; 128-1825 .. 129-2638); each button is on as his press shuts on it,
+         from the top one down, so all four are on before he walks on (user 2026-12-30) */
       await wait(450);
       let sewing = null;
       await line("s03", [[0.06, ()=>{ sewing = sewAll(); }]]);
@@ -5861,16 +5924,34 @@ const T2X = (function(){
 })();
 SlideModules.T2_TAILOR = T2X;
 /* [T2 tailor] the new tailor's drawings and ways (user 2026-12-29; T2X's track and draw use them). s: his sheet's size; c: his canvas's
-   (width, height) and his head's place on it; show: the tick of his way on at which a blazer's buttons come on, unseen behind him (from the
-   first blazer, from the 2nd to the 4th, as he walks off); end: the tick he is past the card's edge at. U: his upper bodies, each in one
+   (width, height) and his head's place on it; end: the tick he is past the card's edge at. U: his upper bodies, each in one
    to three pieces - x, y on the sheet, width, height, corner from his head's place. L: his legs, each drawing of one leg - its shoe's
    place and its sole, from his hip, and its ankle under it, then its pieces down to the ankle, then its shoe's (corners from his hip).
    His ways - F to the first blazer, W at a blazer, G on to the next, X off: T how long (ticks); u, r, l: [upper body / far leg / near leg,
    from this tick on]; h, y: his hip, x, c: his head's place, rx, ry, lx, ly: his far and his near foot's, rv, lv: how far that thigh
    comes in at the hem, so that it stays under the kurta - all every 2nd tick; s: the ticks his feet come down on; dn, up: the press's
-   lever down, and going up again. All in his sprite's px, from its frame's corner */
+   lever down, and going up again. All in his sprite's px, from its frame's corner.
+   A: the drawings he works at a blazer with, in pieces, so that his hands can take the press from button to button (user 2026-12-30;
+   t2_tailor3_arms.webp, cut from the same drawings - what an arm hides of him is from the drawings where the arm lies elsewhere). f, g: his
+   far forearm and its cuff, F, W: the middle of that cuff's mouth and of his band. Of each drawing - w: how far its band lies from there,
+   C, G: the middle of his near cuff's mouth, and where his hand holds the lever; u: what is still taken from his sheet; b: his far
+   sleeve, p: the press on his far hand, t: his chest, n: his near forearm and hand, c: his near cuff's mouth (all as in U) */
 const T2M = {
-  s: [3128,3686], c: [458,864,242,237], show: [41,41,40], end: 114,
+  s: [3128,3686], c: [458,864,242,237], end: 114,
+  A: { f: [186,729,83,52,19,118], g: [442,647,60,73,8,99], F: [37,144], W: [93,152],
+    6: { w: [2,-10], C: [-34,87], G: [117,37], u: [1613,314,192,248,-132,-232,2739,2398,97,158,-139,14,1283,3161,120,6,-162,170,1283,3166,210,124,-162,175], b: [201,201,35,127,13,14], p: [238,185,95,142,84,22], t: [633,1,81,163,-44,14], n: [590,334,174,101,-50,15], c: [528,473,68,83,-81,48] },
+    7: { w: [-1,-8], C: [-40,84], G: [113,40], u: [1848,314,195,248,-135,-232,2095,2398,95,158,-144,14,521,3297,115,6,-164,170,521,3302,209,121,-164,175], b: [201,200,35,128,13,14], p: [335,185,94,140,81,26], t: [716,1,86,163,-51,14], n: [766,334,177,95,-56,18], c: [665,473,69,82,-87,46] },
+    8: { w: [-1,-6], C: [-41,80], G: [112,43], u: [2046,314,193,248,-133,-234,2417,2398,95,158,-145,12,732,3297,113,8,-163,168,732,3304,209,118,-163,175], b: [201,201,35,127,15,12], p: [644,185,94,139,81,29], t: [543,1,88,165,-52,12], n: [1,473,179,88,-58,20], c: [85,563,70,81,-89,42] },
+    9: { w: [-2,-3], C: [-40,77.5], G: [112,46], u: [2242,314,192,248,-132,-233,1753,1884,98,170,-150,13,1827,3427,201,110,-163,181], b: [201,201,35,127,17,13], p: [740,185,95,138,80,33], t: [166,1,92,170,-54,13], n: [736,473,178,82,-58,23], c: [634,563,70,80,-89,40] },
+    10: { w: [-1,-2], C: [-38,75.5], G: [114,47], u: [2437,314,189,248,-129,-233,2734,1884,98,170,-148,13,905,3427,203,111,-162,181], b: [201,202,35,126,19,13], p: [1,334,95,137,81,35], t: [260,1,92,170,-52,13], n: [157,563,179,81,-56,23], c: [338,563,71,81,-87,38] },
+    11: { w: [0,0], C: [-36,76], G: [116,48], u: [2629,314,187,248,-127,-233,2080,1884,99,170,-147,13,1110,3427,203,111,-161,181], b: [201,203,35,125,21,13], p: [837,185,96,138,82,36], t: [354,1,92,170,-50,13], n: [706,563,178,80,-53,23], c: [411,563,70,81,-84,37] },
+    12: { w: [0,-1], C: [-37,76], G: [118,50], u: [1215,2,189,260,-129,-233,1768,2398,100,158,-147,25,579,3427,199,112,-163,181], b: [201,215,35,113,21,25], p: [197,334,96,132,82,41], t: [804,1,91,158,-49,25], n: [81,647,178,79,-53,24], c: [483,563,73,81,-84,37] },
+    13: { w: [-1,2], C: [-26,62], G: [124,41], u: [2603,814,188,236,-128,-233,2798,1504,113,182,-147,1,1315,3427,201,111,-163,181], b: [201,191,35,137,21,1], p: [897,1,97,150,81,26], t: [1,1,78,182,-36,1], n: [182,473,169,87,-39,5], c: [916,473,63,82,-70,24] },
+    14: { w: [0,-8], C: [-46,90], G: [110,69], u: [225,2,190,272,-130,-233,2,3161,81,134,-143,37,943,3297,101,7,-163,169,943,3303,207,118,-163,175], b: [201,227,35,101,21,37], p: [295,334,96,121,82,45], t: [431,185,106,140,-64,37], n: [1,729,183,67,-67,54], c: [1,563,82,82,-99,49] },
+    15: { w: [0,-6], C: [-45,86], G: [110,65], u: [420,2,190,272,-130,-233,325,3161,84,134,-143,37,1152,3297,104,7,-163,169,1152,3303,207,118,-163,175], b: [201,227,35,101,21,37], p: [393,334,96,121,82,47], t: [539,185,103,140,-61,37], n: [504,647,182,70,-65,46], c: [886,563,81,80,-97,46] },
+    16: { w: [-1,2], C: [-30,67], G: [122,44], u: [2793,814,188,236,-128,-233,2,1700,108,182,-147,1,1518,3427,200,111,-163,181], b: [201,191,35,137,21,1], p: [1,185,97,147,81,28], t: [81,1,83,182,-41,1], n: [353,473,173,87,-44,10], c: [598,473,65,83,-75,28] },
+    17: { w: [-1,-3], C: [-42,83], G: [111,59], u: [614,2,189,272,-129,-233,2614,2717,92,146,-147,37,175,3427,200,112,-163,181], b: [201,227,35,101,21,37], p: [491,334,97,121,81,50], t: [100,185,99,146,-57,37], n: [688,647,179,69,-61,39], c: [1,647,78,80,-93,43] },
+    18: { w: [-1,0], C: [-38,74], G: [116,48], u: [2820,314,188,248,-128,-233,2407,1884,98,170,-147,13,377,3427,200,112,-163,181], b: [201,203,35,125,21,13], p: [98,334,97,136,81,38], t: [448,1,93,170,-51,13], n: [261,647,179,79,-55,22], c: [558,563,74,81,-86,36] } },
   U: [[2178,3161,171,128,-110,-217,1320,570,318,242,-149,-91,1076,2234,205,160,-105,149],[1113,314,248,248,-130,-230,1958,2717,326,146,-124,16,506,2869,216,145,-138,160],[1363,314,248,248,-130,-230,2286,2717,326,146,-124,16,724,2869,216,145,-138,160],[1266,814,189,236,-130,-230,2,2062,320,170,-123,4,860,3161,210,132,-144,172],[1457,814,189,236,-130,-231,324,2062,316,170,-127,3,648,3161,210,133,-151,171],[1648,814,189,236,-129,-231,642,2062,316,170,-133,3,1072,3161,209,131,-158,171],[1613,314,233,248,-132,-232,2739,2398,319,158,-139,14,1283,3161,210,129,-162,170],[1848,314,196,248,-135,-232,2095,2398,320,158,-144,14,521,3297,209,126,-164,170],[2046,314,194,248,-133,-234,2417,2398,320,158,-145,12,732,3297,209,125,-163,168],[2242,314,193,248,-132,-233,1753,1884,325,170,-150,13,1827,3427,201,110,-163,181],[2437,314,190,248,-129,-233,2734,1884,324,170,-148,13,905,3427,203,111,-162,181],[2629,314,189,248,-127,-233,2080,1884,325,170,-147,13,1110,3427,203,111,-161,181],[1215,2,227,260,-129,-233,1768,2398,325,158,-147,25,579,3427,199,112,-163,181],[2603,814,188,236,-128,-233,2798,1504,325,182,-147,1,1315,3427,201,111,-163,181],[225,2,193,272,-130,-233,2,3161,321,134,-143,37,943,3297,207,124,-163,169],[420,2,192,272,-130,-233,325,3161,321,134,-143,37,1152,3297,207,124,-163,169],[2793,814,188,236,-128,-233,2,1700,325,182,-147,1,1518,3427,200,111,-163,181],[614,2,190,272,-129,-233,2614,2717,325,146,-147,37,175,3427,200,112,-163,181],[2820,314,188,248,-128,-233,2407,1884,325,170,-147,13,377,3427,200,112,-163,181],[2,814,314,236,-128,-225,2121,2234,367,158,-166,9,472,3017,197,140,-117,165],[318,814,314,236,-128,-225,2,2398,364,158,-163,9,671,3017,197,140,-117,165],[634,814,314,236,-128,-225,1379,2234,369,158,-168,9,870,3017,197,140,-117,165],[950,814,314,236,-128,-225,1750,2234,369,158,-168,9,1069,3017,197,140,-117,165],[1839,814,189,236,-130,-228,1072,2398,346,158,-134,6,2280,2869,199,143,-125,162],[2030,814,189,236,-130,-228,1420,2398,346,158,-134,6,2481,2869,195,143,-125,162],[2221,814,189,236,-130,-228,723,2398,347,158,-135,6,2074,2869,204,143,-125,162],[2098,3297,171,116,-110,-217,1754,2,328,254,-162,-103,901,2717,240,148,-151,149],[2351,3161,171,128,-110,-217,2,314,306,254,-138,-91,2782,2869,208,142,-117,161],[1495,3161,273,128,-110,-217,1640,570,316,242,-146,-91,2350,2558,234,150,-135,149],[2271,3297,171,116,-110,-217,2,2869,291,146,-126,-103,1444,2,308,256,-162,41],[1557,3297,269,116,-110,-217,2,570,335,242,-167,-103,2,2234,285,162,-180,137],[2524,3161,171,128,-110,-217,310,314,299,254,-129,-91,1366,2869,197,144,-106,161],[2444,3297,171,116,-110,-217,2407,2,316,254,-147,-103,83,2717,237,149,-137,149],[2617,3297,171,116,-110,-217,998,570,320,242,-153,-103,2144,2062,245,164,-152,137],[2790,3297,171,116,-110,-217,2725,2,313,254,-143,-103,912,2558,239,155,-139,149],[1828,3297,268,116,-110,-217,339,570,330,242,-164,-103,289,2234,261,162,-173,137],[2697,3161,171,128,-110,-217,2274,570,293,242,-123,-91,1571,2558,205,155,-111,149],[2870,3161,171,128,-110,-217,1958,570,314,242,-144,-91,2586,2558,231,150,-134,149],[2,3427,171,116,-110,-217,909,2,304,266,-134,-103,1141,2869,223,144,-120,161],[2,3297,171,128,-110,-217,611,314,298,254,-127,-91,1565,2869,196,144,-104,161],[175,3297,171,128,-110,-217,2084,2,321,254,-150,-91,1755,2717,201,147,-102,161],[192,1052,187,236,-128,-225,2490,2234,366,158,-166,9,1268,3017,195,140,-117,165],[199,3017,271,140,-112,-218,671,570,325,242,-153,-80,1143,2717,200,148,-105,160],[1891,2558,284,152,-112,-219,1009,1052,336,230,-155,-69,532,2717,200,149,-107,159],[1850,2062,292,164,-113,-220,2159,1052,344,218,-157,-58,942,2869,197,145,-109,158],[2303,1700,184,176,-126,-223,535,1290,352,206,-160,-49,1345,2717,197,148,-112,155],[2429,1290,185,200,-126,-224,2,1504,360,194,-161,-26,2536,3017,196,138,-113,166],[2240,1290,187,200,-128,-225,364,1504,356,194,-164,-27,2140,3017,196,139,-115,165],[2905,1052,187,212,-128,-225,2439,1504,357,182,-165,-15,2338,3017,196,139,-116,165],[2,1052,188,236,-128,-225,1395,1884,356,170,-165,9,1980,3161,196,128,-117,177],[381,1052,187,236,-128,-225,368,2398,353,158,-153,9,2,3017,195,142,-116,165],[1465,3017,171,140,-110,-217,1648,1052,291,230,-114,-79,1363,2558,206,155,-114,149],[348,3297,171,128,-110,-217,2569,570,287,242,-116,-91,1153,2558,208,155,-115,149],[2412,814,189,236,-127,-224,960,2062,314,170,-121,10,1770,3161,208,128,-119,178],[2,1290,185,212,-126,-223,329,1700,315,182,-121,-13,1930,3017,208,139,-119,167],[2616,1290,183,200,-125,-222,646,1700,312,182,-117,-24,322,2717,208,149,-118,156],[1560,1504,173,188,-114,-220,722,1504,320,194,-120,-34,1544,2717,209,147,-114,158],[2489,1700,172,176,-112,-219,889,1290,320,206,-121,-45,295,2869,209,146,-110,159],[2391,2062,172,164,-112,-218,1211,1290,316,206,-121,-56,2,2558,214,157,-113,148],[2177,2558,171,152,-110,-217,2505,1052,309,218,-120,-67,218,2558,211,156,-111,149],[1638,3017,171,140,-110,-217,1347,1052,299,230,-117,-79,431,2558,209,156,-111,149]],
   L: [[51.5,308,246,[1959,1290,92,206,-3,-97,2992,2869,81,141,-6,107],[137,3620,126,64,-7,246]],[-70,318,256,[409,1884,92,176,-87,-110,1469,1504,89,194,-101,64],[1554,3620,71,64,-104,256]],[66.5,294,232,[2974,2062,88,164,-2,-94,1683,2062,79,166,0,68],[1847,3545,133,64,1,232]],[53.5,299,237,[1021,314,90,254,-1,-100,2836,3427,87,87,-11,152],[1982,3545,133,64,-13,237]],[42.5,291,229,[916,1052,91,236,-1,-99,2620,3427,99,96,-21,135],[2117,3545,133,64,-24,229]],[-18.3,308,246,[2721,3427,113,92,-74,-110,806,2,101,268,-54,-20],[196,3545,90,72,-52,246]],[-93.5,265.4,203,[1735,1504,99,188,-24,-116,2734,3017,165,135,-91,70],[1581,3545,61,65,-88,203]],[-119.4,278.4,216,[1836,1504,99,188,-84,-103,2901,3017,165,135,-151,83],[1644,3545,61,65,-148,216]],[-46.5,289.1,227,[690,1052,111,236,-12,-117,2963,3297,123,112,-52,117],[3055,570,64,66,-45,227]],[-80.5,302.1,240,[803,1052,111,236,-72,-104,780,3427,123,112,-112,130],[3060,1884,64,66,-105,240]],[54.5,297,235,[1811,3017,117,140,-11,-120,2069,1052,88,219,21,18],[3014,3427,96,73,26,235]],[10.4,310,248,[2941,2717,118,146,-71,-108,2816,1052,87,214,-38,36],[2,3545,96,73,-34,248]],[60.2,307,245,[2801,1290,116,200,-68,-107,808,2558,102,156,-27,91],[288,3545,113,71,2,245]],[82.9,310,248,[189,1290,118,212,-68,-104,1763,2869,154,144,-24,106],[789,3545,119,65,17,248]],[50.8,308,246,[1044,1504,118,194,-73,-104,1283,2234,94,160,-31,88],[387,3620,112,64,-10,246]],[35.5,308,246,[116,2,107,296,3,-118,100,3545,94,72,-14,176],[265,3620,120,64,-17,246]],[13.5,302.9,241,[3022,1290,99,200,-46,-120,1764,2062,84,165,-53,78],[1908,3620,133,63,-53,241]],[-60.7,315.9,254,[1370,1504,97,194,-105,-108,790,1884,85,172,-113,84],[1039,3620,102,64,-111,254]],[122.5,303.1,241,[428,1290,105,212,3,-110,2678,2869,102,143,34,100],[1707,3545,138,64,52,241]],[-78,305,243,[1164,1504,101,194,-107,-120,588,1884,99,173,-127,72],[1455,3620,97,64,-126,243]],[-93,305,243,[1267,1504,101,194,-107,-120,689,1884,99,173,-127,72],[1627,3620,71,64,-127,243]],[-1.5,291,229,[1170,1700,101,182,-47,-120,1198,1884,99,171,-67,60],[2252,3545,133,64,-68,229]],[-89.5,272.3,210,[2965,2234,101,158,-45,-120,2663,1700,147,176,-110,36],[1317,3545,89,65,-110,210]],[-126.4,285.3,223,[2777,2062,98,164,-102,-117,1730,1700,148,180,-170,45],[1408,3545,89,65,-170,223]],[94.5,296.2,234,[215,1884,97,176,4,-107,1597,2062,84,169,25,67],[2387,3545,133,64,28,234]],[-128.8,282.3,220,[1468,1700,92,182,-85,-107,734,2717,165,149,-162,73],[3064,2062,62,65,-157,220]],[-40.5,294,232,[3010,314,110,242,-10,-116,2030,3427,110,110,-44,124],[2583,3620,66,63,-39,232]],[-67.1,307,245,[2858,570,110,242,-70,-103,2142,3427,110,110,-104,137],[2651,3620,66,63,-99,245]],[-28.6,308,246,[2719,3620,106,50,-73,-110,2,2,112,310,-65,-62],[2925,3427,87,74,-65,246]],[70.6,312.9,251,[1529,1290,117,206,-69,-106,1778,2558,111,155,-25,98],[910,3545,116,65,8,251]],[81.4,311,249,[309,1290,117,212,-68,-103,1919,2869,153,144,-24,107],[667,3545,120,65,15,249]],[72.5,303.9,242,[1393,2062,100,170,-25,-111,2038,1504,85,187,-5,57],[2043,3620,133,63,6,242]],[3.5,316.9,255,[1495,2062,100,170,-85,-98,2125,1504,85,187,-65,70],[613,3620,106,64,-51,255]],[50.5,306.8,245,[1361,3297,96,122,-32,-112,3040,2,83,239,-24,8],[2178,3620,133,63,-16,245]],[-18.8,319.8,258,[1459,3297,96,122,-92,-99,2970,570,83,239,-84,21],[721,3620,105,64,-73,258]],[4.5,302.1,240,[911,314,108,254,0,-118,2254,3427,112,108,-32,134],[1143,3620,102,64,-30,240]],[21.5,305.9,244,[3030,1700,94,176,-40,-109,1562,1700,84,181,-47,65],[2313,3620,133,63,-45,244]],[-49.4,318.9,257,[1373,1700,93,182,-101,-95,503,1884,83,174,-107,85],[934,3620,103,64,-101,257]],[96.5,299.1,237,[960,1700,103,182,5,-113,877,1884,82,172,30,67],[403,3545,131,65,34,237]],[-87.6,310,248,[1648,1290,102,206,-108,-115,704,2234,92,161,-121,89],[1772,3620,69,64,-121,248]],[4.5,297,235,[1937,1504,99,188,-46,-120,1299,1884,94,171,-61,66],[2522,3545,133,64,-62,235]],[98.5,299.1,237,[1065,1700,103,182,5,-113,961,1884,81,172,30,67],[2657,3545,133,64,32,237]],[-71.6,310,248,[1752,1290,102,206,-108,-115,798,2234,92,161,-121,89],[1247,3620,102,64,-122,248]],[-97.5,273.3,211,[2675,2062,100,164,-42,-120,1044,1884,152,171,-111,42],[3043,3161,80,65,-109,211]],[-130.8,286.3,224,[2,1884,106,176,-108,-109,552,2234,150,161,-171,65],[1499,3545,80,65,-169,224]],[86.5,299.1,237,[2877,2062,95,164,2,-104,1648,1700,80,181,19,58],[2792,3545,133,64,20,237]],[-62.5,283.2,221,[2983,814,118,236,-24,-116,2368,3427,124,105,-63,118],[3062,3545,63,64,-58,221]],[-89.3,296.2,234,[570,1052,118,236,-84,-103,2494,3427,124,105,-123,131],[1843,3620,63,64,-118,234]],[38.5,311,249,[1276,2062,115,170,-77,-103,2212,1504,93,186,-41,65],[501,3620,110,64,-20,249]],[31.5,306.8,245,[2053,1290,92,206,-37,-107,2985,2558,79,150,-39,97],[2448,3620,133,63,-35,245]],[-39.5,319.8,258,[2147,1290,91,206,-96,-94,2,2717,79,150,-99,110],[828,3620,104,64,-92,258]],[89.5,301.1,239,[110,1884,103,176,5,-112,2222,1700,79,179,30,62],[536,3545,129,65,28,239]],[5.5,298.9,237,[2919,1290,101,200,-48,-120,892,2234,90,161,-60,78],[2927,3545,133,64,-61,237]],[-69.1,311.9,250,[1856,1290,101,206,-108,-113,984,2234,90,161,-120,91],[1351,3620,102,64,-120,250]],[-93.3,293.2,231,[2812,1700,107,176,-111,-120,1994,1700,112,179,-139,54],[1028,3545,95,65,-140,231]],[-103.3,293.2,231,[2921,1700,107,176,-111,-120,2108,1700,112,179,-139,54],[1700,3620,70,64,-139,231]],[-14.5,276.2,214,[2858,2234,105,158,-50,-120,1880,1700,112,180,-78,36],[2,3620,133,64,-81,214]],[-73.5,273.3,211,[1941,1052,126,224,-71,-120,1720,3427,105,111,-96,102],[1125,3545,94,65,-99,211]],[-111.5,286.3,224,[2565,2062,108,164,-113,-120,2307,1504,130,184,-156,42],[1221,3545,94,65,-159,224]],[-104.5,271.3,209,[1273,1700,98,182,-32,-119,2819,2558,164,150,-107,61],[3060,2398,64,65,-101,209]],[-132.3,284.3,222,[314,1884,93,176,-87,-106,642,2558,164,156,-167,68],[3061,2717,64,65,-161,222]]],
   F: { T: 66, u: [[0,0],[40,2],[42,4],[43,6],[44,7],[45,9],[46,10],[47,12],[48,13],[49,14],[41,16],[19,17],[20,19],[25,21],[23,24],[24,26],[2,28],[1,30],[3,34],[4,38],[5,42],[6,45],[7,47],[8,50],[9,54],[10,58],[11,63]], r: [[0,0],[15,4],[10,11],[51,16],[38,21],[18,25],[24,30],[45,37],[2,47]], l: [[1,0],[39,8],[20,18],[55,22],[58,26],[23,31],[60,34],[25,37],[44,40],[23,43],[58,47],[54,50],[19,55],[42,59]], h: [166.5,166.5,166.8,167.4,168.6,170.5,173.1,176.4,180.3,184.7,189.3,194.1,198.7,203.2,207.6,211.9,216.2,220.3,224.4,228.5,232.4,236.2,239.6,242.8,245.5,247.9,249.8,251.3,252.3,253.1,253.5,253.8,253.9,253.9], y: [527,527.2,527.5,527.8,528.2,528.6,529.1,529.7,530.2,530.9,531.5,532.2,533.1,534.1,535,535.8,536.5,537.1,537.7,538.2,538.6,538.9,539.1,539.2,539.4,539.5,539.6,539.7,539.8,539.9,539.9,540,540,540], x: [170,170.1,170.3,171,172.2,174.1,176.7,180.2,184.5,189.6,195.4,201.6,208.2,215.1,222.3,229.7,237.3,245,252.9,260.8,268.6,276.1,283.2,289.7,295.6,300.7,304.9,308.4,311,312.9,314.1,314.7,315,315], c: [224.3,224.7,225.5,226.5,227.4,228.3,229.4,230.4,231.2,231.9,232.8,233.9,235,236.1,237,237.9,238.6,239.2,239.8,240.4,241,241.4,241.9,242.6,244,246,248,249.6,250.7,251.6,252.3,252.9,253.3,253.6], rx: [218,218,218,218.1,219.7,224,231.5,242,254.6,268,281.5,294.3,305.5,313.8,318.9,321,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4,321.4], ry: [835,835,835,832.6,830.7,829.9,829.3,828.5,827.7,826.8,825.6,824.4,824.8,826.8,829.1,831.3,834,834,834,834,834,834,834,834,834,834,834,834,834,834,834,834,834,834], rv: [-6.4,-16.5,-27.5,-35.6,-41.2,-45.2,-47.9,-49.4,-48.5,-44.9,-40.4,-36.8,-34.1,-31.6,-28.2,-23.5,-18.7,-15.5,-13.9,-12.6,-11.8,-11.5,-11.5,-10.5,-8.4,-5.9,-3.9,-2.4,-1.2,-0.4,-0.1,0,0,0], lx: [96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.5,96.9,99.2,104.5,112.9,123.5,134.9,146.4,156.9,165.3,170.7,173,173.4,173.4,173.4,173.4], ly: [845,845,845,845,845,845,845,845,845,845,845,845,845,845,845,845,845,845,845,834.9,838.3,845.3,845.5,845.8,846,846.2,846.5,845,842.2,842.8,847,847,847,847], lv: [0,0.3,1.2,2.9,4.3,3.7,2.2,0.9,0.2,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1,0.6,1.7,3.4,4.8,5.8,6.8,8.1,9,9.5,9.3,9.1], s: [32,60] },
@@ -6351,11 +6432,13 @@ SlideModules.T3A_TRAYS = T3X;
       "डिब्बों की संख्या गिनिए।" (audio_ G2 4); 2nd: "हर डिब्बे में 5-5 चूड़ियाँ हैं। ध्यान से देखिए, ..." (audio_ G2 5) - the first box's
       five bangles one by one, then the three boxes one by one on "कितने बराबर समूह"; 3rd: "यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3
       बार जोड़ेंगे।" (audio_ G2 6) - the three boxes one by one, a 5 under each as it lights (no + signs - user 2026-12-20); on "5 को 3
-      बार जोड़ेंगे" 5 and 4 switch off and the reference's hand taps on 3 (the bird's hint clip, kept). The right tap: it goes green,
-      the bird's celebrate clip, the reference's correct sound, confetti and its sound; before a 3rd wrong tap "शाबाश! यहाँ 5 के 3 बराबर
-      समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे।" (audio_ G2 3) - the three boxes one by one with their 5s (no + signs), the 5s together on
-      "5 को", the chosen 3 flying into the blank on "3 बार", and "3 बार 5 = 15" lit; after a 3rd wrong tap the 3 flies in at once (no
-      line, as the reference) - and the lesson moves on by itself (no आगे, as page 3);
+      बार जोड़ेंगे" 5 and 4 switch off and the reference's hand taps on 3 (the bird's hint clip, kept). The right tap: it goes green
+      and, at once, the chosen 3 flies into the blank, "3 बार 5 = 15" lighting up as it lands (user 2026-12-30: "as soon as the correct
+      answer is selected by the user, the correct digit should get placed in the blank space"; it went in on the line's "3 बार" before),
+      with the bird's celebrate clip, the reference's correct sound, confetti and its sound. The explanation comes after it, the 3 in its
+      blank: before a 3rd wrong tap "शाबाश! यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे।" (audio_ G2 3) - the three boxes one
+      by one with their 5s (no + signs), the 5s together on "5 को", and "3 बार 5 = 15" lit again on "3 बार"; after a 3rd wrong tap no line
+      (as the reference) - and the lesson moves on by itself (no आगे, as page 3);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the question's instruction (vo_t3b_s02_ask)
       is said again and all the options pulse with it, from its first word to its end - page 3's pulse, in a rose glow that suits
       their plum edges on the pink floor (user 2026-12-20: in place of the hand on the blank); 12 s more of stillness, the line again.
@@ -6568,8 +6651,8 @@ const T3Y = (function(){
       let gone = false; const stop = ()=>{ if(gone) return; gone = true; blank.removeEventListener("animationiteration", stop); if(!pulsing) blank.classList.remove("pulse"); };
       blank.addEventListener("animationiteration", stop); setTimeout(stop, 1300);
     };
-    /* the chosen number flies from its option into the blank (the deck: "move the selected number 3 into the blank"); once it is in,
-       "3 बार 5 = 15" lights up (held - the page's answer) */
+    /* the chosen number flies from its option into the blank, from the moment it is tapped (the deck: "move the selected number 3 into
+       the blank"; user 2026-12-30: at once, the explanation after it); once it is in, "3 बार 5 = 15" lights up */
     /* (from the option's number - its line's middle - to the blank's middle, where the label bar's line sits too: the 3
        lands on the line of "बार 5 = 15", 66px to its 60px) */
     let flown = false;
@@ -6579,7 +6662,7 @@ const T3Y = (function(){
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
       blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3y-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
-      el(f, "div", "t3y-flyi").textContent = rightOpt._txt.textContent;
+      const g = el(f, "div", "t3y-flyi"); ["g", "a", "b"].forEach(k =>{ el(g, "i", k).textContent = rightOpt._txt.textContent; });   // its glow, and it in the option's and in the label's weight (CSS)
       restart(f, "go");
       later(FLY_MS, ()=>{
         fill.textContent = rightOpt._txt.textContent; blank.classList.add("filled"); f.remove();
@@ -6682,11 +6765,11 @@ const T3Y = (function(){
                       [4.26, ()=>{ opts.forEach(o =>{ if(!o._right) o.classList.add("off"); }); }],
                       [4.41, ()=>{ if(!solved) handAt("right"); }]];
     // audio_ G2 3: "शाबाश! यहाँ 5 के 3 बराबर समूह हैं। इसलिए हम 5 को 3 बार जोड़ेंगे।" - तीन 2.80, बराबर 3.10, समूह 3.55 (हैं 3.96 to 4.15):
-    // each box with its 5 (no + signs); पाँच 5.29: the three 5s; तीन 5.85: the 3 flies into the blank (in on "जोड़ेंगे", 6.37 -
-    // then "3 बार 5 = 15" lights up)
-    const CUE_PRAISE = [[2.80, ()=>{ boxLit(0); showIn([fives[0]]); }], [3.10, ()=>{ boxLit(1); showIn([fives[1]]); }], [3.55, ()=>{ boxLit(2); showIn([fives[2]]); }],
+    // each box with its 5 (no + signs; the label bar, lit since the 3 went in, lets go as the first one lights); पाँच 5.29: the three 5s;
+    // तीन 5.85: "3 बार 5 = 15" lights up again (held - the page's answer)
+    const CUE_PRAISE = [[2.80, ()=>{ lit(lab, false); boxLit(0); showIn([fives[0]]); }], [3.10, ()=>{ boxLit(1); showIn([fives[1]]); }], [3.55, ()=>{ boxLit(2); showIn([fives[2]]); }],
                         [4.45, ()=> allBoxes(false)],
-                        [5.29, ()=> fiveLit()], [5.85, ()=>{ fiveLit(false); flyIn(); }]];
+                        [5.29, ()=> fiveLit()], [5.85, ()=>{ fiveLit(false); lit(lab); }]];
     /* the title's line - audio_ G2 2, the line that asks its question - with its highlights */
     const sayTitle = ()=>{ letGo(); return line("ask", CUE_ASK.concat(CUE_LABEL)).then(done =>{
       if(done) later(300, ()=>{ if(!solved){ letGo(); if(optsShown) blankPulse(false); } }); return done; }); };
@@ -6815,17 +6898,19 @@ const T3Y = (function(){
       handOff();
       const praise = wrongs < 3, first = state.attempts === 0;
       o.classList.add("tap");
+      flyIn();          // into the blank at once (user 2026-12-30) - it is there before the praise line begins
       setBird("celebrate");
       playSfxFile("sfx_correct_feedback", 1);
-      try{ FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] }); }catch(e){}
+      /* the confetti two frames later: its hundred pieces take a slow device a moment, and the number is off before it */
+      later(34, ()=>{ try{ FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] }); }catch(e){} });
       later(250, ()=> playSfxFile("sfx_confetti_std", 1));
       try{ XAPI.send("question_answered", { slide_id: slide.id, type: slide.type, phase: slide.phase }, { is_correct: true, attempt: state.attempts + 1, score: first ? 1 : 0 }); }catch(e){}
       recordResult(slide, first);
       GameBus.emit(d.signal_name || "story_question_first_try", { slide_id: slide.id, phase: slide.phase, value: true, first_try: first,
         attempts: state.attempts + 1, scaffold_level: state.scaffoldLevel, latency_ms: Date.now() - state.slideStart });
       const finish = ()=> later(DONE_MS, ()=> completeSlide(praise));
-      if(praise) later(PRAISE_MS, ()=> line("praise", CUE_PRAISE).then(()=>{ if(!alive()) return; flyIn(); later(300, letGo); later(500, finish); }));
-      else{ showIn(fives); later(450, flyIn); later(450 + FLY_MS + 1100, finish); }
+      if(praise) later(PRAISE_MS, ()=> line("praise", CUE_PRAISE).then(()=>{ if(!alive()) return; later(300, letGo); later(500, finish); }));
+      else{ showIn(fives); later(450 + FLY_MS + 1100, finish); }
     };
     fr.addEventListener("click", e =>{
       if(!qOpen || qLock || solved || !alive()) return;
@@ -6877,10 +6962,12 @@ SlideModules.T3B_BANGLES = T3Y;
       all five plates on "समूह", then the first plate on "एक समूह" and its two samosas one by one; 3rd: "यहाँ 2 के 5 बराबर समूह हैं।
       इसलिए हम 2 को 5 बार जोड़ेंगे।" (audio_G3 6) - the five plates one by one, a 2 on each as it lights (no + signs -
       user 2026-12-20); on "2 को 5 बार जोड़ेंगे" 5 and 3 switch off and the reference's hand taps on 2 (the bird's hint clip, kept). The right
-      tap: it goes green, the bird's celebrate clip, the reference's correct sound, confetti and its sound; before a 3rd wrong tap
-      "शाबाश! यहाँ 2 के 5 बराबर समूह हैं। इसलिए हम 2 को 5 बार जोड़ेंगे।" (audio_G3 3) - the five plates one by one with their 2s (no +
-      signs), the 2s together on "2 को", the chosen 2 flying into the blank, and "5 बार 2 = 10" lit; after a 3rd wrong tap the 2 flies
-      in at once (no line, as the reference) - and the lesson moves on by itself (no आगे, as page 3);
+      tap: it goes green and, at once, the chosen 2 flies into the blank, "5 बार 2 = 10" lighting up as it lands (user 2026-12-30: "as soon
+      as the correct answer is selected by the user, the correct digit should get placed in the blank space"; it went in after the line's
+      "2 को" before), with the bird's celebrate clip, the reference's correct sound, confetti and its sound. The explanation comes after it,
+      the 2 in its blank: before a 3rd wrong tap "शाबाश! यहाँ 2 के 5 बराबर समूह हैं। इसलिए हम 2 को 5 बार जोड़ेंगे।" (audio_G3 3) - the
+      five plates one by one with their 2s (no + signs), the 2s together on "2 को", and "5 बार 2 = 10" lit again; after a 3rd wrong tap no
+      line (as the reference) - and the lesson moves on by itself (no आगे, as page 3);
    5. 12 s of complete stillness while the page waits (no tap anywhere, no line sounding): the instruction (audio_G3 2) is said again
       and all the options pulse with it, from its first word to its end - page 3's pulse, in a lime glow that suits their olive edges
       on the peach floor (user 2026-12-20: in place of the hand on the blank); 12 s more of stillness, the line again. After the 3rd
@@ -7172,8 +7259,8 @@ void main(){
       let gone = false; const stop = ()=>{ if(gone) return; gone = true; blank.removeEventListener("animationiteration", stop); if(!pulsing) blank.classList.remove("pulse"); };
       blank.addEventListener("animationiteration", stop); setTimeout(stop, 1300);
     };
-    /* the chosen number flies from its option into the blank (the deck: "move the selected number 2 into the blank"); once it is in,
-       "5 बार 2 = 10" lights up (held - the page's answer) */
+    /* the chosen number flies from its option into the blank, from the moment it is tapped (the deck: "move the selected number 2 into
+       the blank"; user 2026-12-30: at once, the explanation after it); once it is in, "5 बार 2 = 10" lights up */
     /* (from the option's number - its line's middle - to the blank's middle, where the label bar's line sits too: the 2
        lands on the line of "5 बार" and "= 10", 66px to its 60px) */
     let flown = false;
@@ -7183,7 +7270,7 @@ void main(){
       const bx = BLANK.x + BLANK.w / 2, by = BLANK.y + BLANK.h / 2;
       blankPulse(false); blank.classList.remove("pulse"); labelIn();
       const f = el(fr, "div", "t3z-fly", "left:" + ax + "px;top:" + ay + "px;--dx:" + (bx - ax) + "px;--dy:" + (by - ay) + "px");
-      el(f, "div", "t3z-flyi").textContent = rightOpt._txt.textContent;
+      const g = el(f, "div", "t3z-flyi"); ["g", "a", "b"].forEach(k =>{ el(g, "i", k).textContent = rightOpt._txt.textContent; });   // its glow, and it in the option's and in the label's weight (CSS)
       restart(f, "go");
       later(FLY_MS, ()=>{
         fill.textContent = rightOpt._txt.textContent; blank.classList.add("filled"); f.remove();
@@ -7269,11 +7356,11 @@ void main(){
                       [4.80, ()=>{ opts.forEach(o =>{ if(!o._right) o.classList.add("off"); }); }],
                       [4.95, ()=>{ if(!solved) handAt("right"); }]];
     // audio_G3 3: "शाबाश! यहाँ 2 के 5 बराबर समूह हैं। इसलिए हम 2 को 5 बार जोड़ेंगे।" - पाँच 2.93, बराबर 3.22, समूह 3.62 (हैं to 4.17): each
-    // plate with its 2 (0.2 s apart - no + signs); दो 5.54: the five 2s; को 5.82: the 2 flies into the blank (in on "बार", 6.46 -
-    // then "5 बार 2 = 10" lights up)
-    const CUE_PRAISE = [[2.93, ()=> twoAt(0)], [3.13, ()=> twoAt(1)], [3.33, ()=> twoAt(2)], [3.53, ()=> twoAt(3)], [3.73, ()=> twoAt(4)],
+    // plate with its 2 (0.2 s apart - no + signs; the label bar, lit since the 2 went in, lets go as the first one lights); दो 5.54: the
+    // five 2s; को 5.82: "5 बार 2 = 10" lights up again (held - the page's answer)
+    const CUE_PRAISE = [[2.93, ()=>{ lit(lab, false); twoAt(0); }], [3.13, ()=> twoAt(1)], [3.33, ()=> twoAt(2)], [3.53, ()=> twoAt(3)], [3.73, ()=> twoAt(4)],
                         [4.45, ()=> allPlates(false)],
-                        [5.54, ()=> twoLit()], [5.82, ()=>{ twoLit(false); flyIn(); }]];
+                        [5.54, ()=> twoLit()], [5.82, ()=>{ twoLit(false); lit(lab); }]];
     /* the title's line - audio_G3 2, the line that asks its question - with its highlights */
     const sayTitle = ()=>{ letGo(); return line("ask", CUE_ASK.concat(CUE_LABEL)).then(done =>{
       if(done) later(300, ()=>{ if(!solved){ letGo(); if(optsShown) blankPulse(false); } }); return done; }); };
@@ -7387,17 +7474,19 @@ void main(){
       handOff();
       const praise = wrongs < 3, first = state.attempts === 0;
       o.classList.add("tap");
+      flyIn();          // into the blank at once (user 2026-12-30) - it is there before the praise line begins
       setBird("celebrate");
       playSfxFile("sfx_correct_feedback", 1);
-      try{ FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] }); }catch(e){}
+      /* the confetti two frames later: its hundred pieces take a slow device a moment, and the number is off before it */
+      later(34, ()=>{ try{ FLNMotion.confetti.burst({ host: "#fxLayer", phase: slide.phase, phases: [], count: 100, fall: [1.6, 2.6] }); }catch(e){} });
       later(250, ()=> playSfxFile("sfx_confetti_std", 1));
       try{ XAPI.send("question_answered", { slide_id: slide.id, type: slide.type, phase: slide.phase }, { is_correct: true, attempt: state.attempts + 1, score: first ? 1 : 0 }); }catch(e){}
       recordResult(slide, first);
       GameBus.emit(d.signal_name || "story_question_first_try", { slide_id: slide.id, phase: slide.phase, value: true, first_try: first,
         attempts: state.attempts + 1, scaffold_level: state.scaffoldLevel, latency_ms: Date.now() - state.slideStart });
       const finish = ()=> later(DONE_MS, ()=> completeSlide(praise));
-      if(praise) later(PRAISE_MS, ()=> line("praise", CUE_PRAISE).then(()=>{ if(!alive()) return; flyIn(); later(300, letGo); later(500, finish); }));
-      else{ showIn(twos); later(450, flyIn); later(450 + FLY_MS + 1100, finish); }
+      if(praise) later(PRAISE_MS, ()=> line("praise", CUE_PRAISE).then(()=>{ if(!alive()) return; later(300, letGo); later(500, finish); }));
+      else{ showIn(twos); later(450 + FLY_MS + 1100, finish); }
     };
     fr.addEventListener("click", e =>{
       if(!qOpen || qLock || solved || !alive()) return;
@@ -7423,7 +7512,8 @@ SlideModules.T3C_SAMOSAS = T3Z;
 /* ---------- [T4 eggs] page 6 (T4): "कुल अंडों की संख्या पता करने के लिए सही गुणा चुनिए।" - the question as the Figma frame (user
    2026-12-29: FLN-by-MJ-G3 833-5145, read through the Figma connector - its own layers, pictures and numbers; until then 172-3978). No
    card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is, in Figma px (.t4e, no scaling): the kitchen
-   (t4_kitchen.webp, Figma's "image 608" - the stage's backdrop, so the bands round the stage carry it on), the title bar (page 3's: the
+   (t4_kitchen2.webp, Figma's "image 608" - the stage's backdrop, so the bands round the stage carry it on; user 2026-12-30: "replace this
+   bg" - the same kitchen, its tiles a deeper peach, its doors a brighter blue), the title bar (page 3's: the
    reference's bird in the circle and its speaker, on Figma's band), and on the counter two trays of eight eggs ("image 611" / "image 610"
    - one picture) in Figma's shadow. The picture is taken apart so that its eggs can move: the tray's back, the back four, the ridge before
    them, the front four, the front wall; laid together they are the picture again, and what an egg hides or is hidden by is painted in.
@@ -13425,6 +13515,7 @@ const ASSET_SIZES = {
   "assets/t2/t2_shop.webp": 30254,
   "assets/t2/t2_stand.webp": 41608,
   "assets/t2/t2_tailor2_stand.webp": 75472,
+  "assets/t2/t2_tailor3_arms.webp": 164926,
   "assets/t2/t2_tailor3_sheet.webp": 2091706,
   "assets/t3a/ref_sw_head_celebrate_anim.webp": 390546,
   "assets/t3a/ref_sw_head_hint_anim.webp": 435706,
@@ -13503,7 +13594,7 @@ const ASSET_SIZES = {
   "assets/t4/t4_glow_eggs_back.webp": 14000,
   "assets/t4/t4_glow_eggs_front.webp": 14716,
   "assets/t4/t4_glow_tray.webp": 19112,
-  "assets/t4/t4_kitchen.webp": 47408,
+  "assets/t4/t4_kitchen2.webp": 46048,
   "assets/t4/t4_tray_back.webp": 12544,
   "assets/t4/t4_tray_front.webp": 47530,
   "assets/t4/t4_tray_mid.webp": 28302,
