@@ -132,6 +132,8 @@
 
 **Revision 2026-12-30 (quick to load):** the lesson downloads 31 MB instead of 70, page by page from the open one, and each page is made ready while the one before it is on. The voices come as small mp3 copies, the sounds needed only from disk are in `sounds-offline.js`, and the title page's stars are drawn only while they are on the screen. Nothing looks, sounds or is timed differently. Details: `CHANGES.md` row 105. The previous files are in `_backup_2026-12-30_before_fast_load/`.
 
+**Revision 2026-12-30 (page 1, Pari's pace):** Pari walks and drops the seeds about 15% slower than the day before: 0.9 s from pot to pot, every step 0.3 s, a seed every 0.37 s. Her heels, the packet's rustle and the seeds' drops stay on their pictures, and her first three seeds on "3", "बीज" and "बोए". Details: `CHANGES.md` row 106. The previous files are in `_backup_2026-12-30_before_t1_pace/`.
+
 ## Notation
 4 groups of 3 = 3 + 3 + 3 + 3 = 4 × 3 (“4 गुणा 3”): number of groups first, then the size of each group (NCERT Maths Mela Grade 3 ch. 7; the deck's group-first convention).
 

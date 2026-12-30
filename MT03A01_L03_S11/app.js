@@ -4410,7 +4410,7 @@ Object.assign(SlideModules, L3.modules);
    Review 2026-12-15 (user): 120-10's layout; on line 2 Pari herself walks to each pot and drops its 3 seeds in, one by one,
    then walks off to the right (the sprite the user gave, Animations/) - in place of the packet pouring them.
    Review 2026-12-29 (user): Pari walks and sows about 1.4 times faster, moving on every one of the screen's frames, her feet planted, each
-   heel and each seed on its sound (plan, sow). Once she has gone no 3s come up over the pots: the courtyard fades into the grid while the
+   heel and each seed on its sound (plan, sow) - since 2026-12-30 "a very little slower than this": about 1.2 times faster than at first. Once she has gone no 3s come up over the pots: the courtyard fades into the grid while the
    pots glide to their places in 764-2533, turning on the way till they are seen from above (turn), and the rest of the page happens there.
    Pots, digits and boxes glide on to their places in 764-2295 (line 5), 773-3173 (line 10) and 773-3425 (line 11) as each line needs the room;
    on line 6 each pot's 3 comes up out of it and down into the sum (out3). आगे comes only when all of it is over. CSS [T1 pots]. ---------- */
@@ -4481,12 +4481,13 @@ const T1X = (function(){
      from that corner: standing (120-10), at the pots (120-400 / 787 / 983) */
   const K = 268 / 452, FW = 452, FH = 786;
   const S0 = [128, 95], AT_POT = [[206.5, 93.5], [406.5, 123.5], [576.5, 123.5], [766.5, 123.5]], SH0 = [36, 429], SH1 = [32.5, 439.5];
-  /* her walks (user 2026-12-29: "faster than this right now ... completely synced and smooth"): [frame, how many of the screen's frames
-     (60 a second) it shows, the footstep on it (its volume)] - 12 to 15 pictures a second in place of 10, and her steps come evenly: to pot 1
-     in 0.5 s, from pot to pot in 0.77 s (it was 1 s), a step every 15 or 16 of the screen's frames. Then 15, her feet together. Walking
-     off: a step every 16 (0.27 s), PACE sprite px a frame of hers - how far the foot she stands on goes back in it, on average */
-  const WALK1 = [[1, 4], [2, 5], [3, 6], [12, 5, .42], [13, 5], [14, 5]];
-  const WALK = [[14, 5, .3], [6, 5], [7, 5], [8, 4, .42], [9, 4], [10, 4], [11, 4], [12, 5, .42], [13, 5], [14, 5]];
+  /* her walks (user 2026-12-29: "faster than this right now ... completely synced and smooth"; 2026-12-30: "a very little slower than this"):
+     [frame, how many of the screen's frames (60 a second) it shows, the footstep on it (its volume)]. Every step she takes, from first to last, is
+     18 of the screen's frames (0.3 s; it was 15 or 16): to pot 1 in 0.6 s, from pot to pot in 0.9 s (first 1 s, then 0.77 s). Then 15, her
+     feet together. Walking off (CYCLE: 5 and 4 of the screen's frames by turns): PACE sprite px a frame of hers - how far the foot she
+     stands on goes back in it, on average */
+  const WALK1 = [[1, 5], [2, 6], [3, 7], [12, 6, .42], [13, 6], [14, 6]];
+  const WALK = [[14, 6, .3], [6, 6], [7, 6], [8, 5, .42], [9, 4], [10, 5], [11, 4], [12, 6, .42], [13, 6], [14, 6]];
   const CYCLE = [8, 9, 10, 11, 4, 5, 6, 7], PACE = 38, SF = 1000 / 60;   // SF: one of the screen's frames, ms
   /* how she is drawn as she goes (user 2026-12-29; page 2's way, 2026-12-15): her body moves on every one of the screen's frames, along one smooth
      curve from pot to pot; the foot she stands on stays where it came down, her legs leaning over it (24 px at most at her soles, of
@@ -4514,11 +4515,11 @@ const T1X = (function(){
      walks) at .7; her lighter ones (.3 and .28) and her steps fading as she walks off stay in the same proportion */
   const HEEL = ["sfx_t1_heel1", "sfx_t1_heel2", "sfx_t1_heel3", "sfx_t1_heel4"], HEEL_V = .7 / .42, HEEL_HIT = 5;
   /* at a pot: her hand into the packet (15-17), the seeds taken, her arm out over the pot (18-22), then letting them go (23-34) - one on
-     each of 23, 27 and 31, from between her fingers (TIP, sprite px) - and her hand back to the packet (21-18). user 2026-12-29, faster:
-     HAND of the screen's frames a frame (67 ms, it was 100), the four of a seed LET_F (317 ms from one seed to the next, it was 440). FALL:
-     how long a seed falls from her hand over pot 1 (ms - as much shorter as she is faster) */
+     each of 23, 27 and 31, from between her fingers (TIP, sprite px) - and her hand back to the packet (21-18). How many of the screen's frames
+     each shows: HAND, by turns (75 ms on average; first 100, since 2026-12-29 67), the four of a seed LET_F (0.37 s from one seed to the next;
+     first 0.44, since 2026-12-29 0.32). FALL: how long a seed falls from her hand over pot 1 (ms - slower as she is slower) */
   const REACH = [15, 16, 17, 18, 19, 20, 21, 22], LET = [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], BACK = [21, 20, 19, 18];
-  const HAND = 4, LET_F = [5, 5, 5, 4], FALL = 315, SOW_AT = .66;   // SOW_AT: how far into line 2 she sets off (s), so that her first three seeds land on its "3", "बीज", "बोए"
+  const HAND = [5, 4], LET_F = [6, 5, 6, 5], FALL = 362, SOW_AT = .39;   // SOW_AT: how far into line 2 she sets off (s), so that her first three seeds land on its "3", "बीज", "बोए"
   const TIP = { 23: [408.6, 301], 27: [411.8, 294], 31: [420.4, 288] };
   const D2 = [[206.5, 310.5], [404.5, 310.5], [602.5, 310.5], [800.5, 310.5]];    // 773-3173: the 3s of the sum (75 px), each in the middle of its white box (764-2295: SHIFT)
   /* the clips' lengths (s): a clip that cannot play keeps its cues on the clock */
@@ -4766,7 +4767,7 @@ const T1X = (function(){
        pause suspends WebAudio) and the falls (paused with every animation) with it */
     const sm = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
     function plan(){
-      const keys = [], fx = [], seed = [], ways = [], OFF = 20 * SF, PV = PACE * K / (4 * SF);
+      const keys = [], fx = [], seed = [], ways = [], OFF = 28 * SF, PV = PACE * K / (4.5 * SF);
       /* the foot she stands on, one after another: where on the floor it is (Figma px) - her left foot as she stands at first, her right
          foot at a pot; between them (left: which one) it is put where her legs have to lean over it least (below) */
       const st = [{ x: S0[0] + K * FOOT[0], y: S0[1] + K * LEFT0 }], right = p => ({ x: p[0] + K * FOOT[15], y: p[1] + K * FLOOR[1] });
@@ -4780,15 +4781,15 @@ const T1X = (function(){
         px = to[0]; py = to[1]; };
       const pot = i =>{
         step(.28);                                                            // her feet come together (15) ...
-        fx.push({ t: t + 30, id: "sfx_t1_rustle", v: .5, hit: 10, r: 1 });    // ... as her hand goes into the packet
-        REACH.forEach(f => put(f, HAND));
+        fx.push({ t: t + 45, id: "sfx_t1_rustle", v: .5, hit: 10, r: 1 });    // ... as her hand goes into the packet
+        REACH.forEach((f, j)=> put(f, HAND[j % 2]));
         LET.forEach((f, j)=>{
           if(TIP[f]){ const k = seed.length % 3, s = SEEDS[i][k], from = [px + TIP[f][0] * K, py + TIP[f][1] * K - 3];
             const ms = Math.round(FALL * Math.sqrt((s[1] - from[1]) / 169));    // falling from rest
             seed.push({ t, i, k, from, ms });
             fx.push({ t: t + ms, id: "sfx_t1_seed_drop", v: .95, hit: 11, r: 1 }); }
           put(f, LET_F[j % 4]); });
-        BACK.forEach(f => put(f, HAND));
+        BACK.forEach((f, j)=> put(f, HAND[j % 2]));
       };
       /* where her box is: S0, then along her ways; off to the right she comes up to her pace over OFF ms and keeps it */
       const boxAt = tau =>{ let w = null; for(const q of ways) if(tau > q.t) w = q;
@@ -4801,8 +4802,8 @@ const T1X = (function(){
          she is past the card's edge */
       const off = (f, nf, v)=>{ if(v) step(v * Math.max(.3, Math.min(1, (1180 - boxAt(t)[0]) / 300))); if(HEELS.includes(f)) st.push({ left: f === 8 }); put(f, nf, true); };
       ways.push({ t: t - 3 * SF, off: true, x: px, y: py });
-      WALK.slice(0, 3).forEach((q, j)=> off(q[0], j < 2 ? 5 : 4, q[2]));
-      for(let j = 0; boxAt(t)[0] < 1210; j++){ const f = CYCLE[j % 8]; off(f, 4, f === 8 || f === 4 ? .42 : 0); }
+      WALK.slice(0, 3).forEach(q => off(...q));
+      for(let j = 0; boxAt(t)[0] < 1210; j++){ const f = CYCLE[j % 8]; off(f, 5 - j % 2, f === 8 || f === 4 ? .42 : 0); }
       fx.sort((a, b)=> a.t - b.t);
       /* what moves on between her frames goes along curves through the middle of each one's time: her body over her box (bX - as she stands, as
          the sprite moves it; on a walk from where it is before it to where it is after, no more); her head over her body (hX, hY - the

@@ -12,7 +12,7 @@
      request, so without this the very first paint is unstyled. This inline rule
      lands the loader's own colour on the first frame. -->
 <style>html,body{background:#FFFFFF;margin:0;}</style>
-<link rel="stylesheet" href="style.css?v=l3s11-20261230e">
+<link rel="stylesheet" href="style.css?v=l3s11-20261230f">
 <!-- [loading] the landing's own files start downloading with the page, alongside style.css - not only once app.js has
      arrived and asked for them (the boot loader waits for exactly these: app.js Assets, CRIT). http(s) only: on
      file:// a preload of a fetch() fails, and local files need no head start. -->
@@ -157,7 +157,7 @@
 <script src="assets/swifty/sheets.js?v=20261213c"></script>
 <script src="swifty-sprites.js?v=20261217a"></script>
 <script>/* opened from disk: the short sounds the browser will not let a page read from its files (online they are not loaded) */
-if(!/^https?:$/.test(location.protocol)) document.write('<script src="sounds-offline.js?v=l3s11-20261230e"><\/script>');</script>
-<script src="app.js?v=l3s11-20261230e"></script>
+if(!/^https?:$/.test(location.protocol)) document.write('<script src="sounds-offline.js?v=l3s11-20261230f"><\/script>');</script>
+<script src="app.js?v=l3s11-20261230f"></script>
 </body>
 </html>
