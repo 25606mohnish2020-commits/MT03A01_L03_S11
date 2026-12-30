@@ -501,18 +501,11 @@
      }
     ],
     "art": [
-     "assets/t5/t5_room.webp",
-     "assets/t5/t5_hook.webp",
-     "assets/t5/t5_mala2.webp",
-     "assets/t5/t5_mala2_front.webp",
-     "assets/t5/t5_flower2_0.webp",
-     "assets/t5/t5_flower2_1.webp",
-     "assets/t5/t5_flower2_2.webp",
-     "assets/t5/t5_flower2_3.webp",
-     "assets/t5/t5_flower2_4.webp",
-     "assets/t5/t5_flower2_5.webp",
-     "assets/t5/t5_flower2_6.webp",
-     "assets/t5/t5_flower2_7.webp",
+     "assets/t5/t5_glow_flowers.webp",
+     "assets/t5/t5_glow_mala.webp",
+     "assets/t5/t5_malas.webp",
+     "assets/t5/t5_rail.webp",
+     "assets/t5/t5_wall.webp",
      "assets/t3a/ref_sw_head_talking.webp",
      "assets/t3a/ref_sw_head_tryagain_anim.webp",
      "assets/t3a/ref_sw_head_hint_anim.webp",
@@ -520,7 +513,9 @@
      "assets/nudge_hand_new.svg"
     ],
     "sfx": [
-     "sfx_t3a_options"
+     "sfx_t5_hang",
+     "sfx_t3a_options",
+     "sfx_t5_sway"
     ],
     "sfx_files": [
      "assets/sfx/sfx_wrong_new.ogg",
@@ -2377,6 +2372,8 @@
    "vo_t5a_s04": "assets/Audio/vo_t5a_s04.wav",
    "vo_t5a_s05": "assets/Audio/vo_t5a_s05.wav",
    "vo_t5a_s06": "assets/Audio/vo_t5a_s06.wav",
+   "sfx_t5_hang": "assets/t5/sfx_t5_hang.wav",
+   "sfx_t5_sway": "assets/t5/sfx_t5_sway.wav",
    "vo_t5b_s01": "assets/Audio/vo_t5b_s01.wav",
    "vo_t5b_s02": "assets/Audio/vo_t5b_s02.wav",
    "vo_t5b_s03": "assets/Audio/vo_t5b_s03.wav",

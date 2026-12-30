@@ -3841,26 +3841,16 @@ body.sw-away #audioChip{opacity:0;pointer-events:none;transition:opacity .15s;}
    grey drop, navy Baloo 2 digits, the lesson's orange (groups) / blue (size of a group) colour code.
    ============================================================================================ */
 
-/* ---------- the title page (app.js [L3S11 cover]; user 2026-12-26: Figma 9-214, its plates 528-8, then 535-28 with the girl) ----------
-   Scene px = the white frame's inner box: 1213 x 630, at (60, 60) on the 1333 x 750 page. The room, the table's shadow, the table and
-   the three plates sit exactly as in the Figma frame (its third plate is 220 x 147). A plate is a stack in its own box: its glow, the
-   empty plate, then the three pomegranates (each its glow, then itself; the top one behind the other two) - so each can pop. */
-.sg-story .cb-scene.l3v{background:#F2DDFB;}
-.l3v img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;}
-.l3v .l3v-room{left:-8px;top:-31px;width:1229px;height:692px;}
-.l3v-shade{position:absolute;left:260px;top:454px;width:700px;height:96px;border-radius:6px;background:rgba(133,80,34,.3216);opacity:.65;filter:blur(4px);}
-.l3v .l3v-table{left:201px;top:179px;width:810px;height:456px;}
-/* the girl: her whole picture, 338 x 507 (it is clear all round her and ends beyond the frame), where Figma's 537-42 is now (user
-   2026-12-26: 16 px lower than before); .l3v-lids the box of her eyes in it, seen while she blinks */
-.l3v-girl{position:absolute;left:902px;top:39px;width:338px;height:507px;}
-.l3v-lids{position:absolute;left:99px;top:94px;width:70px;height:40px;opacity:0;pointer-events:none;}
-.l3v-b{position:absolute;top:217px;width:222px;height:148px;transform-origin:50% 90%;}
-.l3v-b1{left:244px;} .l3v-b2{left:497px;} .l3v-b3{left:749px;width:220px;height:147px;}
-.l3v-p,.l3v .l3v-i{position:absolute;left:0;top:0;width:100%;height:100%;}
-.l3v .l3v-gl{left:-6.3063%;top:-9.4595%;width:112.6126%;height:118.9189%;opacity:0;}   /* a glow's picture: the box and 14 px all round it */
-.l3v-top{transform-origin:49.9% 36.5%;} .l3v-left{transform-origin:36.6% 59.8%;} .l3v-right{transform-origin:62.4% 59.8%;}   /* each fruit's own middle */
+/* ---------- the title page (app.js [L3S11 cover]; user 2026-12-29: Figma 849-5369, the wall with three jharokhas and their garlands) ----------
+   Scene px = the white frame's inner box: 1213 x 630, at (60, 60) on the 1333 x 750 page. The wall's picture lies exactly as Figma's
+   849-5381 does; it has the bare vines, and over it a canvas (app.js: fit, paint) draws the twelve sunflowers - open, each on its own place */
+.sg-story .cb-scene.l3v{background:#FEF2DF;}
+/* white behind the seam between the picture and the frame (no sky shining through its round corners) */
+.sg-story.l3-cover .sg-card::before{display:block;inset:-4px;border-radius:36px;background-image:none !important;background-color:#fff;}
+.l3v .l3v-wall{position:absolute;display:block;left:-2px;top:-3px;width:1218px;height:685px;max-width:none;object-fit:cover;user-select:none;-webkit-user-drag:none;}
+.l3v-fl{position:absolute;display:block;left:0;top:0;pointer-events:none;}
 
-/* the shell's sky light (.sg-glow) breathes over the whole page, the card too: here it stays on the sky, so the room is the Figma's own.
+/* the shell's sky light (.sg-glow) breathes over the whole page, the card too: here it stays on the sky, so the wall is the Figma's own.
    The play button is seen through that light in the reference file, so it keeps its own copy, on the disc (its colour filter moves onto
    the picture, under the light), placed by the window's size as the sky's own is - the same button, to the shade */
 body.l3v-page.is-start .sg-glow{z-index:0;}
@@ -3870,42 +3860,42 @@ body.l3v-page.is-start .sg-glow{z-index:0;}
   background:radial-gradient(ellipse calc(38vw / var(--scale,1)) calc(25vh / var(--scale,1)) at 70px calc(29vh / var(--scale,1) - 170.7px),rgba(255,255,255,.34) 0%,rgba(255,255,255,.13) 45%,rgba(255,255,255,0) 72%);animation:sgBreathe 6.5s ease-in-out infinite;}
 
 /* the title's lettering (app.js ink): a gradient face with a light bevel along its top, on a dark edge that runs down into a thick
-   side - gold and plum, which suit this lilac wall. It is drawn as SVG text (one round-joined stroke - smooth at any size) on the
-   baseline of the real text, which is there but not seen */
+   side. It is drawn as SVG text (one round-joined stroke - smooth at any size) on the baseline of the real text, which is there but not seen.
+   The edge and the side are thin enough to leave the letters' small openings free (user 2026-12-30: "keep it as before but a little more
+   readable"): edge .058em, in the side's own darker
+   crimson so that it is as strong, side .05em (app.js ink); at .085em and .062em they covered most of the openings of ड़, ब, है */
 .l3v-ink{position:relative;z-index:0;display:inline-block;white-space:pre;font-family:var(--font-hi);font-weight:700;line-height:1.15;letter-spacing:0;color:transparent;text-shadow:none;}
 .l3v-ink svg{width:1px;height:1px;margin-right:-1px;overflow:visible;pointer-events:none;}
 .l3v-ink text{white-space:pre;stroke-linejoin:round;}
-.l3v-ks,.l3v-ke{fill:#2E0C52;stroke:#2E0C52;stroke-width:.112em;} .l3v-ke{fill:#4A1A7A;stroke:#4A1A7A;}
-.l3v-kh{fill:#FFF9D0;} .l3v-kf{fill:url(#l3vGold);}
+.l3v-ks,.l3v-ke{fill:#7C0A35;stroke:#7C0A35;stroke-width:.058em;}
+.l3v-kh{fill:#FFE0EA;} .l3v-kf{fill:url(#l3vFace);}
 .l3v-defs{position:absolute;left:0;top:0;}
 
-/* the title: on the wall, level with the girl's face, over the middle of the table and as wide as its far edge, 40 px clear of her hair (user:
-   "make this exact same layout ... and adjust the same title text font, size and the placement accordingly": 56 px; it was 68, and ran into
-   her; 2026-12-26: 7 px higher, then 5 more: 73, first 85). Each word comes in on its own, once; .l3v-soft is its shadow on the wall */
-.sg-story.l3-cover .sg-content{top:73px;}
-.sg-story.l3-cover #sgTitle,.sg-story.l3-cover #sgTitle.compact{top:0;max-width:none;font-size:56px;font-weight:700;line-height:1.15;white-space:nowrap;word-spacing:.1em;text-shadow:none;}
-.l3v-w{transform-origin:50% 58%;}
-.l3v-soft{position:absolute;left:0;top:0;z-index:-1;font-style:normal;color:transparent;text-shadow:0 .13em .1em rgba(60,20,110,.3);}
+/* the title: on the wall over the jharokhas, in the middle. Each word joins the line on its beat, once; .l3v-soft is its shadow on the wall,
+   .l3v-kg the light that runs through the whole sentence, .l3v-jn the spark where a word meets the one before */
+.sg-story.l3-cover .sg-content{top:58px;}
+.sg-story.l3-cover #sgTitle,.sg-story.l3-cover #sgTitle.compact{top:0;max-width:none;font-size:68px;font-weight:700;line-height:1.15;white-space:nowrap;word-spacing:.08em;text-shadow:none;}
+.l3v-w{transform-origin:50% 58%;} .l3v-w + .l3v-w{transform-origin:0 58%;}
+.l3v-soft{position:absolute;left:0;top:0;z-index:-1;font-style:normal;color:transparent;text-shadow:0 .12em .1em rgba(140,70,20,.28);}
 .l3v-soft::before{content:attr(data-t);content:attr(data-t) / "";}
+.l3v-kg{position:absolute;left:0;top:0;font-style:normal;line-height:inherit;opacity:0;pointer-events:none;} .l3v-kl{fill:#FFF3C9;}
 
-/* 3 + 3 + 3 = 9 and 3 × 3 = 9 (user: "3 , 3 and 9 of one colors and design style and the signe of plus , multiply and the equakls to of
-   one color"; then: "still ... looking odd inn colors and the digits also ... theire sizes are also looking big"): the digits as the
-   lesson writes its sums - Baloo 2 ExtraBold, flat #002F76 - at 64 px, the signs one deep rust that goes with the wood; both only with a
-   light lower edge (.l3v-dl), as if set into the tabletop. On this wood 8.5 : 1 and 4.5 : 1. .l3v-d a foot, sliding along the table
-   (app.js: x); .l3v-n what is on it: a digit from its baseline up, a sign (.l3v-sn) round its own middle - each pops out of its middle */
-.l3v-d{position:absolute;left:0;top:415px;width:0;height:0;}
-.l3v-n{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 -21px;} .l3v-sn{top:-21px;transform-origin:0 0;}
+/* 4 + 4 + 4 = 12 and 3 × 4 = 12: the numbers as the lesson writes its sums - Baloo 2 ExtraBold, flat #002F76 - the signs one other colour;
+   both only with a light lower edge (.l3v-dl), as if set into the wall. .l3v-d a foot, sliding along the wall (app.js: x); .l3v-n what is
+   on it: a number from its baseline up, a sign (.l3v-sn) round its own middle - each pops out of its middle */
+.l3v-d{position:absolute;left:0;top:465px;width:0;height:0;}
+.l3v-n{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 -24px;} .l3v-sn{top:-24px;transform-origin:0 0;}
 .l3v-n svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;}
-.l3v-n text{font-family:var(--font-hi);font-weight:800;font-size:64px;text-anchor:middle;}
+.l3v-n text{font-family:var(--font-hi);font-weight:800;font-size:74px;text-anchor:middle;}
 .l3v-n text,.l3v-n path{stroke-linejoin:round;}
-.l3v-dl{fill:#FFF3D6;stroke:#FFF3D6;stroke-width:.8px;} .l3v-df{fill:#002F76;}
-.l3v-sn .l3v-dl{stroke-width:3.2px;} .l3v-sn .l3v-df{fill:#A53506;stroke:#A53506;stroke-width:2.4px;}
-.l3v-star{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;background:#FFFFFF;
+.l3v-dl{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.8px;} .l3v-df{fill:#002F76;}
+.l3v-sn .l3v-dl{stroke-width:3.2px;} .l3v-sn .l3v-df{fill:#D11A50;stroke:#D11A50;stroke-width:2.4px;}
+.l3v-star{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;background:#FFB21A;
   clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);}
+.l3v-jn{left:-.17em;top:.62em;}
 /* what moves keeps a layer of its own (made ready under the loader): a beat only moves it, nothing is drawn again. The lettering gives
    its layers up once the page has settled (app.js built), so a new window size draws it sharp */
-.l3v-b,.l3v-p{will-change:transform;} .l3v .l3v-gl{will-change:opacity;}
-.l3v-live .l3v-w,.l3v-live .l3v-n{will-change:transform,opacity;} .l3v-live .l3v-d{will-change:transform;}
+.l3v-live .l3v-w,.l3v-live .l3v-n{will-change:transform,opacity;} .l3v-live .l3v-d,.l3v-live #sgTitle{will-change:transform;} .l3v-live .l3v-kg{will-change:opacity;}
 /* ---------- shared ---------- */
 @keyframes l3Shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
 @keyframes l3Pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
@@ -5007,29 +4997,94 @@ body.vo-busy .t4e .t4e-opt{pointer-events:none !important;}   /* while a line pl
 @media (prefers-reduced-motion: reduce){
   .t4e.bar-in .t4e-bar,.t4e-box.in,.t4e-res.in,.t4e-opt.in{animation-duration:.01s;}
 }
-/* ===== [T5a malas] PAGE 7 (T5a) = the Figma frame 180-5 (FLN-by-MJ-G3, user 2026-12-16), its garlands those of 486-1354 (2026-12-26) - app.js T5M =====
+/* ===== [T5a malas] PAGE 7 (T5a) = the Figma frame 484-1135 (FLN-by-MJ-G3, user 2026-12-30) - app.js T5M =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5m, Figma px, no scaling), from
-   the frame's own layers (the Figma connector): the room (t5_room.webp, "image 464" at its place and size) is the stage's backdrop,
-   so the bands round the stage carry it on; the title bar (its band, its circle - the reference's bird in it, and page 3's speaker);
-   the options 3 + 8 / 8 × 8 / 3 × 8 ([option buttons], above page 3's); three garlands of eight pink flowers, each hung on its own
-   hook on the wall (one picture, in layers); 8 + 8 + 8 (each 8 in its garland's loop) and the box
-   below them, both in page 6's boxes in this page's navy. The bird, the speaker, the options' wiggle / tap / pop and the tapping hand
-   are page 3's (the reference's), and so are their keyframes ([T3a trays]: t3xIn, t3xWordIn, t3xTrayPh / Rel - a garland lit,
-   t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the boxes' pop-in, the answer box's glow and its fill are page 4's
-   ([T3b bangles]: t3yPopIn, t3yLabPh / Rel, t3yFillIn, t3yFlyX); a flower lit, the boxes lit and 3 × 8's way up are page 6's ([T4
-   eggs]: t4eEggPh / Rel, t4eBoxPh / Rel, t4eFlyY). A highlight is a glow and a slight pop, nothing else: page 3's warm white-gold glow
-   (it reads on the pink flowers and the pale blue wall), held while its words are said, let go (.rel) after. */
+   the frame's own layers (the Figma connector): the lilac wall (t5_wall.webp, "image 620" at its place and size, turned over as there) is the
+   stage's backdrop, so the bands round the stage carry it on; the toran ("image 618"): a rail of leaves with gold beads and, hung on them, three
+   garlands of eight roses - one picture, taken apart into the rail and each garland's strings and roses, so that the garlands can hang and sway
+   (their movements are worked out in app.js, piece by piece; here is only how they look and light up); the title bar (its band, its circle - the
+   reference's bird in it, and page 3's speaker). The frame leaves 8 + 8 + 8 and the options to us: each 8 in its garland's loop and the +s
+   between the garlands, white boxes; the options under the garlands, white buttons - edged in a deeper violet of the wall, the digits the lesson's
+   navy, the signs the roses' deep red. The bird, the speaker, the options' wiggle / tap / pop and the tapping hand are page 3's (the reference's), and so
+   are their keyframes ([T3a trays]: t3xOptPop, t3xWgNo, t3xOptTap, t3xTap, the ripples and sparks); the boxes' pop-in and the answer box's glow
+   are page 4's ([T3b bangles]: t3yPopIn, t3yLabPh / Rel), a box and a word lit page 6's ([T4 eggs]: t4eBoxPh / Rel, t4eWordPh / Rel). A
+   highlight is a glow and a slight pop, nothing else, held while its words are said, let go (.rel) after: a warm gold, that of the beads - soft
+   pictures of which only the opacity moves. */
 .stage.t5m-stage{--fig-s:1;}
-/* the room (Figma: 1332 x 751 at 1,-1, on the frame's #F6FBFF): the frame's 1px column at x 0 is the room's own first column, from a
-   second copy under it - else the bands' mirrored copies would show it as a pale seam down the stage's edge */
-.stage.tut.t5m-stage{background:url("assets/t5/t5_room.webp") 1px -1px/1332px 751px no-repeat,
-  #C9E8FD url("assets/t5/t5_room.webp") 0 -1px/1332px 751px no-repeat;}
-body.tut-page.t5m-page{background:#C9E8FD;}
+.stage.tut.t5m-stage{background:#EEE4FE url("assets/t5/t5_wall.webp") -.2px -1px/1334.4px 751px no-repeat;}
+body.tut-page.t5m-page{background:#EEE4FE;}
 .stage.tut.t5m-stage .slide-stage{padding:0;}
 .stage.t5m-stage .slide-host{position:relative;gap:0;}
 .stage.t5m-stage .slide-host.slide-in,.stage.t5m-stage .slide-host.q-in{animation:none;}
 .t5m{position:absolute;left:0;top:0;width:1333px;height:750px;}
 .t5m > *{position:absolute;}
+/* the toran: unseen until the title bar is there (it comes down from behind it). The garlands' own field begins at the middle of the rail - what
+   is above it does not show, so they come out from behind the leaves -, the rail lies before them */
+.t5m-toran{left:0;top:0;width:1333px;height:750px;visibility:hidden;pointer-events:none;}
+.t5m-toran.in{visibility:visible;}
+.t5m-toran img{position:absolute;max-width:none;display:block;}
+.t5m-hangs{position:absolute;left:0;width:1333px;height:522px;overflow:hidden;}
+.t5m-mala{position:absolute;top:0;width:366px;height:330px;}
+.t5m-mlift{position:absolute;inset:0;}
+.t5m-pc,.t5m-rose{position:absolute;display:block;background-size:480px 660px;background-repeat:no-repeat;}
+.t5m-rose{inset:0;transform-origin:50% 50%;}
+.t5m-glow{opacity:0;transition:opacity .45s ease-in-out;}
+/* a garland lit: it pops from its beads, to 4%, held at 2.5% - its strings stay on them -, its gold light coming up behind it ... */
+.t5m-mlift.ph{animation:t5mMalaPh .5s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes t5mMalaPh{0%{transform:scale(1);}55%{transform:scale(1.03,1.04);}100%{transform:scale(1.02,1.025);}}
+.t5m-mlift.ph .t5m-glow.all{opacity:1;transition:opacity .28s ease-out;}
+.t5m-mlift.ph.rel{animation:t5mMalaRel .4s ease-in-out both;}
+@keyframes t5mMalaRel{from{transform:scale(1.02,1.025);}to{transform:scale(1);}}
+/* ... and on the question's line ("हर माला में ...") it only glows, softer, no pop (page 6's trays, user 2026-12-26) */
+.t5m-mlift.soft.ph,.t5m-mlift.soft.ph.rel{animation:none;}
+.t5m-mlift.soft.ph .t5m-glow.all{opacity:.62;}
+.t5m-mlift.ph.rel .t5m-glow.all{opacity:0;transition:opacity .45s ease-in-out;}
+/* a garland's flowers lit, all eight as one: they come forward a little together (to 9%, held at 6%), one light behind them */
+.t5m-mala.fl .t5m-rose{animation:t5mRosePh .46s cubic-bezier(.3,.6,.4,1) both;}
+@keyframes t5mRosePh{0%{transform:scale(1);}55%{transform:scale(1.09);}100%{transform:scale(1.06);}}
+.t5m-mala.fl .t5m-glow.fls{opacity:1;transition:opacity .25s ease-out;}
+.t5m-mala.fl.rel .t5m-rose{animation:t5mRoseRel .4s ease-in-out both;}
+@keyframes t5mRoseRel{from{transform:scale(1.06);}to{transform:scale(1);}}
+.t5m-mala.fl.rel .t5m-glow.fls{opacity:0;transition:opacity .45s ease-in-out;}
+/* the breath of air: softly lit while it lasts */
+.t5m.sw-lit .t5m-glow.all{opacity:.5;transition:opacity .6s ease-in-out;}
+/* 8 + 8 + 8 (each 8's box 65 x 63 in the middle of its garland's loop, the +'s 44 x 43 between the garlands; their 3px edge drawn outside them;
+   Baloo 2 SemiBold): each pops in with its words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign orange (page 6's) */
+.t5m-box{opacity:0;transform:scale(.3);pointer-events:none;}
+.t5m-box.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
+.t5m-boxi,.t5m-resi{position:absolute;inset:-3px;box-sizing:border-box;background:#FFFFFF;border:3px solid var(--bx-edge);border-radius:15px;transform-origin:50% 50%;
+  box-shadow:0 3px 5px rgba(96,52,130,.18);}
+.t5m-bt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:600;font-size:58px;
+  line-height:normal;color:var(--bx-digit);transition:color .3s ease;}
+.t5m-box.plus .t5m-boxi{border-radius:13px;}
+.t5m-box.plus .t5m-bt{font-size:48px;color:var(--bx-sign);}
+.t5m-boxi.ph{animation:t4eBoxPh .45s cubic-bezier(.2,.8,.3,1) both;}
+.t5m-boxi.ph .t5m-bt{color:#E86A00;}
+.t5m-boxi.ph.rel{animation:t4eBoxRel .4s ease-in-out both;}
+.t5m-boxi.ph.rel .t5m-bt{color:var(--bx-digit);}
+.t5m-box.plus .t5m-boxi.ph.rel .t5m-bt{color:var(--bx-sign);}
+/* the answer below 8 + 8 + 8 (the deck: "3 बार 8", then the right option 3 × 8 moved there), in 8 + 8 + 8's own box: "3 बार 8" pops in whole, and
+   each of its words lights while it is said (orange, a little pop); 3 × 8 comes from its option, in its box from the start - across and up each
+   with its own ease (t5mGoX / t5mGoY): off the button, then along between the garlands' feet and the options, never over the flowers - and
+   lights up (page 4's label glow), held. The options make room for it, downwards (.ans) */
+.t5m-res{opacity:0;transform:scale(.3);transform-origin:50% 50%;pointer-events:none;transition:opacity .25s ease-in;}
+.t5m-res.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
+.t5m-res.in.out{opacity:0;animation:none;}
+.t5m-resi{display:flex;align-items:center;justify-content:center;}
+.t5m-rt{flex:none;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:50px;line-height:normal;color:var(--bx-digit);}
+.t5m-rt .op{font-size:41px;color:var(--bx-sign);}
+.t5m-rw{display:inline-block;margin:0 2px;transform-origin:50% 60%;transition:color .25s ease;}
+.t5m-rw.ph{color:#E86A00;animation:t4eWordPh .4s cubic-bezier(.2,.8,.3,1) both;}
+.t5m-rw.ph.rel{color:var(--bx-digit);animation:t4eWordRel .25s ease-in-out both;}
+.t5m-ans{opacity:0;z-index:6;pointer-events:none;}
+.t5m-ansm{position:absolute;inset:0;}
+.t5m-ans.go{opacity:1;animation:t5mGoX .9s linear both;}
+.t5m-ans.go .t5m-ansm{animation:t5mGoY .9s linear both;}
+@keyframes t5mGoX{0%{transform:translateX(var(--dx));}12%{transform:translateX(var(--dx));animation-timing-function:cubic-bezier(.5,0,.25,1);}100%{transform:none;}}
+@keyframes t5mGoY{0%{transform:translateY(var(--dy)) scale(1.05);animation-timing-function:cubic-bezier(.4,0,.3,1);}
+  42%{transform:translateY(0) scale(1.05);animation-timing-function:ease-in-out;}100%{transform:none;}}
+.t5m-ans .t5m-resi.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
+.t5m-ans .t5m-resi.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
 /* the title bar (Figma: as pages 4 - 6's - the band 77,46 1214 x 84 with its 4px white edge; the circle 31,28 119 x 120 with its 5px
    cream edge; the words Baloo 2 Bold 36px #012F76 from x 207.5; one 0 4px 2px shadow under the band and the circle together - the
    circle's falls under the band, never on it); the speaker is page 3's (66px on the circle's lower right). It comes in as page 3's,
@@ -5052,14 +5107,17 @@ body.tut-page.t5m-page{background:#C9E8FD;}
 .t5m-spk.busy,body.vo-busy .t5m-spk{pointer-events:none;cursor:default;opacity:.5;filter:grayscale(1) brightness(1.2);}
 body.vo-busy .t5m-spk .wv1{animation:wv1 1.2s steps(1) infinite;}
 body.vo-busy .t5m-spk .wv2{animation:wv2 1.2s steps(1) infinite;}
-/* the options (user 2026-12-28: [option buttons], above page 3's - in the wall's blue, its words the page's navy). They pop in one
-   by one (page 3's) */
-.t5m{--ob-edge:#3B8FF0;--ob-lip:#1B5CC4;--ob-ink:#012F76;--ob-soft:rgba(1,47,118,.22);}
-.t5m-opt{opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
+/* the options (user 2026-12-28: [option buttons], above page 3's), each under its garland: white, their edge and lip a deeper violet of the
+   wall, the numbers in the lesson's navy, the signs the roses' deep red. They pop in one by one (page 3's); for the answer above them the whole row moves down */
+.t5m{--ob-edge:#9B6BDF;--ob-lip:#6A3FB5;--ob-ink:#002F76;--ob-soft:rgba(72,40,132,.22);--bx-edge:#9B6BDF;--bx-digit:#002F76;--bx-sign:#C22350;}
+.t5m-opts{left:0;top:0;width:0;height:0;transition:transform .46s cubic-bezier(.25,.8,.35,1);}
+.t5m.ans .t5m-opts{transform:translateY(35px);}
+.t5m-opt{position:absolute;opacity:0;transform:scale(.3);pointer-events:none;transition:filter .3s ease;}
 .t5m-oin{position:absolute;inset:0;transform-origin:50% 50%;}
 .t5m-oin > *{position:absolute;}
-.t5m-flyi .op{font-size:48px;}
-.t5m-rt .op{font-size:50px;}
+.t5m-opt .txt{transition:opacity .3s ease;}
+.t5m-opt.gone .txt{opacity:0;transition:none;}   /* (3 × 8 on its way to 8 + 8 + 8) */
+.t5m-opt .op,.t5m-opt .pl{color:var(--bx-sign);}   /* (the sign is what tells the options apart: 8 + 8 + 8's two colours) */
 .t5m-opt.in{opacity:1;transform:none;animation:t3xOptPop .5s cubic-bezier(.2,.7,.3,1) both;}
 .t5m.q-tapping .t5m-opt.in{pointer-events:auto;cursor:pointer;}
 body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line plays no option takes a tap (the reference's [vo-lock]) */
@@ -5070,91 +5128,14 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
 /* the right one: it presses in and bounces back in the lesson's correct colours (the reference's) */
 .t5m-opt.in.tap{animation:t3xOptTap .5s cubic-bezier(.3,1.3,.5,1) both;}
 /* (user 2026-12-20) 12 s of stillness: the options pulse with the line - page 3's pulse (t3xOptPulse: a gentle 6% beat in a glow,
-   1.1 s, each ending its beat), in a sky-blue glow - it suits their blue edges and reads on the orange floor */
+   1.1 s, each ending its beat), in the garlands' gold light */
 .t5m-oin.pulse{animation:t5mOptPulse 1.1s ease-in-out infinite;}
-@keyframes t5mOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(30,150,255,0));}
-  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(238,248,255,.95)) drop-shadow(0 0 11px rgba(30,150,255,.8));}}
-/* the garlands (each the picture's own box, as Figma fits it), their pictures there from the start but hidden: each is hung on its
-   hook as the page first appears (.in) - it fades in just above the hook and drops onto it, its string takes its weight (.t5m-catch: a
-   slight stretch from the top, and back) and it sways a little to rest (.t5m-hang: a shear from the point it hangs from, so its string
-   stays on the hook) - 1 s, never again. The garland is behind the hook, its front strand (.front) over it: both move as one */
-.t5m-mala{pointer-events:none;opacity:0;}
-.t5m-mala.in{opacity:1;animation:t5mMalaIn .16s ease-out both;}
-.t5m-hang,.t5m-catch,.t5m-mlift{position:absolute;inset:0;}
-.t5m-mala.in .t5m-hang{animation:t5mHang 1s both;}
-.t5m-mala.in .t5m-catch{animation:t5mCatch 1s both;}
-@keyframes t5mMalaIn{from{opacity:0;}to{opacity:1;}}
-@keyframes t5mHang{0%{transform:translateY(-24px) skewX(0deg);animation-timing-function:cubic-bezier(.5,0,.9,.55);}
-  26%{transform:translateY(0) skewX(0deg);animation-timing-function:cubic-bezier(.3,.55,.55,1);}
-  42%{transform:translateY(0) skewX(1.8deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  61%{transform:translateY(0) skewX(-1.1deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  79%{transform:translateY(0) skewX(.45deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  92%{transform:translateY(0) skewX(-.12deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  100%{transform:translateY(0) skewX(0deg);}}
-@keyframes t5mCatch{0%,26%{transform:scaleY(1);animation-timing-function:cubic-bezier(.2,.7,.4,1);}
-  35%{transform:scaleY(1.03);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  48%{transform:scaleY(.992);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  60%{transform:scaleY(1.003);animation-timing-function:cubic-bezier(.45,0,.55,1);}
-  70%,100%{transform:scaleY(1);}}
-.t5m-mimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-/* a garland lit: page 3's tray (it pops to 6%, held at 4%, in the glow) - from the point it hangs from, its flowers with it; its front
-   strand over the hook pops with it, without a glow of its own */
-.t5m-mlift.ph{animation:t3xTrayPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t5m-mlift.ph.rel{animation:t3xTrayRel .4s ease-in-out both;}
-.t5m-mala.front .t5m-mlift.ph{animation-name:t5mFrontPh;}
-.t5m-mala.front .t5m-mlift.ph.rel{animation-name:t5mFrontRel;}
-@keyframes t5mFrontPh{0%{transform:scale(1);}55%{transform:scale(1.06);}100%{transform:scale(1.04);}}
-@keyframes t5mFrontRel{from{transform:scale(1.04);}to{transform:scale(1);}}
-/* a flower: its own cut-out laid exactly over it in the garland picture, shown only while it is lit (at rest the garland is the
-   picture itself, exactly). Lit, it pops up from its middle (to 10%, held at 6%) in a small glow (page 6's eggs); let go, it settles
-   back and its cut-out fades into the picture under it */
-.t5m-fl{position:absolute;opacity:0;}
-.t5m-fl img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;}
-.t5m-fl.ph{animation:t4eEggPh .45s cubic-bezier(.2,.8,.3,1) both;}
-.t5m-fl.ph.rel{animation:t4eEggRel .4s ease-in-out both;}
-/* the hooks (each its own pixels' box), over the garlands, still */
-.t5m-hook{display:block;max-width:none;pointer-events:none;}
-/* 8 + 8 + 8 (page 6's boxes - white, 10px corners, a 2px edge drawn outside the box, 12px round its outer corners - in this page's navy;
-   Baloo 2 SemiBold 58px #012F76): each pops in with its words; lit, it pops a little (to 12%, held at 8%) in the glow, its sign
-   orange (page 6's) */
-.t5m-box{opacity:0;transform:scale(.3);pointer-events:none;}
-.t5m-box.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t5m-boxi{position:absolute;inset:-2px;box-sizing:border-box;background:#FFFFFF;border:2px solid #012F76;border-radius:12px;transform-origin:50% 50%;}
-.t5m-bt{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:600;font-size:58px;
-  line-height:normal;color:#012F76;transition:color .3s ease;}
-.t5m-boxi.ph{animation:t4eBoxPh .45s cubic-bezier(.2,.8,.3,1) both;}
-.t5m-boxi.ph .t5m-bt{color:#E86A00;}
-.t5m-boxi.ph.rel{animation:t4eBoxRel .4s ease-in-out both;}
-.t5m-boxi.ph.rel .t5m-bt{color:#012F76;}
-/* the answer below 8 + 8 + 8 (the deck: "3 बार 8", then the right option 3 × 8 moved there): page 6's box (white, its navy edge, 75px
-   high with it), its middle under the middle 8's, as wide as its words with a margin round them - it narrows as "3 बार 8" gives way to
-   3 × 8; the words are the options' (Baloo 2 Bold 60px). It pops in as its first word is said; lit (3 × 8 in it), page 4's label
-   glow, held */
-.t5m-res{width:0;height:75px;display:flex;justify-content:center;opacity:0;transform:scale(.3);transform-origin:50% 50%;pointer-events:none;}
-.t5m-res.in{opacity:1;transform:none;animation:t3yPopIn .45s cubic-bezier(.2,.7,.3,1) both;}
-.t5m-resi{flex:none;height:75px;box-sizing:border-box;background:#FFFFFF;border:2px solid #012F76;border-radius:12px;display:flex;
-  align-items:center;justify-content:center;transform-origin:50% 50%;transition:width .3s ease-in-out;}
-.t5m-res:not(.in) .t5m-resi{transition:none;}
-.t5m-resi.ph{animation:t3yLabPh .5s cubic-bezier(.2,.8,.3,1) both;}
-.t5m-resi.ph.rel{animation:t3yLabRel .4s ease-in-out both;}
-.t5m-rt{flex:none;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:700;font-size:60px;line-height:normal;color:#012F76;
-  transition:opacity .2s ease;}
-.t5m-rt.out{opacity:0;}
-.t5m-rt.filled{animation:t3yFillIn .4s cubic-bezier(.3,1.2,.5,1) both;}
-.t5m-rw{display:inline-block;opacity:0;}
-.t5m-rw.in{opacity:1;animation:t3xWordIn .45s cubic-bezier(.2,.8,.3,1) both;}
-/* 3 × 8 on its way from its option to below 8 + 8 + 8: an arc (across eased in and out, up eased out) in a passing glow (page 6's) */
-.t5m-fly{width:0;height:0;z-index:6;pointer-events:none;}
-.t5m-flyi{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Baloo 2',var(--font-hi);font-weight:800;font-size:58px;line-height:normal;
-  color:#012F76;transform:translate(-50%,-50%);}
-.t5m-fly.go{animation:t3yFlyX .64s cubic-bezier(.45,0,.4,1) both;}
-.t5m-fly.go .t5m-flyi{animation:t4eFlyY .64s cubic-bezier(.25,.75,.4,1) both;}
+@keyframes t5mOptPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,190,60,0));}
+  50%{transform:scale(1.06);filter:drop-shadow(0 0 4px rgba(255,250,232,.95)) drop-shadow(0 0 11px rgba(255,184,46,.85));}}
 /* the hand: page 3's (the reference's own tapping nudge hand: nudge_hand_new.svg in an 86 x 108 box with its soft shadow, the finger
-   pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip). Nudging towards the options
-   (.roam) it glides from one to the next between its taps - its finger up, the ripples gone (page 6's) */
+   pressing on a 1.3 s beat while its outer ripple, inner ripple and sparks open round the fingertip) */
 .t5m-hand{display:none;pointer-events:none;z-index:5;}
 .t5m-hand.show{display:block;}
-.t5m-hand.roam{transition:left .42s cubic-bezier(.45,0,.4,1);}
 .t5m-hand .qh{position:absolute;left:0;top:0;width:86px;height:108px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));overflow:visible;}
 .t5m-hand .nh-img{display:block;width:100%;height:100%;object-fit:contain;animation:t3xTap 1.3s ease-in-out infinite;}
 .t5m-hand .nh-tapfx{position:absolute;width:94.6px;height:94.6px;left:-13.08px;top:-31.48px;pointer-events:none;z-index:-1;}
@@ -5165,8 +5146,8 @@ body.vo-busy .t5m .t5m-opt{pointer-events:none !important;}   /* while a line pl
   -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);mask:radial-gradient(circle,transparent 0 53%,#000 55% 68%,transparent 70%);
   animation:t3xSparkPop 1.3s ease-out infinite;}
 @media (prefers-reduced-motion: reduce){
-  .t5m.bar-in .t5m-bar,.t5m-rw.in,.t5m-box.in,.t5m-res.in,.t5m-opt.in,.t5m-mala.in,.t5m-mala.in .t5m-hang,.t5m-mala.in .t5m-catch{animation-duration:.01s;}
-  .t5m-hand.roam{transition:none;}
+  .t5m.bar-in .t5m-bar,.t5m-box.in,.t5m-res.in,.t5m-opt.in{animation-duration:.01s;}
+  .t5m-opts{transition:none;}
 }
 /* ===== [T5b students] PAGE 8 (T5b) = the Figma frame 602-593 (FLN-by-MJ-G3, user 2026-12-28; before it 189-2, 2026-12-17) - app.js T5S =====
    No card: the frame is 1333 x 750, the stage's own size, so it is drawn on the stage as it is (.t5s, Figma px, no scaling), from

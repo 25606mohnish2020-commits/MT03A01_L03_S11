@@ -1,5 +1,11 @@
 {
   "redirects": [
     { "source": "/", "destination": "/MT03A01_L03_S11/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/MT03A01_L03_S11/assets/((?:[tg]\\d\\w*/.*|end_screen)\\.(?:webp|png|svg))",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    }
   ]
 }
