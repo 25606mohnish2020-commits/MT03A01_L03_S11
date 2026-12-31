@@ -138,6 +138,8 @@
 
 **Revision 2026-12-30 (page 2, a button with every press; pages 4 and 5, the number at once):** page 2's tailor takes his press down each blazer, and each press puts one button on, the top one first, on the tick of the lever; all four are on before he walks on. On pages 4 and 5 the chosen number flies into the blank at the tap itself, and the praise line with its explanation follows once it is in. Everything else is unchanged. Details: `CHANGES.md` row 108. The previous files are in `_backup_2026-12-30_before_t2_buttons/`.
 
+**Revision 2026-12-31 (pages 1 and 2, two new voice lines):** the ninth line of page 1 ("... इसलिए, हमने 3 को 4 बार जोड़ा है।") and of page 2 ("... लगाकर हम इसे पढ़ेंगे – 5 गुणा 4 बराबर 20।") are the user's new recordings, their highlights on the new words. Everything else is unchanged. Details: `CHANGES.md` row 109. The previous files are in `_backup_2026-12-31_before_two_vos/`.
+
 ## Notation
 4 groups of 3 = 3 + 3 + 3 + 3 = 4 × 3 (“4 गुणा 3”): number of groups first, then the size of each group (NCERT Maths Mela Grade 3 ch. 7; the deck's group-first convention).
 

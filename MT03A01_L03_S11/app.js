@@ -4523,7 +4523,7 @@ const T1X = (function(){
   const TIP = { 23: [408.6, 301], 27: [411.8, 294], 31: [420.4, 288] };
   const D2 = [[206.5, 310.5], [404.5, 310.5], [602.5, 310.5], [800.5, 310.5]];    // 773-3173: the 3s of the sum (75 px), each in the middle of its white box (764-2295: SHIFT)
   /* the clips' lengths (s): a clip that cannot play keeps its cues on the clock */
-  const DUR = { s01: 2.88, s02: 3.28, s03: 3.72, s04: 7.88, s05: 3.72, s06: 4.72, s07: 6.56, s08: 3.28, s09: 7.00, s10: 6.04, s11: 4.04, s12: 6.28, s13: 8.24 };
+  const DUR = { s01: 2.88, s02: 3.28, s03: 3.72, s04: 7.88, s05: 3.72, s06: 4.72, s07: 6.56, s08: 3.28, s09: 6.60, s10: 6.04, s11: 4.04, s12: 6.28, s13: 8.24 };
   /* Pari's eyes, in her sprite's px (452 x 786, frame 0 - her standing picture), traced from the art: x, the top and the bottom of
      the upper lash line, the bottom of the eye (its lower outline) */
   const EYES = [
@@ -5131,17 +5131,17 @@ const T1X = (function(){
         [2.36, ()=> seedsTop.forEach(l => seedsHot(l, true))]]);
       await wait(300); hot(box12a, false); seedsTop.forEach(l => seedsHot(l, false));
 
-      /* 9 - यहाँ 3 के 4 बराबर समूह हैं। यानी, हमने 3 को 4 बार जोड़ा है। - the 3s, the four pots in turn, the four 3s in turn, then the
-         brace and "4 बार" (तीन 0.98, चार 1.92, तीन 4.97, चार बार 5.58, जोड़ा 6.18) */
+      /* 9 - यहाँ 3 के 4 बराबर समूह हैं। इसलिए, हमने 3 को 4 बार जोड़ा है। - the 3s, the four pots in turn, the four 3s in turn, then the
+         brace and "4 बार" (तीन 0.91, चार 1.55, तीन 4.74, चार बार 5.31, जोड़ा 5.88 - the user's new recording, 2026-12-31) */
       await wait(450);
       await line("s09", [
-        [0.98, ()=> n3.forEach(n => hot(n))],
-        [1.86, ()=> n3.forEach(n => hot(n, false))],
-        [1.92, ()=> top.forEach((g, i)=> later(i * 230, ()=> g.classList.add("hot")))],
-        [3.55, ()=> potsHot(top, false)],
-        [4.97, ()=> n3.forEach((n, i)=> later(i * 140, ()=> hot(n)))],
-        [5.58, ()=>{ braceTo(3, true); later(240, ()=>{ show(lbl4, "rise"); popSoft(); }); }],
-        [6.18, ()=> plus.forEach(p => hot(p))]]);
+        [0.91, ()=> n3.forEach(n => hot(n))],
+        [1.49, ()=> n3.forEach(n => hot(n, false))],
+        [1.55, ()=> top.forEach((g, i)=> later(i * 230, ()=> g.classList.add("hot")))],
+        [3.28, ()=> potsHot(top, false)],
+        [4.74, ()=> n3.forEach((n, i)=> later(i * 140, ()=> hot(n)))],
+        [5.31, ()=>{ braceTo(3, true); later(240, ()=>{ show(lbl4, "rise"); popSoft(); }); }],
+        [5.88, ()=> plus.forEach(p => hot(p))]]);
       await wait(250); n3.concat(plus).forEach(n => hot(n, false));
       braceOff(); hide(lbl4);   // (user 2026-12-14) the brace on the 3s and "4 बार" go before line 10
 
@@ -5232,7 +5232,7 @@ const T2X = (function(){
   const TURN = { n: 24, x: 32, w: 176, h: 224, ms: 1300, left: 420 }, CUT = { x: 108.5, y: [80.5, 106, 132, 157.5], s: 28 },
         MID = [[122.7, 94.7], [122.6, 120.4], [122.7, 146.2], [122.7, 171.7]], BMID = [15, 15], BK = .923;
   /* the clips' lengths (s): a clip that cannot play keeps its cues on the clock */
-  const DUR = { s01: 2.84, s02: 3.64, s03: 3.32, s04: 8.00, s05: 3.92, s06: 5.88, s07: 10.60, s08: 7.12, s09: 7.16, s10: 3.36 };
+  const DUR = { s01: 2.84, s02: 3.64, s03: 3.32, s04: 8.00, s05: 3.92, s06: 5.88, s07: 10.60, s08: 7.12, s09: 8.08, s10: 3.36 };
   /* the tailor (user 2026-12-29: a new tailor in place of the one with the needle - his green kurta, his golden button press). As he
      stands: the user's picture of him (Animations/ "Tailor with a Golden Button Stitcher.png", 1024 x 1536) as t2_tailor2_stand.webp.
      On his way and at each blazer: the user's two sprites of him, 36 frames each (Animations/ "sprite-max-px-frames-36-rows-6-cols-6
@@ -5902,14 +5902,14 @@ const T2X = (function(){
         [5.72, ()=>{ show(box20b); popSoft(); hot(box20b); }]]);
       await wait(300); hot(box20b, false);
 
-      /* 9 - 'बार' की जगह गुणा का चिह्न लगाकर हम लिखेंगे - 5 गुणा 4 बराबर 20। - बार lights up and turns into x, then each part lit as it is
-         read (बार 0.38, गुणा 1.38, चिह्न 2.01, पाँच 4.02, गुणा 4.50, चार 5.04, बराबर 5.72, बीस 6.47) */
+      /* 9 - 'बार' की जगह गुणा का चिह्न लगाकर हम इसे पढ़ेंगे - 5 गुणा 4 बराबर 20। - बार lights up and turns into x, then each part lit as it is
+         read (बार 0.38, गुणा 1.57, चिह्न 2.15, पाँच 4.66, गुणा 5.23, चार 5.74, बराबर 6.44, बीस 7.24 - the user's new recording, 2026-12-31) */
       await wait(450);
       await line("s09", [
-        [0.38, ()=> hot(baar)], [1.38, morph], [2.01, ()=> hot(times)],
-        [2.80, ()=> hot(times, false)],
-        [4.02, ()=> hot(box5)], [4.50, ()=>{ hot(box5, false); hot(times); }], [5.04, ()=>{ hot(times, false); hot(box4); }],
-        [5.72, ()=>{ hot(box4, false); hot(eq2); }], [6.47, ()=>{ hot(eq2, false); hot(box20b); }]]);
+        [0.38, ()=> hot(baar)], [1.57, morph], [2.15, ()=> hot(times)],
+        [3.20, ()=> hot(times, false)],
+        [4.66, ()=> hot(box5)], [5.23, ()=>{ hot(box5, false); hot(times); }], [5.74, ()=>{ hot(times, false); hot(box4); }],
+        [6.44, ()=>{ hot(box4, false); hot(eq2); }], [7.24, ()=>{ hot(eq2, false); hot(box20b); }]]);
       await wait(250); hot(box20b, false);
 
       /* 10 - and आगे */
@@ -13220,7 +13220,7 @@ const ASSET_SIZES = {
   "assets/Audio/vo_t1_s06.wav": 226604,
   "assets/Audio/vo_t1_s07.wav": 314924,
   "assets/Audio/vo_t1_s08.wav": 157484,
-  "assets/Audio/vo_t1_s09.wav": 336044,
+  "assets/Audio/vo_t1_s09.wav": 316844,
   "assets/Audio/vo_t1_s10.wav": 289964,
   "assets/Audio/vo_t1_s11.wav": 193964,
   "assets/Audio/vo_t1_s12.wav": 301484,
@@ -13233,7 +13233,7 @@ const ASSET_SIZES = {
   "assets/Audio/vo_t2_s06.wav": 282284,
   "assets/Audio/vo_t2_s07.wav": 508844,
   "assets/Audio/vo_t2_s08.wav": 341804,
-  "assets/Audio/vo_t2_s09.wav": 343724,
+  "assets/Audio/vo_t2_s09.wav": 387884,
   "assets/Audio/vo_t2_s10.wav": 161324,
   "assets/Audio/vo_t3a_s01.wav": 149804,
   "assets/Audio/vo_t3a_s02.wav": 297644,
@@ -13636,10 +13636,10 @@ const VOICES = {
   vo_g3_s24: [259244, 43820], vo_g3_s25: [597164, 100268], vo_g3_s26: [207404, 35180], vo_landing: [293804, 49580],
   vo_pt_tutorial: [481976, 71276], vo_t1_s01: [138284, 23660], vo_t1_s02: [157484, 26924], vo_t1_s03: [178604, 30380],
   vo_t1_s04: [378284, 63788], vo_t1_s05: [178604, 30380], vo_t1_s06: [226604, 38444], vo_t1_s07: [314924, 53228],
-  vo_t1_s08: [157484, 26924], vo_t1_s09: [336044, 56684], vo_t1_s10: [289964, 49004], vo_t1_s11: [193964, 33068],
+  vo_t1_s08: [157484, 26924], vo_t1_s09: [316844, 53420], vo_t1_s10: [289964, 49004], vo_t1_s11: [193964, 33068],
   vo_t1_s12: [301484, 50924], vo_t1_s13: [395564, 66668], vo_t2_s01: [136364, 23468], vo_t2_s02: [174764, 29804],
   vo_t2_s03: [159404, 27308], vo_t2_s04: [384044, 64748], vo_t2_s05: [188204, 32108], vo_t2_s06: [282284, 47660],
-  vo_t2_s07: [508844, 85484], vo_t2_s08: [341804, 57644], vo_t2_s09: [343724, 58028], vo_t2_s10: [161324, 27500],
+  vo_t2_s07: [508844, 85484], vo_t2_s08: [341804, 57644], vo_t2_s09: [387884, 65324], vo_t2_s10: [161324, 27500],
   vo_t3a_s01: [149804, 25580], vo_t3a_s02: [297644, 50348], vo_t3a_s03: [370604, 62444], vo_t3a_s04: [136364, 23468],
   vo_t3a_s05: [326444, 55148], vo_t3a_s06: [299564, 50540], vo_t3b_s01: [121004, 20780], vo_t3b_s02: [380204, 63980],
   vo_t3b_s02_ask: [250604, 42476], vo_t3b_s03: [343724, 58028], vo_t3b_s04: [107564, 18668], vo_t3b_s05: [376364, 63404],
